@@ -147,6 +147,8 @@
   --chart-area-bottom-o: .02;
   --chart-bar-bg: rgba(19, 185, 255, 0.07);
   --topbar-shadow: none;
+  --glow-rgb: 19, 185, 255;
+  --glow-a: 0.12;
 
   /* Charts */
   --chart-bg: #061735;
@@ -331,6 +333,8 @@
   --chart-area-bottom-o: .04;
   --chart-bar-bg: linear-gradient(rgba(0, 150, 255, 0.34), rgba(110, 90, 255, 0.08));
   --topbar-shadow: 0 2px 12px rgba(30, 90, 190, 0.14);
+  --glow-rgb: 10, 127, 224;
+  --glow-a: 0.16;
 
   /* Charts */
   --chart-bg: rgba(226, 240, 255, 0.9);

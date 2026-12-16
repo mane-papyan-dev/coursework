@@ -616,27 +616,35 @@ tbody tr:nth-child(even) {
 
 .chatbot {
   position: fixed;
-  right: 12px;
-  bottom: 12px;
-  width: 50px;
-  height: 50px;
+  right: 14px;
+  bottom: 14px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
   cursor: pointer;
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-  background: var(--chatbot-bg);
-  box-shadow: var(--glow-accent);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transition: transform .15s ease;
 }
 
-.chatbot svg {
-  width: 30px;
-  height: 30px;
-  stroke: var(--chatbot-icon);
-  fill: none;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.chatbot:hover { transform: scale(1.08); }
+
+.chatbot .robot {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Show the robot that matches the theme */
+.chatbot .robot-light { display: none; }
+:root[data-theme="light"] .chatbot .robot-dark { display: none; }
+:root[data-theme="light"] .chatbot .robot-light {
+  display: block;
+  mix-blend-mode: multiply; /* drops the white background of the light image */
 }
 
 /* ==========================================================================
