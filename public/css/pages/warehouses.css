@@ -1,0 +1,18 @@
+/* ==========================================================================
+   warehouses.css — body.warehouses-page (dashboard-style metric cards)
+   Keep this file LAST: it resets metric styles inherited from other pages.
+   ========================================================================== */
+
+.warehouses-page .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.warehouses-page .metric { height: 103px; border-radius: var(--radius-lg); border-color: var(--line); }
+.warehouses-page .metric.violet { border-color: var(--violet-border); }
+.warehouses-page .metric-icon img { width: 55px; height: 55px; max-width: none; }
+.warehouses-page .metric-icon svg { width: 29px; height: 29px; stroke-width: 1.5; }
+.warehouses-page .metric-copy strong { font-size: 30px; line-height: 36px; font-weight: 700; }
+.warehouses-page .metric-copy small { font-size: 11px; color: var(--metric-sub); }
+.warehouses-page .metric-copy small.pink { color: var(--pink); }
+.warehouses-page .metric-ticks { display: block; }
+
+@media (max-width: 1100px) {
+  .warehouses-page .metrics { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,765 @@
+/* ==========================================================================
+   components.css — reusable building blocks shared by several pages
+   ========================================================================== */
+
+/* ----- Metric cards + panels ----- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 75%);
+  box-shadow: var(--panel-shadow);
+}
+
+.metric {
+  position: relative;
+  overflow: hidden;
+  height: 103px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.metric::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: 5px;
+  width: 70px;
+  height: 1px;
+  background: var(--metric-line);
+  transform: rotate(-18deg);
+  box-shadow: var(--metric-line-glow);
+}
+
+.metric.violet {
+  border-color: var(--violet-border);
+}
+
+.metric-icon {
+  width: 55px;
+  height: 55px;
+  flex: 0 0 55px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--metric-icon-border);
+  border-radius: 50%;
+  color: var(--metric-icon-text);
+  background: var(--metric-icon-bg);
+  box-shadow: var(--metric-icon-shadow);
+}
+
+.metric-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.metric-ticks {
+  flex: none;
+  align-self: flex-start;
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.metric-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.metric-copy div {
+  font-size: 12px;
+  color: var(--text-label);
+  white-space: nowrap;
+}
+
+.metric-copy strong {
+  display: block;
+  font-size: 28px;
+  line-height: 36px;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.metric-copy small {
+  display: block;
+  font-size: 11px;
+  color: var(--metric-sub);
+  white-space: nowrap;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.panel h2 svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--cyan);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ----- Chart frame (dashboard + statistics) ----- */
+.chart {
+  position: relative;
+  height: 158px;
+  overflow: hidden;
+  border: 1px solid var(--chart-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--chart-bg);
+  background-image:
+    linear-gradient(var(--chart-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px);
+  background-size: 100% 20%, 10% 100%;
+}
+
+.chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ----- neo-panel (page content cards) ----- */
+.neo-panel {
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.neo-panel .panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.panel-heading .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.panel-copy {
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+
+.catalog-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.catalog-head p {
+  margin: 7px 0 0;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+/* ----- Tables ----- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  table-layout: auto;
+  text-align: left;
+}
+
+th {
+  height: 29px;
+  padding: 0 8px;
+  background: var(--table-head-bg);
+  color: var(--text-soft);
+  font: 500 8px var(--mono);
+  letter-spacing: 0.7px;
+}
+
+td {
+  height: 34px;
+  padding: 0 8px;
+  border-top: 1px solid var(--table-cell-border);
+  font-size: 10px;
+}
+
+tbody tr:nth-child(odd) {
+  background: var(--row-odd);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--row-even);
+}
+
+.table-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.pagination {
+  float: right;
+  color: var(--text-dim);
+}
+
+.pagination b {
+  padding: 3px 7px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-xs);
+}
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 17px;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.pager {
+  display: flex;
+  gap: 7px;
+  margin-right: 56px;
+}
+
+.pager button {
+  min-width: 27px;
+  height: 27px;
+  padding: 0 9px;
+  border: 1px solid var(--btn-2-border);
+  border-radius: var(--radius-sm);
+  background: var(--btn-2-bg);
+  color: var(--btn-2-text);
+  font: 600 11px var(--font);
+  cursor: pointer;
+}
+
+.pager button.on {
+  border-color: var(--accent);
+  background: var(--pager-on-bg);
+  color: var(--pager-on-text);
+  box-shadow: var(--glow-accent);
+}
+
+.row-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 36px;
+}
+
+.row-links a {
+  font-size: 11px;
+  color: var(--link);
+}
+
+.row-links a.danger {
+  color: var(--danger);
+}
+
+.row-links a:hover {
+  text-decoration: underline;
+}
+
+/* ----- Status pills ----- */
+.status {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  font: 500 8px var(--mono);
+}
+
+.status.paid {
+  background: var(--status-paid-bg);
+  border: 1px solid var(--status-paid-border);
+  color: var(--mint);
+}
+
+.status.unpaid {
+  background: var(--status-unpaid-bg);
+  border: 1px solid var(--status-unpaid-border);
+  color: var(--pink);
+}
+
+.status.partial {
+  background: var(--status-partial-bg);
+  border: 1px solid var(--status-partial-border);
+  color: var(--violet);
+}
+
+/* ----- Buttons ----- */
+.neo-action,
+.secondary-action,
+.row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+}
+
+.neo-action:hover {
+  background: var(--btn-hover-bg);
+}
+
+.secondary-action,
+.row-action {
+  background: var(--btn-2-bg);
+  border-color: var(--btn-2-border);
+  color: var(--btn-2-text);
+  box-shadow: none;
+}
+
+.row-action:hover {
+  background: var(--btn-2-hover-bg);
+}
+
+.row-action {
+  padding: 4px 8px;
+  font-size: 9px;
+}
+
+/* "View" button used in purchases / vendors / customers tables */
+.po-actions .row-action.view,
+.vendors-page td .row-action.view,
+.customers-page td .row-action.view {
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--link-soft);
+  border-radius: var(--radius-md);
+  border-color: var(--btn-2-border);
+  background: var(--btn-2-bg);
+}
+
+/* Toggle button groups: transfer mode, report type, stats range */
+.mode-grid button,
+.type-grid button,
+.range-btn {
+  border: 1px solid var(--toggle-border);
+  border-radius: var(--radius-md);
+  background: var(--toggle-bg);
+  color: var(--text-label);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mode-grid button:hover,
+.type-grid button:hover,
+.range-btn:hover {
+  border-color: var(--accent);
+}
+
+.mode-grid button.on,
+.type-grid button.on,
+.range-btn.on {
+  border-color: var(--accent);
+  background: var(--toggle-on-bg);
+  color: var(--toggle-on-text);
+  box-shadow: var(--toggle-on-shadow);
+}
+
+/* ----- Forms ----- */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+  margin: 17px 0 14px;
+}
+
+.field {
+  display: block;
+}
+
+.field > span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-label);
+}
+
+.text-input,
+.select select {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  color: var(--input-text);
+  font: inherit;
+  font-size: 11px;
+  outline: none;
+  appearance: none;
+}
+
+.text-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.select {
+  position: relative;
+}
+
+.select select {
+  padding-right: 30px;
+  cursor: pointer;
+}
+
+.select .chev {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  pointer-events: none;
+  stroke: var(--input-chevron);
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.text-input:focus,
+.select select:focus {
+  border-color: var(--accent);
+}
+
+.inline-form input,
+.inline-form select {
+  min-width: 0;
+  height: 31px;
+  padding: 0 8px;
+  border: 1px solid var(--input-border-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-label);
+  font: inherit;
+  font-size: 10px;
+}
+
+.search-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 31px;
+  padding: 0 9px;
+  margin: 2px 0 10px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  color: var(--input-icon);
+}
+
+.search-control svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  flex: none;
+}
+
+.search-control input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--input-text);
+  font: inherit;
+  font-size: 10px;
+}
+
+.search-control input::placeholder {
+  color: var(--input-placeholder);
+}
+
+/* Search + secondary button row (vendors, customers) */
+:is(.vendors-page, .customers-page) .search-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+:is(.vendors-page, .customers-page) .search-row .search-control {
+  flex: 1;
+  margin: 0;
+}
+
+:is(.vendors-page, .customers-page) .search-row .secondary-action {
+  height: 40px;
+  padding: 0 17px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ----- Summary cards ----- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.summary-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.summary-card {
+  min-height: 70px;
+  padding: 10px;
+  border: 1px solid var(--surface-2-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.summary-card small,
+.summary-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.summary-card strong {
+  display: block;
+  margin: 2px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sc-icon {
+  flex: none;
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sc-icon-bg);
+  border: 1px solid var(--sc-icon-border);
+  box-shadow: var(--sc-icon-shadow);
+}
+
+.sc-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--sc-icon-text);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ----- Misc ----- */
+.link-back {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.chatbot {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--chatbot-bg);
+  box-shadow: var(--glow-accent);
+}
+
+.chatbot svg {
+  width: 30px;
+  height: 30px;
+  stroke: var(--chatbot-icon);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   Shared rules for the "app pages":
+   inventory, purchases, sales, statistics, reports, users
+   (these used to be copy-pasted into each page block)
+   ========================================================================== */
+
+:is(.inventory-page, .purchases-page, .sales-page, .stats-page, .reports-page, .users-page) .neo-panel {
+  margin-bottom: 0;
+  border-radius: var(--radius-xl);
+  border-color: var(--panel-border-strong);
+  box-shadow: var(--panel-shadow-strong);
+}
+
+/* Padding lives here with an extra `body` for specificity: pages/products.css
+   (.products-page .neo-panel, loaded later) would otherwise win and shrink it.
+   purchases / stats set their own 20px in their page files. */
+body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
+  padding: 18px 19px;
+}
+
+:is(.inventory-page, .sales-page, .stats-page, .reports-page, .users-page) .catalog-head p {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+:is(.inventory-page, .sales-page) .catalog-head p {
+  margin-top: 5px;
+}
+
+:is(.inventory-page, .purchases-page, .sales-page, .stats-page, .reports-page, .users-page) th {
+  height: 34px;
+  padding: 0 12px;
+  font: 600 9px var(--font);
+  letter-spacing: 0.8px;
+  color: var(--text-soft);
+}
+
+:is(.reports-page, .users-page) th {
+  font: 500 9px var(--mono);
+  letter-spacing: 0.8px;
+}
+
+:is(.inventory-page, .purchases-page, .sales-page, .stats-page, .reports-page, .users-page) td {
+  padding: 0 12px;
+  font-size: 11px;
+}
+
+:is(.reports-page, .users-page) td {
+  color: var(--text-label);
+}
+
+:is(.inventory-page, .sales-page, .users-page) .field > span {
+  font-size: 11.5px;
+  margin-bottom: 7px;
+}
+
+:is(.inventory-page, .sales-page, .users-page) .text-input,
+:is(.inventory-page, .sales-page, .users-page) .select select {
+  height: 40px;
+  font-size: 11.5px;
+}
+
+/* Sales + Statistics share the same metric-card look */
+:is(.sales-page, .stats-page) .metric {
+  height: 93px;
+  border-radius: var(--radius-xl);
+  border-color: var(--metric-cyan-border);
+}
+
+:is(.sales-page, .stats-page) .metric.violet {
+  border-color: var(--violet-border);
+}
+
+:is(.sales-page, .stats-page) .metric-copy strong {
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+:is(.sales-page, .stats-page) .metric-copy small {
+  font-size: 10px;
+  color: var(--text-soft);
+}
+
+:is(.purchases-page, .sales-page, .stats-page) .metric-ticks {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* 5 cards in a row get tight once the sidebar takes its share: shrink instead of clipping */
+@media (min-width: 1201px) and (max-width: 1400px) {
+  .metric { gap: 7px; padding: 0 10px; }
+  .metric-icon { width: 46px; height: 46px; flex-basis: 46px; }
+  .metric-copy strong { font-size: 22px; line-height: 30px; }
+}
+
+@media (max-width: 1200px) {
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .summary-grid,
+  .summary-grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .metric-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .metric-copy strong {
+    font-size: 20px;
+  }
+}

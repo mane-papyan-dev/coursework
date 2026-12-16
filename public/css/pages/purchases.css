@@ -1,0 +1,29 @@
+/* ==========================================================================
+   purchases.css — body.purchases-page
+   ========================================================================== */
+
+.purchases-page .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 18px; }
+.purchases-page .metric-copy strong { font-size: 26px; line-height: 34px; font-weight: 600; }
+
+.purchases-page .neo-panel { padding: 20px; }
+.purchases-page .panel-heading { margin-bottom: 14px; }
+.purchases-page .panel-heading h2 { font-size: 14px; margin: 6px 0 0; }
+.purchases-page .search-control { height: 40px; margin: 0 0 18px; padding: 0 14px; border-radius: var(--radius-md); }
+.purchases-page .search-control input { font-size: 12px; }
+
+.purchases-page table { min-width: 860px; }
+.purchases-page th { height: 38px; padding: 0 14px; }
+.purchases-page td { height: 52px; padding: 0 14px; font-size: 12px; }
+.purchases-page th:nth-child(1) { width: 12%; }
+.purchases-page th:nth-child(2) { width: 11%; }
+.purchases-page th:nth-child(3) { width: 20%; }
+.purchases-page th:nth-child(4) { width: 20%; }
+.purchases-page th:nth-child(5) { width: 11%; }
+.purchases-page th:nth-child(6) { width: 12.5%; }
+
+.po-actions { white-space: nowrap; }
+.po-actions .del { margin-left: 18px; font-size: 11px; color: var(--danger); }
+.po-actions .del:hover { text-decoration: underline; }
+
+.purchases-page .table-note { margin-top: 14px; font-size: 11px; color: var(--text-dim); }
+.purchases-page .page-heading.with-actions .neo-action { padding: 11px 16px; font-size: 12px; border-radius: var(--radius-md); border-color: var(--btn-glow-border); }

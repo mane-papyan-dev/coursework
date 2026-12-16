@@ -1,0 +1,25 @@
+/* ==========================================================================
+   main.css — single entry point. Link ONLY this file in every page.
+
+   Order matters: tokens → base → layout → components → pages.
+   Page files are all scoped by a body class, so loading all of them on every
+   page is safe, and needed: vendors / customers / warehouses reuse classes
+   from other pages.
+   ========================================================================== */
+
+@import "tokens.css";
+@import "base.css";
+@import "layout.css";
+@import "components.css";
+
+@import "pages/dashboard.css";
+@import "pages/products.css";
+@import "pages/inventory.css";
+@import "pages/purchases.css";
+@import "pages/vendors.css";
+@import "pages/customers.css";
+@import "pages/sales.css";
+@import "pages/statistics.css";
+@import "pages/reports.css";
+@import "pages/users.css";
+@import "pages/warehouses.css"; /* keep last */

@@ -1,0 +1,60 @@
+/* ==========================================================================
+   statistics.css — body.stats-page
+   (metric-card look is shared with sales → components.css)
+   ========================================================================== */
+
+   .stats-page .page-heading.with-actions .actions { padding-top: 4px; }
+   .page-heading.with-actions .range-switch { gap: 8px; }
+   .range-btn { width: 66px; height: 36px; font-size: 12px; }
+   
+   .stats-page .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; }
+   .stats-page .neo-panel { padding: 20px; }
+   
+   .stats-page .stats-layout { display: grid; grid-template-columns: minmax(0, 2.04fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 16px; }
+   .stats-page .stats-bottom { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+   
+   /* Sales trend chart */
+   .trend-wrap { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: 150px auto; margin-top: 16px; column-gap: 4px; }
+   .y-axis { display: flex; flex-direction: column; justify-content: space-between; padding: 0 0 2px; font-size: 10px; color: var(--text-dim); }
+   .trend-wrap .chart { height: 150px; }
+   .trend-wrap .bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 6px; }
+   .trend-wrap .bars div { flex: 1; background: var(--trend-bar-bg); border-radius: 3px 3px 0 0; }
+   .x-axis { grid-column: 2; display: flex; justify-content: space-between; margin-top: 8px; font-size: 10px; color: var(--text-dim); }
+   
+   /* Sales by category */
+   .cat-list { margin-top: 18px; }
+   .cat-row { margin-bottom: 16px; }
+   .cat-row:last-child { margin-bottom: 0; }
+   .cat-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; font-size: 12px; color: var(--text-label); }
+   .cat-top strong { font-weight: 500; color: var(--text-strong); }
+   .cat-track { height: 6px; border-radius: var(--radius-pill); background: var(--cat-track); overflow: hidden; }
+   .cat-track i { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--cat-fill); box-shadow: var(--cat-glow); }
+   
+   /* Most sold table + stat lists */
+   .stats-page .catalog-head + .table-wrap { margin-top: 18px; }
+   .stats-page table { min-width: 0; }
+   .stats-page td { height: 29px; }
+   .stats-page th:nth-child(1) { width: 66%; }
+   .stats-page th:nth-child(2) { width: 14%; }
+   .stats-page th:nth-child(3) { width: 20%; }
+   .stat-rows { margin-top: 14px; }
+   .stat-row { display: flex; justify-content: space-between; align-items: center; height: 31px; font-size: 12px; color: var(--text-soft); }
+   .stat-row b { font-weight: 500; color: var(--text-strong); }
+   
+   /* Legacy chart styles — probably unused (replaced by .trend-wrap / .cat-list / .stat-rows). Verify, then delete. */
+   .bar-chart { height: 160px; display: flex; align-items: flex-end; gap: 10px; padding: 14px 12px 0; border-left: 1px solid var(--axis-line); border-bottom: 1px solid var(--axis-line); background: repeating-linear-gradient(to bottom, transparent 0 39px, var(--grid-line) 40px); }
+   .bar-chart i { flex: 1; border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--bar-fill); }
+   .category-bars div { position: relative; padding: 10px 0 20px; color: var(--text-soft); font-size: 10px; }
+   .category-bars strong { float: right; }
+   .category-bars i { position: absolute; left: 0; bottom: 10px; height: 5px; border-radius: var(--radius-pill); background: var(--cat-fill); }
+   .stat-list { font-size: 11px; color: var(--text-soft); line-height: 2; }
+   .stat-list b { float: right; color: var(--text-strong); }
+   
+   @media (max-width: 1100px) {
+     .stats-page .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+     .stats-page .stats-layout, .stats-page .stats-bottom { grid-template-columns: 1fr; }
+   }
+   @media (max-width: 700px) {
+     .stats-page .page-heading.with-actions { flex-direction: column; }
+   }
+   

@@ -1,0 +1,365 @@
+/* ==========================================================================
+   tokens.css — design tokens (the ONLY file that contains raw colour values)
+
+   Theme is switched with an attribute on <html>:
+     <html data-theme="dark">   (default)
+     <html data-theme="light">
+   See js/theme.js for the toggle + persistence.
+
+   To re-theme: edit values here. Nothing else needs to change.
+   ========================================================================== */
+
+/* ---------- Static tokens (same in every theme) ---------- */
+:root {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 11px;
+  --radius-xl: 12px;
+  --radius-pill: 99px;
+
+  /* Layout dimensions (pages can override these on their body class) */
+  --sidebar-w: 220px;
+  --sidebar-w-collapsed: 60px;
+  --topbar-h: 64px;
+  --art-h: 177px;
+  --art-img-h: 128px;
+  --page-heading-mt: 28px;
+  --page-heading-mb: 16px;
+  --page-title-size: 24px;
+  --page-title-lh: 30px;
+  --page-title-mb: 4px;
+  --page-sub-size: 11.5px;
+}
+
+/* ---------- Dark theme (default) ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #06132b;
+  --bg-glow: #0b2c61;
+  --panel: #0b244a;
+  --panel-2: #071a39;
+  --surface-2: #10284a;
+  --surface-2-border: #173c69;
+  --note-bg: #0d2a55;
+  --note-border: #2a5d99;
+  --sidebar-bg: linear-gradient(180deg, #071932, #07152e);
+  --sidebar-border: #23558c;
+  --topbar-bg: #091a35;
+  --topbar-border: #265891;
+  --art-bg: #07132c;
+  --art-border: #536bcb;
+
+  /* Lines */
+  --line: #138fda;
+  --line-soft: #245193;
+  --divider: #21609a59;
+  --panel-border-strong: #1f9bf0;
+  --metric-cyan-border: #26c6f2;
+  --violet-border: #7373ff;
+
+  /* Text */
+  --text: #edf5ff;
+  --text-strong: #f6fbff;
+  --heading: #eaf5ff;
+  --text-label: #e6f0ff;
+  --text-soft: #bcd0ea;
+  --text-dim: #a9c1de;
+  --muted: #9db8d8;
+
+  /* Accents */
+  --cyan: #43d6ff;
+  --accent: #43d6ff;
+  --mint: #8bf8df;
+  --pink: #fd94ff;
+  --violet: #bca8ff;
+  --negative: #ff8fd8;
+  --link: #4fc3ff;
+  --link-soft: #7fdcff;
+  --danger: #ff7fd0;
+
+  /* Effects */
+  --panel-shadow: inset 0 1px 7px #52c8ff59, 0 0 9px #0086f53b;
+  --panel-shadow-strong: inset 0 0 14px #1a8cf02e, 0 0 12px #0a8fff40;
+  --glow-accent: 0 0 10px #2ab6ff88;
+
+  /* Brand */
+  --brand-cube: #8fffff;
+  --brand-filter: drop-shadow(0 0 5px #08c8ff);
+
+  /* Sidebar nav */
+  --nav-text: #d5e7ff;
+  --nav-icon: #a7c9f4;
+  --nav-hover-bg: #102a51;
+  --nav-active-bg: linear-gradient(90deg, #0c4782, #102d5a);
+  --nav-active-text: #ffffff;
+  --nav-active-border: #258ad8;
+  --nav-active-shadow: inset 2px 0 #55f7ed, inset 0 0 12px #158de28c, 0 0 8px #0ba6fe59;
+
+  /* Topbar */
+  --avatar-bg: #174879;
+  --avatar-border: #4cb8f8;
+  --avatar-text: #dcd3ff;
+  --avatar-glow: 0 0 10px #2aa4ff80;
+  --logout-text: #d9c0fa;
+  --icon-btn-text: #bfe3ff;
+
+  /* Metric cards */
+  --metric-line: #02d6ff;
+  --metric-line-glow: 0 0 8px #05cfff;
+  --metric-icon-bg: radial-gradient(circle at 35% 30%, #1885e4, #06347d 67%, #041537);
+  --metric-icon-border: #63bfff;
+  --metric-icon-text: #d5fbff;
+  --metric-icon-shadow: 0 0 11px #158bff, inset 0 0 8px #44cbff;
+  --metric-sub: #5ce7da;
+
+  /* Summary cards (products) */
+  --summary-bg: linear-gradient(135deg, #0a2147, #06142c);
+  --summary-border: #3b8cf0;
+  --summary-glow: 0 0 12px #2a74e655, inset 0 0 14px #1a4ea033;
+  --summary-violet-border: #7a78f0;
+  --summary-violet-glow: 0 0 12px #7a78f055, inset 0 0 14px #5a4ea033;
+  --summary-cyan-border: #2fc4ea;
+  --summary-cyan-glow: 0 0 12px #2fc4ea55, inset 0 0 14px #1a9ea033;
+  --sc-icon-bg: radial-gradient(circle at 35% 30%, #4aa0ff, #1b4fc4 70%);
+  --sc-icon-border: #6bb8ff;
+  --sc-icon-text: #eaf6ff;
+  --sc-icon-shadow: 0 0 12px #2f8cff99;
+
+  /* Charts */
+  --chart-bg: #061735;
+  --chart-border: #21497a;
+  --chart-grid: #3865a066;
+  --axis-line: #2b5380;
+  --grid-line: #24466d;
+  --bar-fill: linear-gradient(#81deff, #276acc);
+  --trend-bar-bg: linear-gradient(#1171b749, #102c674f);
+  --cat-track: #14305a;
+  --cat-fill: linear-gradient(90deg, #2f7dff, #4a8fff);
+  --cat-glow: 0 0 8px #2f7dff88;
+  --chip-bg: #151757c2;
+  --chip-border: #94a6ff75;
+  --chip-text: #dedeff;
+
+  /* Tables */
+  --table-head-bg: #102e58;
+  --table-cell-border: #2553868f;
+  --row-odd: #081e40db;
+  --row-even: #0b254bdb;
+  --row-hover: #10305ddb;
+  --row-selected: #0c2f5cdb;
+
+  /* Status pills (text colours use --mint / --pink / --violet) */
+  --status-paid-bg: #12403fc2;
+  --status-paid-border: #8bf8df75;
+  --status-unpaid-bg: #4f254ec2;
+  --status-unpaid-border: #fa94ff75;
+  --status-partial-bg: #2f2345c2;
+  --status-partial-border: #bca8ff75;
+
+  /* Buttons */
+  --btn-bg: linear-gradient(120deg, #0871ab, #102f59);
+  --btn-border: #218ac4;
+  --btn-text: #eaf7ff;
+  --btn-shadow: 0 0 8px #04aaff36;
+  --btn-hover-bg: #14558a;
+  --btn-glow-bg: linear-gradient(120deg, #0b7fc2, #0f3a6d);
+  --btn-glow-border: #43d6ff;
+  --btn-glow-shadow: 0 0 14px #1bb4ff80, inset 0 0 8px #3cc8ff55;
+  --btn-2-bg: #0e2a55;
+  --btn-2-border: #2f6aa8;
+  --btn-2-text: #eaf3ff;
+  --btn-2-hover-bg: #14558a;
+
+  /* Toggle buttons (mode / type / range) + pager */
+  --toggle-bg: #0d2a55;
+  --toggle-border: #2c5f9a;
+  --toggle-on-bg: linear-gradient(120deg, #0a5f99, #0e3868);
+  --toggle-on-text: #e6f0ff;
+  --toggle-on-shadow: 0 0 10px #2ab6ff80, inset 0 0 8px #3cc8ff44;
+  --pager-on-bg: #0f5a96;
+  --pager-on-text: #eaf3ff;
+
+  /* Inputs */
+  --input-bg: #0b2141;
+  --input-border: #234a77;
+  --input-border-2: #274d78;
+  --input-text: #e9f5ff;
+  --input-placeholder: #8fa8c7;
+  --input-icon: #78b8e8;
+  --input-chevron: #cfe3ff;
+
+  /* Chatbot launcher */
+  --chatbot-bg: #0d2a58;
+  --chatbot-icon: #7fe3ff;
+}
+
+/* ---------- Light theme ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #edf3fb;
+  --bg-glow: #d8e9fb;
+  --panel: #ffffff;
+  --panel-2: #f5f9fe;
+  --surface-2: #f3f8fd;
+  --surface-2-border: #d3e2f3;
+  --note-bg: #eef5fd;
+  --note-border: #c5d9ef;
+  --sidebar-bg: linear-gradient(180deg, #ffffff, #f4f8fd);
+  --sidebar-border: #cddced;
+  --topbar-bg: #ffffff;
+  --topbar-border: #cddced;
+  --art-bg: #eaf1fb;
+  --art-border: #b9c8ee;
+
+  /* Lines */
+  --line: #a8cbee;
+  --line-soft: #cddced;
+  --divider: #dbe7f5;
+  --panel-border-strong: #a8cbee;
+  --metric-cyan-border: #8fd0ee;
+  --violet-border: #b3a8f0;
+
+  /* Text */
+  --text: #0f2747;
+  --text-strong: #081a33;
+  --heading: #0f2747;
+  --text-label: #1d3858;
+  --text-soft: #3f5a7d;
+  --text-dim: #587090;
+  --muted: #5c7494;
+
+  /* Accents */
+  --cyan: #0a84c1;
+  --accent: #1a8ee0;
+  --mint: #0a8a72;
+  --pink: #b02fc0;
+  --violet: #6a4fd0;
+  --negative: #c4237f;
+  --link: #0a74b8;
+  --link-soft: #0a74b8;
+  --danger: #c4237f;
+
+  /* Effects */
+  --panel-shadow: 0 1px 2px rgba(15, 39, 71, 0.06), 0 4px 14px rgba(15, 39, 71, 0.06);
+  --panel-shadow-strong: 0 1px 2px rgba(15, 39, 71, 0.06), 0 4px 14px rgba(15, 39, 71, 0.06);
+  --glow-accent: 0 1px 4px rgba(26, 110, 210, 0.25);
+
+  /* Brand */
+  --brand-cube: #0a84c1;
+  --brand-filter: none;
+
+  /* Sidebar nav */
+  --nav-text: #2a4468;
+  --nav-icon: #5a7fae;
+  --nav-hover-bg: #e8f1fb;
+  --nav-active-bg: linear-gradient(90deg, #d9ebfc, #eaf3fd);
+  --nav-active-text: #0b4f86;
+  --nav-active-border: #9cc7ee;
+  --nav-active-shadow: inset 3px 0 #1a8ee0;
+
+  /* Topbar */
+  --avatar-bg: #dcecfb;
+  --avatar-border: #8fc0ec;
+  --avatar-text: #20406b;
+  --avatar-glow: none;
+  --logout-text: #7a45c8;
+  --icon-btn-text: #0a74b8;
+
+  /* Metric cards */
+  --metric-line: #1a8ee0;
+  --metric-line-glow: none;
+  --metric-icon-bg: radial-gradient(circle at 35% 30%, #5ab0f7, #1b6fd1 70%);
+  --metric-icon-border: #8fc0ec;
+  --metric-icon-text: #ffffff;
+  --metric-icon-shadow: 0 2px 8px rgba(26, 110, 210, 0.3);
+  --metric-sub: #0a8a72;
+
+  /* Summary cards (products) */
+  --summary-bg: linear-gradient(135deg, #ffffff, #f3f8fd);
+  --summary-border: #a8cbee;
+  --summary-glow: 0 1px 3px rgba(15, 39, 71, 0.08);
+  --summary-violet-border: #c0b6f2;
+  --summary-violet-glow: 0 1px 3px rgba(15, 39, 71, 0.08);
+  --summary-cyan-border: #9bd5ee;
+  --summary-cyan-glow: 0 1px 3px rgba(15, 39, 71, 0.08);
+  --sc-icon-bg: radial-gradient(circle at 35% 30%, #6ab8ff, #1b6fd1 70%);
+  --sc-icon-border: #8fc0ec;
+  --sc-icon-text: #ffffff;
+  --sc-icon-shadow: 0 2px 8px rgba(26, 110, 210, 0.3);
+
+  /* Charts */
+  --chart-bg: #f5f9fe;
+  --chart-border: #cddced;
+  --chart-grid: #cddced99;
+  --axis-line: #c3d5ea;
+  --grid-line: #dbe7f5;
+  --bar-fill: linear-gradient(#5cc0f5, #2a7fd8);
+  --trend-bar-bg: linear-gradient(rgba(26, 142, 224, 0.28), rgba(26, 142, 224, 0.08));
+  --cat-track: #e0ebf7;
+  --cat-fill: linear-gradient(90deg, #2a7fd8, #4a9bf0);
+  --cat-glow: none;
+  --chip-bg: #ece8fb;
+  --chip-border: #c5bcef;
+  --chip-text: #4a3aa8;
+
+  /* Tables */
+  --table-head-bg: #eaf2fb;
+  --table-cell-border: #dbe7f5;
+  --row-odd: #ffffff;
+  --row-even: #f6faff;
+  --row-hover: #e9f3fd;
+  --row-selected: #dcecfb;
+
+  /* Status pills */
+  --status-paid-bg: #dff5ee;
+  --status-paid-border: #8fd8c6;
+  --status-unpaid-bg: #fbe6fc;
+  --status-unpaid-border: #e3a5ea;
+  --status-partial-bg: #ece8fb;
+  --status-partial-border: #c5bcef;
+
+  /* Buttons */
+  --btn-bg: linear-gradient(120deg, #2a9bea, #1a7fd8);
+  --btn-border: #1a7fd0;
+  --btn-text: #ffffff;
+  --btn-shadow: 0 1px 2px rgba(15, 39, 71, 0.18);
+  --btn-hover-bg: #1573c4;
+  --btn-glow-bg: linear-gradient(120deg, #2a9bea, #1a7fd8);
+  --btn-glow-border: #1a7fd0;
+  --btn-glow-shadow: 0 2px 6px rgba(26, 110, 210, 0.3);
+  --btn-2-bg: #ffffff;
+  --btn-2-border: #c3d5ea;
+  --btn-2-text: #1d3858;
+  --btn-2-hover-bg: #e8f1fb;
+
+  /* Toggle buttons + pager */
+  --toggle-bg: #ffffff;
+  --toggle-border: #c3d5ea;
+  --toggle-on-bg: linear-gradient(120deg, #d9ebfc, #c9e2fa);
+  --toggle-on-text: #0b4f86;
+  --toggle-on-shadow: none;
+  --pager-on-bg: #1a8ee0;
+  --pager-on-text: #ffffff;
+
+  /* Inputs */
+  --input-bg: #ffffff;
+  --input-border: #bdd0e7;
+  --input-border-2: #c3d5ea;
+  --input-text: #0f2747;
+  --input-placeholder: #7b90ad;
+  --input-icon: #5a7fae;
+  --input-chevron: #4f6d93;
+
+  /* Chatbot launcher */
+  --chatbot-bg: #ffffff;
+  --chatbot-icon: #0a84c1;
+}
