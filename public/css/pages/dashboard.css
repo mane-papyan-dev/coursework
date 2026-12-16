@@ -74,6 +74,9 @@
   }
   
   .donut img { width: 100%; height: auto; }
+  .donut .donut-light { display: none; }
+  :root[data-theme="light"] .donut .donut-dark { display: none; }
+  :root[data-theme="light"] .donut .donut-light { display: block; }
   
   .donut > div {
     position: absolute;
@@ -104,7 +107,7 @@
   .chart-panel .bars div {
     flex: 1;
     margin: 0 5px;
-    background: rgba(19, 185, 255, 0.07);
+    background: var(--chart-bar-bg);
     border-radius: 2px 2px 0 0;
   }
   

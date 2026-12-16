@@ -15,6 +15,8 @@
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 75%);
   box-shadow: var(--panel-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .metric {
@@ -140,6 +142,12 @@
     linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px);
   background-size: 100% 20%, 10% 100%;
 }
+
+.chart svg stop:first-child { stop-color: var(--chart-area-top); stop-opacity: var(--chart-area-top-o); }
+.chart svg stop:last-child { stop-color: var(--chart-area-bottom); stop-opacity: var(--chart-area-bottom-o); }
+.chart svg [stroke][filter] { stroke: var(--chart-line-glow); }
+.chart svg [stroke]:not([filter]) { stroke: var(--chart-line); }
+.chart svg circle { fill: var(--chart-dot); stroke: var(--chart-dot-stroke); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 
 .chart svg {
   position: absolute;

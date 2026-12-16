@@ -15,9 +15,8 @@ body {
   min-height: 100vh;
   color: var(--text);
   font-family: var(--font);
-  background:
-    radial-gradient(ellipse at 68% 22%, var(--bg-glow) 0%, transparent 42%),
-    var(--bg);
+  background: var(--body-bg);
+  background-attachment: fixed;
 }
 
 a {

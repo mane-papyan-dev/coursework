@@ -19,6 +19,8 @@
   flex-direction: column;
   border-right: 1px solid var(--sidebar-border);
   background: var(--sidebar-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   position: sticky;
   top: 0;
   height: 100vh;
@@ -146,6 +148,11 @@
   justify-content: space-between;
   border-bottom: 1px solid var(--topbar-border);
   background: var(--topbar-bg);
+  box-shadow: var(--topbar-shadow);
+  position: relative;
+  z-index: 5;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .top-section-name {
