@@ -29,18 +29,6 @@
   gap: 9px;
 }
 
-.metric::after {
-  content: "";
-  position: absolute;
-  right: -18px;
-  bottom: 5px;
-  width: 70px;
-  height: 1px;
-  background: var(--metric-line);
-  transform: rotate(-18deg);
-  box-shadow: var(--metric-line-glow);
-}
-
 .metric.violet {
   border-color: var(--violet-border);
 }
@@ -68,15 +56,8 @@
   stroke-linejoin: round;
 }
 
-.metric-ticks {
-  flex: none;
-  align-self: flex-start;
-  margin-left: auto;
-  white-space: nowrap;
-  font-size: 10px;
-  line-height: 1;
-  color: var(--muted);
-}
+/* Corner line/dot decoration removed */
+.metric-ticks { display: none; }
 
 .metric-copy {
   position: relative;
@@ -618,25 +599,33 @@ tbody tr:nth-child(even) {
   position: fixed;
   right: 14px;
   bottom: 14px;
-  width: 64px;
-  height: 64px;
+  width: 70px;
+  height: 70px;
   display: grid;
   place-items: center;
   cursor: pointer;
   padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  transition: transform .15s ease;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  background: var(--chatbot-bg);
+  box-shadow: 0 0 0 1px rgba(var(--glow-rgb), .22), 0 0 16px rgba(var(--glow-rgb), .5), inset 0 0 12px rgba(var(--glow-rgb), .2);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: transform .15s ease, box-shadow .25s ease;
 }
 
-.chatbot:hover { transform: scale(1.08); }
+.chatbot:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 1px rgba(var(--glow-rgb), .4), 0 0 24px rgba(var(--glow-rgb), .75), inset 0 0 14px rgba(var(--glow-rgb), .3);
+}
 
 .chatbot .robot {
-  width: 100%;
-  height: 100%;
+  width: 82%;
+  height: 82%;
   object-fit: contain;
+  transform: scale(1.3);
   pointer-events: none;
+  border-radius: 50%;
 }
 
 /* Show the robot that matches the theme */
@@ -779,3 +768,9 @@ body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
     font-size: 20px;
   }
 }
+
+/* Every card-type surface keeps a visible border */
+:where(.metric, .panel, .neo-panel, .chart-panel, .low-panel, .perm-panel, .transfer-panel) {
+  border: 1px solid var(--line);
+}
+:where(.report-note, .tp-note) { border: 1px solid var(--note-border); }

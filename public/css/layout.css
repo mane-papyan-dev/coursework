@@ -44,6 +44,13 @@
   filter: var(--brand-filter);
 }
 
+.brand-cube img.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .neo-brand strong {
   display: block;
   font-size: 22px;
@@ -54,7 +61,7 @@
   display: block;
   font-size: 7.5px;
   letter-spacing: 1.22px;
-  color: var(--muted);
+  color: var(--brand-sub);
   white-space: nowrap;
 }
 
@@ -204,9 +211,8 @@
   height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--btn-2-border);
-  border-radius: var(--radius-sm);
-  background: var(--btn-2-bg);
+  border: 0;
+  background: transparent;
   color: var(--logout-text);
 }
 
@@ -220,26 +226,53 @@
   stroke-linejoin: round;
 }
 
+/* Theme switch: pill track with a sliding knob (sun in light, moon in dark) */
 .theme-toggle {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 30px;
+  padding: 0;
   cursor: pointer;
-  border: 1px solid var(--btn-2-border);
-  border-radius: var(--radius-sm);
-  background: var(--btn-2-bg);
-  color: var(--icon-btn-text);
+  border: 1px solid var(--switch-border);
+  border-radius: 999px;
+  background: var(--switch-track);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .18);
 }
 
-.theme-toggle svg {
-  width: 16px;
-  height: 16px;
+.tt-track { display: block; width: 100%; height: 100%; }
+
+.tt-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--switch-knob);
+  color: var(--switch-knob-icon);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .3), 0 0 8px rgba(var(--glow-rgb), .45);
+  transition: transform .32s cubic-bezier(.3, 1.3, .5, 1);
+}
+
+:root[data-theme="dark"] .tt-knob { transform: translateX(26px); }
+
+.tt-knob svg {
+  position: absolute;
+  inset: 4px;
+  width: 14px;
+  height: 14px;
   stroke: currentColor;
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity .25s ease, transform .32s ease;
 }
+
+.tt-moon { opacity: 0; transform: scale(.5); }
+:root[data-theme="dark"] .tt-sun { opacity: 0; transform: scale(.5); }
+:root[data-theme="dark"] .tt-moon { opacity: 1; transform: scale(1); }
 
 /* ----- Content + page heading ----- */
 .neo-content {

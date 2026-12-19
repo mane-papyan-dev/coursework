@@ -41,17 +41,14 @@ tbody tr, .workspace-art img, .donut {
   50%      { filter: brightness(1.08); }
 }
 
-.neo-brand:hover .brand-cube { transform: rotate(-8deg) scale(1.1); }
+.neo-brand:hover .brand-cube { transform: scale(1.1); }
 .workspace-art:hover img { transform: scale(1.06); }
 .workspace-art img { transition: transform .6s var(--ease); }
 
 /* ---------- Topbar controls ---------- */
-.theme-toggle:hover { transform: rotate(18deg) scale(1.1); box-shadow: 0 0 12px rgba(var(--glow-rgb), .5); }
-.theme-toggle:active { transform: scale(.92); }
-.theme-toggle svg { transition: transform .5s var(--ease); }
-.theme-toggle:hover svg { transform: rotate(40deg); }
-.logout:hover { transform: translateY(-1px); box-shadow: 0 0 12px rgba(var(--glow-rgb), .45); }
-.avatar:hover { transform: scale(1.1); box-shadow: 0 0 14px rgba(var(--glow-rgb), .65); }
+.theme-toggle:hover { box-shadow: 0 0 10px rgba(var(--glow-rgb), .45); }
+.theme-toggle:active .tt-knob { width: 26px; }
+.logout:hover { color: var(--accent); }
 .profile { cursor: default; }
 
 /* ---------- Cards / panels: lift + neon edge + cursor glow ---------- */
@@ -66,7 +63,7 @@ tbody tr, .workspace-art img, .donut {
   border-color: var(--accent);
   box-shadow: var(--panel-shadow-strong);
 }
-.metric:hover .metric-icon, .summary-card:hover .sc-icon { transform: scale(1.12) rotate(-6deg); }
+.metric:hover .metric-icon, .summary-card:hover .sc-icon { transform: scale(1.12); }
 
 /* soft spotlight following the pointer (set by interactions.js) */
 .metric::before, .panel::before, .summary-card::before {
@@ -134,7 +131,7 @@ tbody tr:hover td:first-child { color: var(--text-strong); }
 .trend-wrap .bars div { transition: filter .2s ease, transform .2s var(--ease); transform-origin: bottom; }
 .trend-wrap .bars div:hover { filter: brightness(1.25); transform: scaleY(1.05); }
 .cat-track i { transition: filter .2s ease; }
-.donut:hover { transform: scale(1.04) rotate(-3deg); }
+.donut:hover { transform: scale(1.04); }
 
 /* ---------- Inputs ---------- */
 .text-input:hover, .select select:hover { border-color: var(--accent); }
@@ -153,14 +150,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 /* ---------- Chatbot: gentle float + label ---------- */
-.chatbot { animation: floaty 4s ease-in-out infinite; }
-.chatbot:hover { animation-play-state: paused; transform: scale(1.12) rotate(-4deg); filter: drop-shadow(0 0 12px rgba(var(--glow-rgb), .8)); }
+.chatbot:hover { transform: scale(1.06); }
 .chatbot:active { transform: scale(.95); }
-@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 .chatbot::after {
   content: "Ask assistant";
   position: absolute;
-  right: 72px;
+  right: 80px;
   top: 50%;
   translate: 8px -50%;
   padding: 5px 10px;
