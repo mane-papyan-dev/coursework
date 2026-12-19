@@ -11,8 +11,8 @@
 
 /* ---------- Static tokens (same in every theme) ---------- */
 :root {
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font: "Inter", "Noto Sans Armenian", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: var(--font); /* single typeface everywhere */
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -152,8 +152,14 @@
   --switch-knob: #0d2a58;
   --switch-knob-icon: #7fe3ff;
   --switch-border: #2f7fd0;
+  --modal-bg: linear-gradient(160deg, #0a2250, #061633);
+  --overlay: rgba(2, 8, 22, 0.68);
+  --danger-btn-bg: #ff6fb1;
+  --danger-btn-text: #2b0818;
+  --toast-bg: #0d2a58;
   --glow-rgb: 19, 185, 255;
   --glow-a: 0.12;
+  --spot-r: 260px;
 
   /* Charts */
   --chart-bg: #061735;
@@ -342,8 +348,14 @@
   --switch-knob: #ffffff;
   --switch-knob-icon: #0a7fe0;
   --switch-border: #4f8fd8;
+  --modal-bg: rgba(255, 255, 255, 0.97);
+  --overlay: rgba(20, 45, 85, 0.38);
+  --danger-btn-bg: #d62f7f;
+  --danger-btn-text: #ffffff;
+  --toast-bg: #ffffff;
   --glow-rgb: 10, 127, 224;
-  --glow-a: 0.16;
+  --glow-a: 0.11;
+  --spot-r: 150px;
 
   /* Charts */
   --chart-bg: rgba(226, 240, 255, 0.9);

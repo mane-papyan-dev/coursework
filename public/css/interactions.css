@@ -53,6 +53,7 @@ tbody tr, .workspace-art img, .donut {
 
 /* ---------- Cards / panels: lift + neon edge + cursor glow ---------- */
 .metric, .panel, .summary-card { position: relative; }
+.metric, .summary-card { cursor: pointer; } /* the four top cards */
 
 .metric:hover, .summary-card:hover {
   transform: translateY(-4px);
@@ -74,7 +75,7 @@ tbody tr, .workspace-art img, .donut {
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--t-med) ease;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--glow-rgb), var(--glow-a)), transparent 70%);
+  background: radial-gradient(var(--spot-r, 260px) circle at var(--mx, 50%) var(--my, 50%), rgba(var(--glow-rgb), var(--glow-a)), transparent 70%);
 }
 .metric:hover::before, .panel:hover::before, .summary-card:hover::before { opacity: 1; }
 
@@ -82,16 +83,14 @@ tbody tr, .workspace-art img, .donut {
 .neo-action, .secondary-action, .row-action, .wh-btn { position: relative; overflow: hidden; }
 
 .neo-action:hover, .secondary-action:hover, .wh-btn:hover {
-  transform: translateY(-2px);
   box-shadow: var(--btn-glow-shadow);
 }
-.row-action:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 0 10px rgba(var(--glow-rgb), .4); }
+.row-action:hover { border-color: var(--accent); box-shadow: 0 0 10px rgba(var(--glow-rgb), .4); }
 .neo-action:active, .secondary-action:active, .row-action:active, .wh-btn:active,
 .range-btn:active, .mode-grid button:active, .type-grid button:active, .pager button:active {
-  transform: translateY(0) scale(.96);
+  transform: scale(.97);
 }
-.range-btn:hover, .mode-grid button:hover, .type-grid button:hover { transform: translateY(-1px); }
-.pager button:not(.on):hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 0 8px rgba(var(--glow-rgb), .4); }
+.pager button:not(.on):hover { border-color: var(--accent); box-shadow: 0 0 8px rgba(var(--glow-rgb), .4); }
 
 /* click ripple (element added by interactions.js) */
 .ripple {

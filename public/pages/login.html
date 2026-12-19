@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeoStock — Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Noto+Sans+Armenian:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/interactions.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/dialogs.js" defer></script>
+</head>
+
+<body class="auth-page">
+  <div class="auth">
+    <aside class="auth-left">
+      <div class="neo-brand">
+        <div class="brand-cube"><svg width=27 height=27 stroke=currentColor fill=none stroke-width=2
+            stroke-linecap=round stroke-linejoin=round viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 8l-9-5-9 5v8l9 5 9-5z" />
+            <path d="M3 8l9 5 9-5M12 13v8" />
+          </svg><img class="brand-logo" src="../images/logo.png" alt="NeoStock" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+        <div><strong>NeoStock</strong><small>INVENTORY MANAGEMENT</small></div>
+      </div>
+      <div class="auth-eyebrow">Inventory &amp; business management</div>
+      <h1>Everything in stock.<br>Everyone in sync.</h1>
+      <p class="auth-lede">One workspace for your inventory, your team and your next move.</p>
+      <ul class="auth-points"><li><b>01</b>Keep inventory under control</li><li><b>02</b>Give your team the right access</li><li><b>03</b>Stay on top of your business</li></ul>
+      <div class="auth-foot">NeoStock · Your business, organized.</div>
+    </aside>
+    <main class="auth-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle theme"></button>
+      <div class="auth-form" id="login-form">
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Enter your details, then choose your role to sign in.</p>
+        <label class="field"><span>Email or username</span><input class="text-input" name="user" type="text" placeholder="you@company.com or username" data-req="1" autocomplete="off"><em class="err">This field is required.</em></label>
+        <label class="field"><span>Password</span><input class="text-input" name="password" type="password" placeholder="Enter your password" data-req="1" autocomplete="off"><em class="err">This field is required.</em></label>
+        <div class="auth-row-end"><a class="auth-link" href="forgot-password.html">Forgot password?</a></div>
+        <p class="auth-label">Sign in as</p>
+        <button class="role-card" type="button" data-role="owner"><span><strong>Business owner</strong><small>Business overview, team and settings</small></span><em>Sign in</em></button>
+        <button class="role-card" type="button" data-role="manager"><span><strong>Manager</strong><small>Daily operations and team management</small></span><em>Sign in</em></button>
+        <button class="role-card" type="button" data-role="worker"><span><strong>Warehouse worker</strong><small>Inventory and stock operations</small></span><em>Sign in</em></button>
+        <p class="auth-alt">New to NeoStock? <a class="auth-link" href="register.html">Create an account</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>

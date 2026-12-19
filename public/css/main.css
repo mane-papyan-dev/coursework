@@ -24,3 +24,4 @@
 @import "pages/users.css";
 @import "pages/warehouses.css"; /* keep last */
 @import "interactions.css"; /* hovers, motion, focus states */
+@import "dialogs.css"; /* modals, forms, auth, sale details */
