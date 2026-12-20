@@ -1,3 +1,35 @@
+/* interactions.js — pointer glow on cards + click ripple on buttons. No dependencies. */
+(function () {
+  "use strict";
+
+  var CARDS = ".metric, .panel, .summary-card";
+  var BUTTONS = ".neo-action, .secondary-action, .row-action, .wh-btn";
+
+  // Spotlight position follows the pointer inside a card
+  document.addEventListener("pointermove", function (e) {
+    var card = e.target.closest && e.target.closest(CARDS);
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", e.clientX - r.left + "px");
+    card.style.setProperty("--my", e.clientY - r.top + "px");
+  }, { passive: true });
+
+  // Ripple on button click
+  document.addEventListener("pointerdown", function (e) {
+    var btn = e.target.closest && e.target.closest(BUTTONS);
+    if (!btn || btn.disabled) return;
+    var r = btn.getBoundingClientRect();
+    var size = Math.max(r.width, r.height);
+    var dot = document.createElement("span");
+    dot.className = "ripple";
+    dot.style.width = dot.style.height = size + "px";
+    dot.style.left = e.clientX - r.left - size / 2 + "px";
+    dot.style.top = e.clientY - r.top - size / 2 + "px";
+    btn.appendChild(dot);
+    setTimeout(function () { dot.remove(); }, 600);
+  });
+})();
+
 /* dialogs.js — modals (add / edit / delete / details), toasts, product form pages,
    sale details, auth screens and role-based access. No dependencies. */
 (function () {
@@ -359,7 +391,8 @@
       var ok = true, v = {};
       $$("[name]", form).forEach(function (el) {
         var req = el.hasAttribute("required"), bad = req && !el.value.trim();
-        if (el.name === "price" && el.value && isNaN(Number(el.value))) bad = true;
+        if (el.name === "price" && el.value && !(Number(el.value) >= 0)) bad = true;                /* must be a number, not negative */
+        if (el.name === "qty" && el.value && !/^\d+$/.test(el.value.trim())) bad = true;           /* whole number, not negative */
         el.closest(".field").classList.toggle("invalid", bad);
         if (bad) ok = false; v[el.name] = el.value.trim();
       });
@@ -458,7 +491,7 @@
   /* ---------- role-based access ---------- */
   function initRole() {
     var role = store("neo-role");
-    var sub = { owner: "Business owner · All access", manager: "Manager · All access", worker: "Warehouse Worker" };
+    var sub = { owner: "Business owner", manager: "Manager", worker: "Warehouse Worker" };
     var prof = $(".profile");
     if (role && prof) {
       var small = $("small", prof); if (small) small.textContent = sub[role] || small.textContent;

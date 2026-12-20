@@ -8,11 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Noto+Sans+Armenian:wght@300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/main.css">
-  <script src="../js/theme.js"></script>
-  <script src="../js/interactions.js" defer></script>
-  <script src="../js/i18n.js" defer></script>
-  <script src="../js/dialogs.js" defer></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/app.js" defer></script>
 </head>
 
 <body class="auth-page">
@@ -23,7 +20,7 @@
             stroke-linecap=round stroke-linejoin=round viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 8l-9-5-9 5v8l9 5 9-5z" />
             <path d="M3 8l9 5 9-5M12 13v8" />
-          </svg><img class="brand-logo" src="../images/logo.png" alt="NeoStock" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+          </svg><img class="brand-logo" src="../images/logo.webp" alt="NeoStock" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
         <div><strong>NeoStock</strong><small>INVENTORY MANAGEMENT</small></div>
       </div>
       <div class="auth-eyebrow">Inventory &amp; business management</div>
@@ -33,10 +30,8 @@
       <div class="auth-foot">NeoStock · Your business, organized.</div>
     </aside>
     <main class="auth-right">
-      <button class="theme-toggle" type="button" aria-label="Toggle theme"></button>
       <div class="auth-form" id="login-form">
         <h2>Welcome back</h2>
-        <p class="auth-sub">Enter your details, then choose your role to sign in.</p>
         <label class="field"><span>Email or username</span><input class="text-input" name="user" type="text" placeholder="you@company.com or username" data-req="1" autocomplete="off"><em class="err">This field is required.</em></label>
         <label class="field"><span>Password</span><input class="text-input" name="password" type="password" placeholder="Enter your password" data-req="1" autocomplete="off"><em class="err">This field is required.</em></label>
         <div class="auth-row-end"><a class="auth-link" href="forgot-password.html">Forgot password?</a></div>
