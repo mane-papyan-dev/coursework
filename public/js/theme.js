@@ -41,7 +41,12 @@
     }
   }
 
-  setTheme(saved() || systemTheme(), false);
+  /* login / register / forgot-password always follow the computer's theme */
+  var AUTH = /(login|register|forgot-password)\.html$/.test(location.pathname);
+  setTheme(AUTH ? systemTheme() : saved() || systemTheme(), false);
+  if (AUTH && window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () { setTheme(systemTheme(), false); });
+  }
 
   document.addEventListener("DOMContentLoaded", function () {
     updateIcons(root.getAttribute("data-theme"));

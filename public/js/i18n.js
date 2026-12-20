@@ -11,7 +11,7 @@
     "Dashboard": "Վահանակ", "Products": "Ապրանքներ", "Inventory": "Պաշարներ", "Warehouses": "Պահեստներ",
     "Purchases": "Գնումներ", "Vendors": "Մատակարարներ", "Customers": "Հաճախորդներ", "Sales": "Վաճառքներ",
     "Statistics": "Վիճակագրություն", "Reports": "Հաշվետվություններ", "Users": "Օգտատերեր", "Categories": "Կատեգորիաներ",
-    "INVENTORY MANAGEMENT": "ՊԱՇԱՐՆԵՐԻ ԿԱՌԱՎԱՐՈՒՄ", "Inventory & business management": "Պաշարների և բիզնեսի կառավարում",
+    "INVENTORY MANAGEMENT": "ՊԱՇԱՐՆԵՐԻ ԿԱՌԱՎԱՐՈՒՄ", 
     "Business performance": "Բիզնեսի ցուցանիշներ", "Reports": "Հաշվետվություններ",
     "Users & roles": "Օգտատերեր և դերեր", "Users & Roles": "Օգտատերեր և դերեր", "Sales transactions": "Վաճառքի գործարքներ",
     "Warehouse inventory": "Պահեստային պաշարներ", "Edit Product": "Խմբագրել ապրանքը", "Add Product": "Ավելացնել ապրանք",
@@ -43,29 +43,28 @@
     "+ Add Product": "+ Ավելացնել ապրանք", "+ Add User": "+ Ավելացնել օգտատեր", "+ Add customer": "+ Ավելացնել հաճախորդ",
     "+ Add purchase": "+ Ավելացնել գնում", "+ Add vendor": "+ Ավելացնել մատակարար", "+ Add warehouse": "+ Ավելացնել պահեստ",
     "Add category": "Ավելացնել կատեգորիա", "Add stock": "Ավելացնել պաշար", "Add user": "Ավելացնել օգտատեր", "Adjust": "Ճշգրտել",
-    "Cancel": "Չեղարկել", "Close": "Փակել", "Create account": "Ստեղծել հաշիվ", "Delete": "Ջնջել", "Edit": "Խմբագրել", "View": "Դիտել",
+    "Cancel": "Չեղարկել", "Close": "Փակել", "Delete": "Ջնջել", "Edit": "Խմբագրել", "View": "Դիտել",
     "Download Excel": "Ներբեռնել Excel", "Download Invoice": "Ներբեռնել հաշիվ-ապրանքագիրը", "Download PDF": "Ներբեռնել PDF",
     "Generate Report": "Ստեղծել հաշվետվություն", "Manage categories": "Կառավարել կատեգորիաները", "Next": "Հաջորդ", "Previous": "Նախորդ",
     "Remove stock": "Հանել պաշար", "Review replenishment": "Վերանայել համալրումը", "Save Product": "Պահպանել ապրանքը", "Save User": "Պահպանել օգտատիրոջը",
-    "Save changes": "Պահպանել փոփոխությունները", "Search": "Որոնում", "Send reset link": "Ուղարկել վերականգնման հղում", "Set quantity": "Սահմանել քանակ",
-    "Sign in": "Մուտք", "Transfer stock": "Փոխանցել պաշար", "View purchases": "Դիտել գնումները", "View sales": "Դիտել վաճառքները",
-    "← Back to Products": "← Վերադառնալ ապրանքներին", "← Back to Sales": "← Վերադառնալ վաճառքներին", "Back to sign in": "Վերադառնալ մուտք",
-    "Create an account": "Ստեղծել հաշիվ", "Forgot password?": "Մոռացե՞լ եք գաղտնաբառը",
+    "Save changes": "Պահպանել փոփոխությունները", "Search": "Որոնում", "Set quantity": "Սահմանել քանակ",
+    "Transfer stock": "Փոխանցել պաշար", "View purchases": "Դիտել գնումները", "View sales": "Դիտել վաճառքները",
+    "← Back to Products": "← Վերադառնալ ապրանքներին", "← Back to Sales": "← Վերադառնալ վաճառքներին", 
 
     /* labels + fields */
     "Amount ($) *": "Գումար ($) *", "Amount paid": "Վճարված գումար", "Available at source": "Հասանելի է աղբյուրում", "Category": "Կատեգորիա",
-    "Category *": "Կատեգորիա *", "Confirm password": "Հաստատեք գաղտնաբառը", "Created by": "Ստեղծել է", "Customer": "Հաճախորդ", "Date": "Ամսաթիվ",
+    "Category *": "Կատեգորիա *", "Created by": "Ստեղծել է", "Customer": "Հաճախորդ", "Date": "Ամսաթիվ",
     "Date range": "Ամսաթվերի միջակայք", "Day": "Օր", "Week": "Շաբաթ", "Month": "Ամիս", "Year": "Տարի", "Description": "Նկարագրություն",
-    "Due date": "Վճարման ժամկետ", "Email address": "Էլ. հասցե", "Email address *": "Էլ. հասցե *", "Email or username": "Էլ. հասցե կամ օգտանուն",
+    "Due date": "Վճարման ժամկետ", "Email address": "Էլ. հասցե", "Email address *": "Էլ. հասցե *", 
     "End date *": "Ավարտի ամսաթիվ *", "Start date *": "Սկզբի ամսաթիվ *", "Export formats": "Արտահանման ձևաչափեր", "From warehouse *": "Պահեստից *",
-    "To warehouse *": "Դեպի պահեստ *", "Warehouse *": "Պահեստ *", "Full name": "Լրիվ անուն", "Full name *": "Լրիվ անուն *", "Method *": "Եղանակ *",
-    "Notes": "Նշումներ", "Password": "Գաղտնաբառ", "Payment": "Վճարում", "Payment date *": "Վճարման ամսաթիվ *", "Payment status": "Վճարման կարգավիճակ",
+    "To warehouse *": "Դեպի պահեստ *", "Warehouse *": "Պահեստ *", "Full name *": "Լրիվ անուն *", "Method *": "Եղանակ *",
+    "Notes": "Նշումներ", "Payment": "Վճարում", "Payment date *": "Վճարման ամսաթիվ *", "Payment status": "Վճարման կարգավիճակ",
     "Pending balance": "Սպասվող մնացորդ", "Price ($) *": "Գին ($) *", "Product": "Ապրանք", "Product SKU": "Ապրանքի SKU", "Product name *": "Ապրանքի անվանումը *",
     "Quantity *": "Քանակ *", "Quantity to transfer *": "Փոխանցվող քանակ *", "Quantity to add *": "Ավելացվող քանակ *", "Quantity to remove *": "Հանվող քանակ *",
     "New quantity *": "Նոր քանակ *", "New quantity at warehouse": "Նոր քանակը պահեստում", "Remaining at source": "Մնացորդ աղբյուրում",
     "Reference": "Հղում", "Reference / note": "Հղում / նշում", "Registered by": "Գրանցել է",
     "Report type": "Հաշվետվության տեսակ", "Role": "Դեր", "Role *": "Դեր *", "Sale total": "Վաճառքի ընդհանուր գումար", "Select category": "Ընտրեք կատեգորիա",
-    "Select supplier": "Ընտրեք մատակարար", "Sign in as": "Մուտք գործել որպես", "Status": "Կարգավիճակ", "Status *": "Կարգավիճակ *", "Stock status": "Պաշարի կարգավիճակ",
+    "Select supplier": "Ընտրեք մատակարար", "Status": "Կարգավիճակ", "Status *": "Կարգավիճակ *", "Stock status": "Պաշարի կարգավիճակ",
     "Supplier": "Մատակարար", "Supplier *": "Մատակարար *", "Username": "Օգտանուն", "Current stock": "Ընթացիկ պաշար", "Opening stock": "Սկզբնական պաշար",
     "Whole units only.": "Միայն ամբողջ միավորներ։", "Unit selling price in USD.": "Միավորի վաճառքի գինը՝ ԱՄՆ դոլարով։",
     "Category name": "Կատեգորիայի անվանումը", "Customer name": "Հաճախորդի անունը", "Phone": "Հեռախոս", "Vendor name": "Մատակարարի անվանումը",
@@ -76,11 +75,11 @@
 
     /* statuses + words */
     "Active": "Ակտիվ", "Inactive": "Ոչ ակտիվ", "Active vendors": "Ակտիվ մատակարարներ", "Allowed": "Թույլատրված", "Not permitted": "Արգելված է",
-    "Full access": "Լիարժեք հասանելիություն", "In stock": "Առկա է", "Low stock": "Քիչ պաշար",
+    "In stock": "Առկա է", "Low stock": "Քիչ պաշար",
     "Out of stock": "Պաշարը սպառված է", "In transit": "Ճանապարհին", "Received": "Ստացված", "Draft": "Սևագիր", "Paid": "Վճարված",
     "Partially Paid": "Մասնակի վճարված", "Unpaid": "Չվճարված", "Pending": "Սպասվող", "Ready": "Պատրաստ է", "Delivery": "Առաքում",
     "Bank transfer": "Բանկային փոխանցում", "Card": "Քարտ", "Cash": "Կանխիկ", "Unchanged": "Անփոփոխ", "Assigned on save": "Կտրվի պահպանելիս",
-    "Warehouse Worker": "Պահեստապահ", "Warehouse worker": "Պահեստապահ",
+    "Warehouse Worker": "Պահեստապահ", 
     "Business owner": "Բիզնեսի սեփականատեր",
     "All categories": "Բոլոր կատեգորիաները", "All roles": "Բոլոր դերերը", "All statuses": "Բոլոր կարգավիճակները", "All suppliers": "Բոլոր մատակարարները",
     "All locations active": "Բոլոր վայրերն ակտիվ են", "All products": "Բոլոր ապրանքները", 
@@ -107,23 +106,18 @@
     "Changing the quantity here records a stock adjustment. A product with zero quantity is marked Out of stock.": "Քանակը փոխելը գրանցում է պաշարի ճշգրտում։ Զրոյական քանակով ապրանքը նշվում է որպես «Պաշարը սպառված է»։",
     "Choose a category.": "Ընտրեք կատեգորիա։", "Choose a supplier.": "Ընտրեք մատակարար։", "Choose a type and refine the included data.": "Ընտրեք տեսակը և ճշգրտեք ներառվող տվյալները։",
     "Create a new catalog item and set its opening stock quantity.": "Ստեղծեք նոր կատալոգային ապրանք և սահմանեք սկզբնական պաշարի քանակը։",
-    "Create a team account and assign a role.": "Ստեղծեք թիմի հաշիվ և նշանակեք դեր։", "Create your account": "Ստեղծեք ձեր հաշիվը",
+    "Create a team account and assign a role.": "Ստեղծեք թիմի հաշիվ և նշանակեք դեր։", 
     "Daily operations and team management": "Օրական գործառնություններ և թիմի կառավարում",
     "Dashboard, Sales, Statistics and Reports": "Վահանակ, Վաճառքներ, Վիճակագրություն և Հաշվետվություններ",
     "Enter a product name.": "Մուտքագրեք ապրանքի անվանումը։", "Enter a quantity.": "Մուտքագրեք քանակը։", "Enter a valid price.": "Մուտքագրեք վավեր գին։",
     "Enter an amount up to the pending balance.": "Մուտքագրեք գումար՝ մինչև սպասվող մնացորդը։", "Enter a valid email address.": "Մուտքագրեք վավեր էլ. հասցե։",
-    "Enter your work email and we’ll help you get back into your workspace.": "Մուտքագրեք ձեր աշխատանքային էլ. հասցեն, և մենք կօգնենք վերադառնալ ձեր աշխատանքային տարածք։",
-    "Everyone in sync.": "Բոլորը՝ համաձայնեցված։", "Everything in stock.": "Ամեն ինչ՝ պաշարում։", "Forgot your password?": "Մոռացե՞լ եք գաղտնաբառը։",
+    
     "Generate sales, inventory, payment and product reports for the period you need.": "Ստեղծեք վաճառքի, պաշարների, վճարումների և ապրանքների հաշվետվություններ ձեզ անհրաժեշտ ժամանակահատվածի համար։",
-    "Get started with NeoStock. Keep your business in sync.": "Սկսեք NeoStock-ով։ Պահեք ձեր բիզնեսը կառավարելի։", "Give your team the right access": "Տվեք ձեր թիմին ճիշտ հասանելիություն",
     "Goods purchased from vendors, receiving status and vendor payments.": "Մատակարարներից գնված ապրանքներ, ստացման կարգավիճակ և վճարումներ մատակարարներին։",
-    "Inventory and stock operations": "Պաշարներ և պահեստային գործառնություններ",
     "Inventory increases only when a purchase is received. Vendor bills are tracked separately.": "Պաշարը ավելանում է միայն գնումը ստանալիս։ Մատակարարների հաշիվները հաշվառվում են առանձին։",
-    "Keep inventory under control": "Պահեք պաշարները վերահսկողության տակ",
     "Manage team members and control access to sales and inventory work.": "Կառավարեք թիմի անդամներին և վերահսկեք վաճառքի ու պաշարների հասանելիությունը։",
     "Managers have access to every section. Warehouse Workers see inventory work only.": "Ղեկավարները հասանելիություն ունեն բոլոր բաժիններին։ Պահեստային աշխատակիցները տեսնում են միայն պաշարների հետ կապված աշխատանքը։",
-    "New to NeoStock?": "Նո՞ր եք NeoStock-ում", "Already have an account?": "Արդեն ունե՞ք հաշիվ։", "Your business, organized.": "Ձեր բիզնեսը՝ կարգավորված։",
-    "One workspace for your inventory, your team and your next move.": "Մեկ աշխատանքային տարածք ձեր պաշարների, թիմի և հաջորդ քայլի համար։",
+    
     "Open Purchases to see vendor bills, receiving status and purchase details.": "Բացեք «Գնումներ»՝ մատակարարների հաշիվները, ստացման կարգավիճակը և գնման մանրամասները տեսնելու համար։",
     "Organize your catalog. Managers can add, edit and delete categories.": "Կազմակերպեք ձեր կատալոգը։ Ղեկավարները կարող են ավելացնել, խմբագրել և ջնջել կատեգորիաները։",
     "PDF for a shareable summary. Excel for detailed rows and further analysis.": "PDF՝ կիսվելու համար նախատեսված ամփոփման համար։ Excel՝ մանրամասն տողերի և հետագա վերլուծության համար։",
@@ -135,18 +129,16 @@
     "Select a product to adjust its stock. Prices and sales are not available in this view.": "Ընտրեք ապրանք՝ դրա պաշարը ճշգրտելու համար։ Գները և վաճառքները այս դիտման մեջ հասանելի չեն։",
     "Select a sale to view items, payment history and remaining balance.": "Ընտրեք վաճառք՝ ապրանքները, վճարումների պատմությունը և մնացորդը տեսնելու համար։",
     "Select Edit to update a user's details, role or status.": "Ընտրեք «Խմբագրել»՝ օգտատիրոջ տվյալները, դերը կամ կարգավիճակը թարմացնելու համար։",
-    "Stay on top of your business": "Վերահսկեք ձեր բիզնեսը",
     "Stock decreased when this sale was registered. Payments do not change inventory quantities.": "Պաշարը նվազել է այս վաճառքը գրանցելիս։ Վճարումները չեն փոխում պաշարների քանակները։",
     "This field is required.": "Այս դաշտը պարտադիր է։", 
     "Update catalog details and the current stock quantity.": "Թարմացրեք կատալոգի տվյալները և պաշարի ընթացիկ քանակը։",
     "Use a recognizable name and the correct category so your team can find the product quickly.": "Օգտագործեք ճանաչելի անվանում և ճիշտ կատեգորիա, որպեսզի ձեր թիմը արագ գտնի ապրանքը։",
-    "Use the email address linked to your NeoStock account.": "Օգտագործեք ձեր NeoStock հաշվին կապված էլ. հասցեն։", "Welcome back": "Բարի վերադարձ",
     "You can edit product information later from the catalog.": "Ապրանքի տվյալները կարող եք խմբագրել հետագայում՝ կատալոգից։",
     "Add, edit details and delete": "Ավելացնել, խմբագրել մանրամասները և ջնջել", "View stock, adjust quantities": "Դիտել պաշարը, ճշգրտել քանակները",
     "View availability and record stock changes.": "Դիտեք հասանելիությունը և գրանցեք պաշարի փոփոխությունները։", "Manage users and permissions": "Կառավարեք օգտատերերին և թույլտվությունները",
 
     /* dialogs + messages built by scripts */
-    "Edit user": "Խմբագրել օգտատիրոջը", "Purchase details": "Գնման մանրամասներ", "Check your email": "Ստուգեք ձեր էլ. փոստը", "Add purchase": "Ավելացնել գնում",
+    "Edit user": "Խմբագրել օգտատիրոջը", "Purchase details": "Գնման մանրամասներ", "Add purchase": "Ավելացնել գնում",
     "Review and update the record. Save returns to the directory.": "Վերանայեք և թարմացրեք գրառումը։ Պահպանելուց հետո կվերադառնաք ցանկին։",
     "Create a category for grouping products. Prefilled example for the click-through prototype.": "Ստեղծեք կատեգորիա ապրանքները խմբավորելու համար։ Նախապես լրացված օրինակ՝ նախատիպի համար։",
     "Create a new customer record. Prefilled example for the click-through prototype.": "Ստեղծեք նոր հաճախորդի գրառում։ Նախապես լրացված օրինակ՝ նախատիպի համար։",
@@ -155,9 +147,7 @@
     "Save a vendor purchase as a draft. No inventory is changed until the goods are received.": "Պահպանեք մատակարարից գնումը որպես սևագիր։ Պաշարը չի փոխվում մինչև ապրանքների ստացումը։",
     "Goods bought from a vendor. Purchase cost is recorded independently of the selling price.": "Մատակարարից գնված ապրանքներ։ Գնման արժեքը գրանցվում է վաճառքի գնից անկախ։",
     "Update account details, role and status.": "Թարմացրեք հաշվի տվյալները, դերը և կարգավիճակը։",
-    "If an account exists for this email address, you’ll receive a password reset link. Follow the link to choose a new password.": "Եթե այս էլ. հասցեով հաշիվ գոյություն ունի, դուք կստանաք գաղտնաբառի վերականգնման հղում։ Անցեք հղումով՝ նոր գաղտնաբառ ընտրելու համար։",
-    "Can’t find it? Check your spam folder or contact your administrator.": "Չե՞ք գտնում։ Ստուգեք սպամի թղթապանակը կամ դիմեք ձեր ադմինիստրատորին։",
-    "Passwords do not match.": "Գաղտնաբառերը չեն համընկնում։", "Account created. Sign in to continue.": "Հաշիվը ստեղծվեց։ Շարունակելու համար մուտք գործեք։",
+    
     "No payments recorded yet.": "Վճարումներ դեռ չեն գրանցվել։", "Inventory access only": "Միայն պաշարների հասանելիություն",
     "View products, adjust quantities and review stock movements.": "Դիտեք ապրանքները, ճշգրտեք քանակները և վերանայեք պաշարի շարժումները։",
     "Choose two different warehouses.": "Ընտրեք երկու տարբեր պահեստ։", "Not enough stock available at source.": "Աղբյուրում բավարար պաշար չկա։",
@@ -219,23 +209,21 @@
     "Add new": "Ավելացնել նոր",
     "Dashboard and Reports": "Վահանակ և Հաշվետվություններ",
     "Delete sales and purchases": "Ջնջել վաճառքներն ու գնումները",
-    "Full access, team and settings": "Լիարժեք հասանելիություն, թիմ և կարգավորումներ",
-    "Daily sales, purchases and stock": "Օրական վաճառքներ, գնումներ և պաշար",
 
     "All storage locations and their capacity.": "Բոլոր պահեստային վայրերը և դրանց տարողությունը։",
 
     /* attributes */
     "Add specifications, product details or handling notes...": "Ավելացրեք բնութագրեր, ապրանքի մանրամասներ կամ վարվելու նշումներ...", "Adjustment type": "Ճշգրտման տեսակ",
     "Bank transaction reference": "Բանկային գործարքի հղում", "Business summary": "Բիզնեսի ամփոփում", "Choose a username": "Ընտրեք օգտանուն",
-    "Create a password": "Ստեղծեք գաղտնաբառ", "Customer summary": "Հաճախորդների ամփոփում", "Daily revenue, September 2026": "Օրական եկամուտ, Սեպտեմբեր 2026",
+    "Customer summary": "Հաճախորդների ամփոփում", "Daily revenue, September 2026": "Օրական եկամուտ, Սեպտեմբեր 2026",
     "Dark theme": "Մուգ թեմա", "Enter full name": "Մուտքագրեք լրիվ անունը", "Enter product name": "Մուտքագրեք ապրանքի անվանումը",
-    "Enter your password": "Մուտքագրեք ձեր գաղտնաբառը", "Key metrics": "Հիմնական ցուցանիշներ", "Log out": "Դուրս գալ", "Main navigation": "Հիմնական նավիգացիա",
-    "Open assistant": "Բացել օգնականին", "Pagination": "Էջավորում", "Purchase summary": "Գնումների ամփոփում", "Re-enter your password": "Կրկին մուտքագրեք գաղտնաբառը",
+    "Key metrics": "Հիմնական ցուցանիշներ", "Log out": "Դուրս գալ", "Main navigation": "Հիմնական նավիգացիա",
+    "Open assistant": "Բացել օգնականին", "Pagination": "Էջավորում", "Purchase summary": "Գնումների ամփոփում", 
     "Sales summary": "Վաճառքների ամփոփում", "Sales trend over the last 30 days": "Վաճառքի միտումը վերջին 30 օրվա ընթացքում",
     "Search name or email": "Որոնել անուն կամ էլ. հասցե", "Search product name or SKU": "Որոնել ապրանքի անվանում կամ SKU", "Search product or SKU": "Որոնել ապրանք կամ SKU",
     "Search purchase ID or vendor...": "Որոնել գնման № կամ մատակարար...", "Search sale ID or customer": "Որոնել վաճառքի № կամ հաճախորդ",
     "Search vendors...": "Որոնել մատակարարներ...", "Stock adjustment": "Պաշարի ճշգրտում", "Time range": "Ժամանակահատված", "Vendor summary": "Մատակարարների ամփոփում",
-    "Warehouse summary": "Պահեստների ամփոփում", "Your full name": "Ձեր լրիվ անունը", "Toggle theme": "Փոխել թեման", "you@company.com or username": "you@company.com կամ օգտանուն", "Switch language": "Փոխել լեզուն"
+    "Warehouse summary": "Պահեստների ամփոփում", "Toggle theme": "Փոխել թեման", "Switch language": "Փոխել լեզուն"
   };
 
   var NOUN = { category: "կատեգորիա", customer: "հաճախորդ", vendor: "մատակարար", warehouse: "պահեստ", purchase: "գնում", product: "ապրանք", sale: "վաճառք", user: "օգտատեր" };
@@ -351,9 +339,7 @@
       try { localStorage.setItem("neo-lang", lang === "hy" ? "en" : "hy"); } catch (e) {}
       location.reload();
     });
-    var toggle = document.querySelector(".theme-toggle");
-    if (toggle && toggle.parentNode.classList.contains("top-right")) toggle.after(btn);
-    else { btn.classList.add("floating"); (document.querySelector(".auth-right") || document.body).appendChild(btn); }
+    document.querySelector(".theme-toggle").after(btn);
   }
 
   function start() {
