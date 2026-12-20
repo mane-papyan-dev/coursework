@@ -3,7 +3,7 @@
   "use strict";
 
   var CARDS = ".metric, .panel, .summary-card";
-  var BUTTONS = ".neo-action, .secondary-action, .row-action, .wh-btn";
+  var BUTTONS = ".neo-action, .secondary-action";
 
   // Spotlight position follows the pointer inside a card
   document.addEventListener("pointermove", function (e) {
@@ -86,7 +86,7 @@
         return "<option" + (o === f.value ? " selected" : "") + ">" + esc(o) + "</option>";
       }).join("") + "</select>" + CHEV + "</div>";
     } else ctl = '<input class="text-input" id="' + id + '" name="' + f.k + '" type="' + (f.type || "text") + '" value="' + v + '"' + ro + ">";
-    return '<label class="field" data-k="' + f.k + '"><span>' + esc(f.label) + req + "</span>" + ctl + '<em class="err">' + (f.type === "email" ? "Enter a valid email address." : "This field is required.") + "</em></label>";
+    return '<label class="field" data-k="' + f.k + '"><span>' + esc(f.label) + req + "</span>" + ctl + '<em class="err">' + (f.type === "email" ? "Enter a valid email address." : f.type === "number" ? "Enter a number above 0." : "This field is required.") + "</em></label>";
   }
 
   /* opts: title, sub, fields[], submit, cancel, danger, onSubmit(values) */
@@ -114,7 +114,7 @@
       var vals = {}, ok = true;
       (opts.fields || []).forEach(function (f, i) {
         var el = $("#mf-" + i, form), wrap = el.closest(".field"), v = el.value.trim();
-        var bad = (f.req && !v) || (f.type === "email" && v && !/^\S+@\S+\.\S+$/.test(v));
+        var bad = (f.req && !v) || (f.type === "email" && v && !/^\S+@\S+\.\S+$/.test(v)) || (f.type === "number" && v && !(Number(v) > 0));
         wrap.classList.toggle("invalid", bad);
         if (bad) ok = false;
         vals[f.k] = v;
@@ -138,58 +138,55 @@
 
   /* ---------- list pages ---------- */
   var EDIT_SUB = "Review and update the record. Save returns to the directory.";
+  var LINKS = function (view, del) {
+    return '<a href="#" data-act="' + (view ? "view" : "edit") + '">' + (view ? "View" : "Edit") + "</a>" + (del ? '<a class="danger" href="#" data-act="delete">Delete</a>' : "");
+  };
+  /* one entry per page; the field names follow the database columns */
   var CFG = {
     categories: {
       noun: "category", save: "Save category",
-      fields: [{ k: "name", label: "Category name", req: 1 }, { k: "description", label: "Description", type: "textarea" }],
-      sample: { name: "Computer peripherals", description: "Input devices and desktop accessories" },
+      fields: [{ k: "title", label: "Category name", req: 1 }],
+      sample: { title: "Computer peripherals" },
       addSub: "Create a category for grouping products. Prefilled example for the click-through prototype.",
-      cols: { name: 0, description: 1 },
-      row: function (v) { return [v.name, v.description, "0", '<a class="row-action" href="#" data-act="edit">Edit</a> <button class="row-action danger" type="button" data-act="delete">Delete</button>']; },
-      added: function (v) { return "Category “" + v.name + "” added."; },
-      updated: function (v) { return "Category “" + v.name + "” updated."; }
+      cols: { title: 0 },
+      row: function (v) { return [v.title, "0", today(), LINKS(false, true)]; },
+      label: function (v) { return v.title; }
     },
     customers: {
       noun: "customer", save: "Save customer",
-      fields: [{ k: "name", label: "Customer name", req: 1 }, { k: "email", label: "Email address", type: "email" }, { k: "phone", label: "Phone" }],
-      sample: { name: "Sona Petrosyan", email: "sona@example.am", phone: "+374 91 555 105" },
+      fields: [{ k: "first_name", label: "First name", req: 1 }, { k: "last_name", label: "Last name", req: 1 }, { k: "email", label: "Email address", type: "email" }, { k: "phone", label: "Phone" }],
+      sample: { first_name: "Sona", last_name: "Petrosyan", email: "sona@example.am", phone: "+374 91 555 105" },
       addSub: "Create a new customer record. Prefilled example for the click-through prototype.",
-      cols: { name: 0, email: 1, phone: 2 },
-      row: function (v) { return [v.name, v.email, v.phone, "$0.00", '<button class="row-action view" type="button" data-act="edit">Edit</button>']; },
-      added: function (v) { return "Customer “" + v.name + "” added."; },
-      updated: function (v) { return "Customer “" + v.name + "” updated."; }
+      cols: { first_name: 0, last_name: 1, email: 2, phone: 3 },
+      row: function (v) { return [v.first_name, v.last_name, v.email, v.phone, today(), LINKS()]; },
+      label: function (v) { return v.first_name + " " + v.last_name; }
     },
     vendors: {
       noun: "vendor", save: "Save vendor",
-      fields: [{ k: "name", label: "Vendor name", req: 1 }, { k: "contact", label: "Contact person" }, { k: "email", label: "Email address", req: 1, type: "email" }, { k: "phone", label: "Phone" }],
-      sample: { name: "Nova Logistics", contact: "Karen Harutyunyan", email: "orders@novalogistics.am", phone: "+374 77 555 021" },
+      fields: [{ k: "title", label: "Vendor name", req: 1 }, { k: "country", label: "Country", req: 1 }],
+      sample: { title: "Nova Logistics", country: "Armenia" },
       addSub: "Create a new vendor record. Prefilled example for the click-through prototype.",
-      cols: { name: 0, contact: 1, email: 2, phone: 3 },
-      row: function (v) { return [v.name, v.contact, v.email, v.phone, "Active", '<button class="row-action view" type="button" data-act="edit">Edit</button>']; },
-      added: function (v) { return "Vendor “" + v.name + "” added."; },
-      updated: function (v) { return "Vendor “" + v.name + "” updated."; }
+      cols: { title: 0, country: 1 },
+      row: function (v) { return [v.title, v.country, today(), LINKS()]; },
+      label: function (v) { return v.title; }
     },
     warehouses: {
       noun: "warehouse", save: "Save warehouse",
-      fields: [{ k: "name", label: "Warehouse name", req: 1 }, { k: "code", label: "Code", req: 1 }, { k: "location", label: "Location", req: 1 }, { k: "manager", label: "Manager", req: 1 }],
-      sample: { name: "East warehouse", code: "WH-004", location: "Vanadzor · East district", manager: "Narek Sargsyan" },
+      fields: [{ k: "title", label: "Warehouse name", req: 1 }, { k: "type", label: "Type", req: 1 }, { k: "volume", label: "Volume", req: 1 }],
+      sample: { title: "East warehouse", type: "Distribution", volume: "600 m³" },
       addSub: "Create a new warehouse record. Prefilled example for the click-through prototype.",
-      cols: { name: 0, code: 1, location: 2, manager: 3 },
-      row: function (v) { return [v.name, v.code, v.location, v.manager, "Active", '<a class="wh-btn" href="inventory.html">Inventory</a><a class="wh-btn edit" href="#" data-act="edit">Edit</a>']; },
-      rowClass: "row-btns",
-      added: function (v) { return "Warehouse “" + v.name + "” added."; },
-      updated: function (v) { return "Warehouse “" + v.name + "” updated."; }
+      cols: { title: 0, type: 1, volume: 2 },
+      row: function (v) { return [v.title, v.type, v.volume, today()]; },
+      label: function (v) { return v.title; }
     }
   };
 
   function tbody() { return $("table tbody"); }
   function cellsOf(tr) { return $$("td", tr); }
-  function buildRow(cfg, v) {
-    var tr = document.createElement("tr"), cells = cfg.row(v);
-    tr.innerHTML = cells.map(function (c, i) {
-      var last = i === cells.length - 1, isAct = last && /<(a|button) /.test(c);
-      var cls = isAct && cfg.rowClass ? ' class="' + cfg.rowClass + '"' : "";
-      return "<td" + cls + ">" + (isAct ? c : esc(c)) + "</td>";
+  function newRow(cells) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = cells.map(function (c) {
+      return /^<a /.test(c) ? '<td class="row-links">' + c + "</td>" : "<td>" + esc(c) + "</td>";
     }).join("");
     tr.className = "flash-row";
     return tr;
@@ -202,102 +199,86 @@
   function withValues(fields, vals) {
     return fields.map(function (f) { var g = {}; for (var k in f) g[k] = f[k]; g.value = vals[f.k] || ""; return g; });
   }
+  function done(msg) { setSub(msg); toast(msg); }
+  function Cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
 
   function initList() {
     var cfg = CFG[page];
-    if (cfg) {
-      document.addEventListener("click", function (e) {
-        var add = e.target.closest(".page-heading .neo-action, .panel-heading .actions .neo-action");
-        if (add) {
-          e.preventDefault();
-          openDialog({
-            title: "Add " + cfg.noun, sub: cfg.addSub, fields: withValues(cfg.fields, cfg.sample), submit: cfg.save,
-            onSubmit: function (v) {
-              var tr = buildRow(cfg, v); tbody().appendChild(tr);
-              setSub(cfg.added(v)); toast(cfg.added(v));
-              tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
-            }
-          });
-          return;
-        }
-        var act = e.target.closest('[data-act], .row-action, .wh-btn.edit');
-        if (!act) return;
-        var tr = act.closest("tr"); if (!tr || !tbody() || !tbody().contains(tr)) return;
-        var kind = act.getAttribute("data-act") || (/edit/i.test(act.className + act.textContent) ? "edit" : "");
-        if (act.matches("a.wh-btn:not(.edit)")) return;
-        if (kind === "edit") {
-          e.preventDefault();
-          openDialog({
-            title: "Edit " + cfg.noun, sub: EDIT_SUB, fields: withValues(cfg.fields, rowValues(cfg, tr)), submit: "Save changes",
-            onSubmit: function (v) {
-              var c = cellsOf(tr); Object.keys(cfg.cols).forEach(function (k) { c[cfg.cols[k]].textContent = v[k]; });
-              tr.classList.remove("flash-row"); void tr.offsetWidth; tr.classList.add("flash-row");
-              setSub(cfg.updated(v)); toast(cfg.updated(v));
-            }
-          });
-        } else if (kind === "delete") {
-          e.preventDefault();
-          var name = cellsOf(tr)[0].textContent.trim();
-          confirmDelete(cfg.noun, name, function () { tr.remove(); var m = "Category “" + name + "” deleted."; setSub(m); toast(m); });
-        }
-      });
-    }
-  }
-
-  /* purchases */
-  var ITEMS = { "PO-00912": "20 USB-C Hubs × $49.00", "PO-00911": "50 Packing tape rolls × $47.00", "PO-00910": "16 Desk lamps × $200.00", "PO-00909": "34 Wireless keyboards × $130.00" };
-  function initPurchases() {
-    var statusCell = function (tr) { return cellsOf(tr)[5]; };
     document.addEventListener("click", function (e) {
-      var add = e.target.closest(".page-heading .neo-action");
+      var add = e.target.closest(".page-heading .neo-action, .panel-heading .actions .neo-action");
       if (add) {
         e.preventDefault();
-        var vendors = $$("table tbody tr").map(function (r) { return cellsOf(r)[2].textContent.trim(); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
-        var whs = $$("table tbody tr").map(function (r) { return cellsOf(r)[3].textContent.trim(); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
         openDialog({
-          title: "Add purchase", sub: "Save a vendor purchase as a draft. No inventory is changed until the goods are received.", submit: "Save purchase",
-          fields: [
-            { k: "vendor", label: "Vendor", req: 1, type: "select", options: vendors, value: "Tech Supply Co." },
-            { k: "warehouse", label: "Warehouse", req: 1, type: "select", options: whs, value: "Main warehouse" },
-            { k: "product", label: "Product", req: 1, value: "USB-C Hub · PR-00118" },
-            { k: "qty", label: "Quantity × unit cost", value: "20 × $49.00 = $980.00" },
-            { k: "status", label: "Purchase status", type: "select", options: ["Draft", "Received", "In transit"], value: "Draft" }
-          ],
+          title: "Add " + cfg.noun, sub: cfg.addSub, fields: withValues(cfg.fields, cfg.sample), submit: cfg.save,
           onSubmit: function (v) {
-            var max = 0; $$("table tbody tr").forEach(function (r) { var n = parseInt(cellsOf(r)[0].textContent.replace(/\D/g, ""), 10); if (n > max) max = n; });
-            var id = "PO-" + String(max + 1).padStart(5, "0");
-            var m = v.qty.match(/=\s*(\$[\d,.]+)/), total = m ? m[1] : "$0.00";
-            var tr = document.createElement("tr"); tr.className = "flash-row";
-            tr.innerHTML = [id, today(), v.vendor, v.warehouse, total, v.status].map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") +
-              '<td class="po-actions"><button class="row-action view" type="button">View</button><a class="del" href="#">Delete</a></td>';
-            ITEMS[id] = v.qty.split("=")[0].trim().replace(/^(\d+)\s*×/, "$1 " + v.product.split("·")[0].trim() + " ×");
-            tbody().appendChild(tr);
-            var msg = (v.status === "Draft" ? "Draft " : "Purchase ") + id + " saved. Inventory changes only when goods are received.";
-            setSub(msg); toast(msg);
+            var tr = newRow(cfg.row(v)); tbody().appendChild(tr);
+            done(Cap(cfg.noun) + " “" + cfg.label(v) + "” added.");
+            tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
           }
         });
         return;
       }
-      var view = e.target.closest(".row-action.view");
-      if (view && tbody().contains(view)) {
-        e.preventDefault();
-        var tr = view.closest("tr"), c = cellsOf(tr), id = c[0].textContent.trim(), st = c[5].textContent.trim();
+      var act = e.target.closest("[data-act]");
+      var tr = act && act.closest("tr"); if (!tr || !tbody().contains(tr)) return;
+      e.preventDefault();
+      if (act.dataset.act === "edit") {
         openDialog({
-          title: "Purchase details", sub: "Goods bought from a vendor. Purchase cost is recorded independently of the selling price.", cancel: "Close",
+          title: "Edit " + cfg.noun, sub: EDIT_SUB, fields: withValues(cfg.fields, rowValues(cfg, tr)), submit: "Save changes",
+          onSubmit: function (v) {
+            var c = cellsOf(tr); Object.keys(cfg.cols).forEach(function (k) { c[cfg.cols[k]].textContent = v[k]; });
+            tr.classList.remove("flash-row"); void tr.offsetWidth; tr.classList.add("flash-row");
+            done(Cap(cfg.noun) + " “" + cfg.label(v) + "” updated.");
+          }
+        });
+      } else if (act.dataset.act === "delete") {
+        var name = cellsOf(tr)[0].textContent.trim();
+        confirmDelete(cfg.noun, name, function () { tr.remove(); done(Cap(cfg.noun) + " “" + name + "” deleted."); });
+      }
+    });
+  }
+
+  /* purchases: id, date, product, quantity, price, vendor, total */
+  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function initPurchases() {
+    document.addEventListener("click", function (e) {
+      var add = e.target.closest(".page-heading .neo-action");
+      if (add) {
+        e.preventDefault();
+        var vendors = $$("table tbody tr").map(function (r) { return cellsOf(r)[5].textContent.trim(); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+        openDialog({
+          title: "Add purchase", sub: "Record goods bought from a vendor. Purchase cost is recorded independently of the selling price.", submit: "Save purchase",
           fields: [
-            { k: "a", label: "Vendor / warehouse", readonly: 1, value: c[2].textContent.trim() + " / " + c[3].textContent.trim() },
-            { k: "b", label: "Items", readonly: 1, value: ITEMS[id] || "Items recorded on " + id },
-            { k: "c", label: "Purchase total", readonly: 1, value: c[4].textContent.trim() },
-            { k: "d", label: "Receiving status", readonly: 1, value: st + (st === "Received" ? " · " + c[1].textContent.trim() : "") }
-          ]
+            { k: "vendor", label: "Vendor", req: 1, type: "select", options: vendors, value: "Tech Supply Co." },
+            { k: "product", label: "Product", req: 1, value: "USB-C Hub" },
+            { k: "qty", label: "Quantity", req: 1, type: "number", value: "20" },
+            { k: "price", label: "Price per unit ($)", req: 1, type: "number", value: "49.00" }
+          ],
+          onSubmit: function (v) {
+            var max = 0; $$("table tbody tr").forEach(function (r) { var n = parseInt(cellsOf(r)[0].textContent.replace(/\D/g, ""), 10); if (n > max) max = n; });
+            var id = "PO-" + String(max + 1).padStart(5, "0");
+            var tr = newRow([id, today(), v.product, v.qty, money(Number(v.price)), v.vendor, money(v.qty * v.price), LINKS(true, true)]);
+            tbody().appendChild(tr);
+            done("Purchase " + id + " added.");
+          }
         });
         return;
       }
-      var del = e.target.closest("a.del");
-      if (del) {
-        e.preventDefault();
-        var tr2 = del.closest("tr"), id2 = cellsOf(tr2)[0].textContent.trim();
-        confirmDelete("purchase", id2, function () { tr2.remove(); var m = "Purchase " + id2 + " deleted."; setSub(m); toast(m); });
+      var act = e.target.closest("[data-act]");
+      var tr = act && act.closest("tr"); if (!tr || !tbody().contains(tr)) return;
+      e.preventDefault();
+      var c = cellsOf(tr), id = c[0].textContent.trim();
+      if (act.dataset.act === "view") {
+        openDialog({
+          title: "Purchase details", sub: "Goods bought from a vendor. Purchase cost is recorded independently of the selling price.", cancel: "Close",
+          fields: [
+            { k: "a", label: "Vendor", readonly: 1, value: c[5].textContent.trim() },
+            { k: "b", label: "Product", readonly: 1, value: c[2].textContent.trim() },
+            { k: "c", label: "Quantity × price", readonly: 1, value: c[3].textContent.trim() + " × " + c[4].textContent.trim() },
+            { k: "d", label: "Purchase total", readonly: 1, value: c[6].textContent.trim() }
+          ]
+        });
+      } else if (act.dataset.act === "delete") {
+        confirmDelete("purchase", id, function () { tr.remove(); done("Purchase " + id + " deleted."); });
       }
     });
   }
@@ -305,9 +286,9 @@
   /* products + sales */
   function productParams(tr) {
     var c = cellsOf(tr);
-    return "name=" + encodeURIComponent(c[0].textContent.trim()) + "&category=" + encodeURIComponent(c[1].textContent.trim()) +
-      "&qty=" + encodeURIComponent(c[2].textContent.trim()) + "&price=" + encodeURIComponent(c[3].textContent.replace("$", "").trim()) +
-      "&supplier=" + encodeURIComponent(c[4].textContent.trim());
+    return "name=" + encodeURIComponent(c[0].textContent.trim()) + "&artikul=" + encodeURIComponent(c[1].textContent.trim()) + "&category=" + encodeURIComponent(c[2].textContent.trim()) +
+      "&qty=" + encodeURIComponent(c[3].textContent.trim()) + "&price=" + encodeURIComponent(c[4].textContent.replace("$", "").trim()) +
+      "&vendor=" + encodeURIComponent(c[5].textContent.trim());
   }
   function stockStatus(q) {
     q = parseInt(q, 10) || 0;
@@ -317,7 +298,7 @@
     var f = flashGet();
     if (f && f.type === "product") {
       var v = f.v, tr;
-      var html = "<td>" + esc(v.name) + "</td><td>" + esc(v.category) + "</td><td>" + esc(v.qty) + "</td><td>$" + esc(Number(v.price || 0).toFixed(2)) + "</td><td>" + esc(v.supplier) + "</td><td>" + stockStatus(v.qty) + '</td><td class="row-links"><a href="#" data-p="edit">Edit</a><a class="danger" href="#">Delete</a></td>';
+      var html = "<td>" + esc(v.name) + "</td><td>" + esc(v.artikul) + "</td><td>" + esc(v.category) + "</td><td>" + esc(v.qty) + "</td><td>$" + esc(Number(v.price || 0).toFixed(2)) + "</td><td>" + esc(v.vendor) + "</td><td>" + stockStatus(v.qty) + '</td><td class="row-links"><a href="#">Edit</a><a class="danger" href="#">Delete</a></td>';
       if (f.old) {
         $$("tbody tr").some(function (r) { if (cellsOf(r)[0].textContent.trim() === f.old) { tr = r; return true; } });
         if (tr) tr.innerHTML = html;
@@ -352,24 +333,24 @@
     });
   }
 
-  /* users: edit dialog (capture so it wins over the inline editor) */
+  /* users: edit dialog (capture so it wins over the form on the page) */
+  var ROLES = ["Admin", "Manager", "Warehouse Worker"];
   function initUsers() {
     document.addEventListener("click", function (e) {
-      var b = e.target.closest("table .adjust-link"); if (!b || !/edit/i.test(b.textContent)) return;
+      var b = e.target.closest("#u-table [data-act=edit]"); if (!b) return;
       e.stopPropagation(); e.preventDefault();
-      var tr = b.closest("tr"), c = cellsOf(tr);
+      var tr = b.closest("tr"), c = cellsOf(tr), full = c[0].textContent.trim(), sp = full.indexOf(" ");
       openDialog({
-        title: "Edit user", sub: "Update account details, role and status.", submit: "Save changes",
+        title: "Edit user", sub: "Update account details and role.", submit: "Save changes",
         fields: [
-          { k: "name", label: "Full name", req: 1, value: c[0].textContent.trim() },
-          { k: "email", label: "Email address", req: 1, type: "email", value: c[1].textContent.trim() },
-          { k: "role", label: "Role", type: "select", options: ["Manager", "Warehouse Worker"], value: c[2].textContent.trim() },
-          { k: "status", label: "Status", type: "select", options: ["Active", "Inactive"], value: c[3].textContent.trim() }
+          { k: "first_name", label: "First name", req: 1, value: sp < 0 ? full : full.slice(0, sp) },
+          { k: "last_name", label: "Last name", req: 1, value: sp < 0 ? "" : full.slice(sp + 1) },
+          { k: "username", label: "Username", req: 1, value: c[1].textContent.trim() },
+          { k: "role", label: "Role", type: "select", options: ROLES, value: c[2].textContent.trim() }
         ],
         onSubmit: function (v) {
-          c[0].textContent = v.name; c[1].textContent = v.email; c[2].textContent = v.role;
-          c[3].innerHTML = '<span class="status ' + (v.status === "Active" ? "paid" : "unpaid") + '">' + esc(v.status) + "</span>";
-          tr.classList.add("flash-row"); setSub("User “" + v.name + "” updated."); toast("User “" + v.name + "” updated.");
+          c[0].textContent = v.first_name + " " + v.last_name; c[1].textContent = v.username; c[2].textContent = v.role;
+          tr.classList.add("flash-row"); done("User “" + v.first_name + " " + v.last_name + "” updated.");
         }
       });
     }, true);
@@ -380,7 +361,7 @@
     var q = new URLSearchParams(location.search), edit = page === "edit-product";
     var form = $("#product-form"); if (!form) return;
     if (edit) {
-      ["name", "category", "supplier", "price", "qty"].forEach(function (k) {
+      ["name", "artikul", "category", "vendor", "price", "qty"].forEach(function (k) {
         var el = $("[name=" + k + "]", form), v = q.get(k);
         if (el && v !== null) el.value = v;
       });
@@ -403,7 +384,6 @@
   }
 
   /* ---------- sale details ---------- */
-  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function initSale() {
     var q = new URLSearchParams(location.search);
     var id = q.get("id") || "SL-10481", customer = q.get("customer") || "Anna Poghosyan", date = q.get("date") || "21 Sep 2026";
@@ -412,7 +392,7 @@
     if (paid > 0) { var p1 = Math.round(paid * 0.6); pays = [{ d: "21 Sep, 09:18", r: "PAY-20841", m: "Cash", a: p1 }, { d: "21 Sep, 11:05", r: "PAY-20845", m: "Bank transfer", a: paid - p1 }]; }
     function set(id2, v) { var el = $("#" + id2); if (el) el.textContent = v; }
     set("sd-title", "Sale " + id); set("sd-sub", customer + " · " + date + ", 09:18");
-    set("sd-customer", customer); set("sd-reg", "Mane Papyan");
+    set("sd-customer", customer); set("sd-address", "12 Abovyan St, Yerevan"); set("sd-discount", "0%"); set("sd-order-date", date);
     set("sd-product", product); set("sd-qty", qty); set("sd-unit", money(total / qty)); set("sd-line", money(total)); set("sd-total", money(total)); set("pay-total", money(total));
     function render() {
       var paidNow = pays.reduce(function (s, p) { return s + p.a; }, 0), pending = Math.max(0, total - paidNow);
@@ -420,7 +400,7 @@
       var st = $("#sd-status"); st.textContent = pending === 0 ? "Paid" : paidNow > 0 ? "Partially Paid" : "Unpaid";
       st.className = "status " + (pending === 0 ? "paid" : paidNow > 0 ? "partial" : "unpaid");
       set("pay-count", pays.length + " recorded payment" + (pays.length === 1 ? "" : "s") + " · " + money(paidNow) + " collected to date");
-      $("#pay-body").innerHTML = pays.map(function (p) { return "<tr><td>" + esc(p.d) + "</td><td>" + esc(p.r) + "</td><td>" + esc(p.m) + "</td><td>" + money(p.a) + "</td><td>Mane Papyan</td></tr>"; }).join("") || '<tr><td colspan="5">No payments recorded yet.</td></tr>';
+      $("#pay-body").innerHTML = pays.map(function (p) { return "<tr><td>" + esc(p.d) + "</td><td>" + esc(p.r) + "</td><td>" + esc(p.m) + "</td><td>" + money(p.a) + '</td><td><span class="status paid">Paid</span></td></tr>'; }).join("") || '<tr><td colspan="5">No payments recorded yet.</td></tr>';
       var amt = $("#pay-amount"); amt.value = pending.toFixed(2); amt.disabled = pending === 0;
       $("#pay-submit").disabled = pending === 0;
       upd();
@@ -488,19 +468,34 @@
     });
   }
 
-  /* ---------- role-based access ---------- */
+  /* ---------- role-based access ----------
+     Admin: everything.  Manager: daily work, but no Users / Statistics pages, no deleting sales or
+     purchases and no adding warehouses (see the role-manager rules in style.css).  Worker: inventory only. */
+  var PEOPLE = {
+    admin: { label: "Admin", name: "Mane Papyan", initials: "MP" },
+    manager: { label: "Manager", name: "Lilit Movsisyan", initials: "LM" },
+    worker: { label: "Warehouse Worker", name: "Aram Karapetyan", initials: "AK" }
+  };
   function initRole() {
-    var role = store("neo-role");
-    var sub = { owner: "Business owner", manager: "Manager", worker: "Warehouse Worker" };
+    var role = store("neo-role") || "admin", who = PEOPLE[role] || PEOPLE.admin;
+    document.body.setAttribute("data-role", role);
     var prof = $(".profile");
-    if (role && prof) {
-      var small = $("small", prof); if (small) small.textContent = sub[role] || small.textContent;
-      if (role === "worker") { var av = $(".avatar", prof); if (av) av.textContent = "AK"; var nameNode = prof.querySelector("span:last-child"); if (nameNode && nameNode.firstChild) nameNode.firstChild.nodeValue = "Aram Karapetyan"; }
+    if (prof) {
+      $(".avatar", prof).textContent = who.initials;
+      $("small", prof).textContent = who.label;
+      prof.querySelector("span:last-child").firstChild.nodeValue = who.name;
     }
     $$(".logout").forEach(function (a) { a.setAttribute("href", go("login")); a.addEventListener("click", function () { store("neo-role", null); }); });
+
+    var allowed = { admin: null, manager: ["users", "statistics"], worker: ["inventory"] }[role];
+    if (!allowed) return;
+    var hidden = role === "worker" ? function (p) { return p !== "inventory"; } : function (p) { return allowed.indexOf(p) > -1; };
+    if (hidden(page)) { location.replace(go(role === "worker" ? "inventory" : "index")); return; }
+    $$(".neo-nav a").forEach(function (a) {
+      var target = a.getAttribute("href").split("/").pop().replace(".html", "");
+      if (hidden(target)) a.style.display = "none";
+    });
     if (role !== "worker") return;
-    if (page !== "inventory") { location.replace(go("inventory")); return; }
-    $$(".neo-nav a").forEach(function (a) { if (!/inventory\.html/.test(a.getAttribute("href"))) a.style.display = "none"; });
     var side = $(".neo-sidebar");
     if (side && !$(".role-note", side)) {
       var n = document.createElement("div"); n.className = "role-note panel";

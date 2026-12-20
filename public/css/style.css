@@ -1118,13 +1118,13 @@ tbody tr:nth-child(even) {
 .row-links {
   display: flex;
   align-items: center;
-  gap: 22px;
-  height: 36px;
+  gap: 28px;
+  height: 40px;
 }
 
 .row-links a {
   font-size: 11px;
-  color: var(--link);
+  color: var(--link-soft);
 }
 
 .row-links a.danger {
@@ -1163,8 +1163,7 @@ tbody tr:nth-child(even) {
 
 /* ----- Buttons ----- */
 .neo-action,
-.secondary-action,
-.row-action {
+.secondary-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1184,34 +1183,11 @@ tbody tr:nth-child(even) {
   background: var(--btn-hover-bg);
 }
 
-.secondary-action,
-.row-action {
+.secondary-action {
   background: var(--btn-2-bg);
   border-color: var(--btn-2-border);
   color: var(--btn-2-text);
   box-shadow: none;
-}
-
-.row-action:hover {
-  background: var(--btn-2-hover-bg);
-}
-
-.row-action {
-  padding: 4px 8px;
-  font-size: 9px;
-}
-
-/* "View" button used in purchases / vendors / customers tables */
-.po-actions .row-action.view,
-.vendors-page td .row-action.view,
-.customers-page td .row-action.view {
-  padding: 7px 12px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--link-soft);
-  border-radius: var(--radius-md);
-  border-color: var(--btn-2-border);
-  background: var(--btn-2-bg);
 }
 
 /* Toggle button groups: transfer mode, report type, stats range */
@@ -1797,22 +1773,17 @@ body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
 .inventory-page #inv-table tbody tr:hover { background: var(--row-hover); }
 .inventory-page #inv-table tbody tr.selected { background: var(--row-selected); }
 
-.adjust-link { padding: 0; border: 0; background: none; color: var(--text-label); font: inherit; font-size: 11px; cursor: pointer; }
-.adjust-link:hover { color: var(--cyan); text-decoration: underline; }
-.chg { font-weight: 600; }
-.chg.up { color: var(--mint); }
-.chg.down { color: var(--negative); }
 
 /* Column widths */
-#inv-table th:nth-child(1) { width: 55%; }
-#inv-table th:nth-child(2) { width: 13%; }
-#inv-table th:nth-child(3) { width: 9.5%; }
-#inv-table th:nth-child(4) { width: 13.5%; }
-.inv-main .neo-panel:last-child th:nth-child(1) { width: 16%; }
-.inv-main .neo-panel:last-child th:nth-child(2) { width: 37%; }
-.inv-main .neo-panel:last-child th:nth-child(3) { width: 8%; }
-.inv-main .neo-panel:last-child th:nth-child(4) { width: 10%; }
-.inv-main .neo-panel:last-child th:nth-child(5) { width: 15%; }
+#inv-table th:nth-child(1) { width: 56%; }
+#inv-table th:nth-child(2) { width: 16%; }
+#inv-table th:nth-child(3) { width: 12%; }
+#inv-table th:nth-child(4) { width: 16%; }
+.inv-main .neo-panel:last-child th:nth-child(1) { width: 17%; }
+.inv-main .neo-panel:last-child th:nth-child(2) { width: 28%; }
+.inv-main .neo-panel:last-child th:nth-child(3) { width: 22%; }
+.inv-main .neo-panel:last-child th:nth-child(4) { width: 22%; }
+.inv-main .neo-panel:last-child th:nth-child(5) { width: 11%; }
 
 /* Stock transfer panel */
 .transfer-panel { padding: 16px 16px 18px; }
@@ -1871,16 +1842,14 @@ body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
 .purchases-page table { min-width: 860px; }
 .purchases-page th { height: 38px; padding: 0 14px; }
 .purchases-page td { height: 52px; padding: 0 14px; font-size: 12px; }
-.purchases-page th:nth-child(1) { width: 12%; }
+.purchases-page th:nth-child(1) { width: 9%; }
 .purchases-page th:nth-child(2) { width: 11%; }
-.purchases-page th:nth-child(3) { width: 20%; }
-.purchases-page th:nth-child(4) { width: 20%; }
-.purchases-page th:nth-child(5) { width: 11%; }
-.purchases-page th:nth-child(6) { width: 12.5%; }
-
-.po-actions { white-space: nowrap; }
-.po-actions .del { margin-left: 18px; font-size: 11px; color: var(--danger); }
-.po-actions .del:hover { text-decoration: underline; }
+.purchases-page th:nth-child(3) { width: 18%; }
+.purchases-page th:nth-child(4) { width: 9%; }
+.purchases-page th:nth-child(5) { width: 10%; }
+.purchases-page th:nth-child(6) { width: 18%; }
+.purchases-page th:nth-child(7) { width: 11%; }
+.purchases-page th:nth-child(8) { width: 14%; }
 
 .purchases-page .table-note { margin-top: 14px; font-size: 11px; color: var(--text-dim); }
 .purchases-page .page-heading.with-actions .neo-action { padding: 11px 16px; font-size: 12px; border-radius: var(--radius-md); border-color: var(--btn-glow-border); }
@@ -1891,11 +1860,10 @@ body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
    (search row + "View" button styles live in components.css)
    ========================================================================== */
 
-.vendors-page th:nth-child(1) { width: 21.5%; }
-.vendors-page th:nth-child(2) { width: 16.5%; }
-.vendors-page th:nth-child(3) { width: 23.5%; }
-.vendors-page th:nth-child(4) { width: 16%; }
-.vendors-page th:nth-child(5) { width: 10%; }
+.vendors-page th:nth-child(1) { width: 40%; }
+.vendors-page th:nth-child(2) { width: 25%; }
+.vendors-page th:nth-child(3) { width: 20%; }
+.vendors-page th:nth-child(4) { width: 15%; }
 
 /* ===== pages/customers ===== */
 /* ==========================================================================
@@ -1905,11 +1873,12 @@ body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
 
 .customers-page .metric-copy small { white-space: normal; }
 
-.customers-page th:nth-child(1) { width: 22.5%; }
-.customers-page th:nth-child(2) { width: 28.5%; }
-.customers-page th:nth-child(3) { width: 19%; }
-.customers-page th:nth-child(4) { width: 15%; }
-.customers-page th:nth-child(5) { width: 15%; }
+.customers-page th:nth-child(1) { width: 15%; }
+.customers-page th:nth-child(2) { width: 17%; }
+.customers-page th:nth-child(3) { width: 27%; }
+.customers-page th:nth-child(4) { width: 17%; }
+.customers-page th:nth-child(5) { width: 14%; }
+.customers-page th:nth-child(6) { width: 10%; }
 
 /* ===== pages/sales ===== */
 /* ==========================================================================
@@ -1933,9 +1902,6 @@ body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
 .sales-page th:nth-child(7) { width: 11%; }
 .sales-page th:nth-child(8) { width: 12%; }
 
-.sales-page .row-links { gap: 28px; height: 40px; }
-.sales-page .row-links a { color: var(--link-soft); }
-.sales-page .row-links a.danger { color: var(--danger); }
 .sales-page .status { font: 500 9.5px var(--font); padding: 3px 8px; }
 .sales-page .table-footer { margin-top: 14px; }
 
@@ -2089,12 +2055,14 @@ body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
 .users-page td { height: 40px; }
 .users-page .status { font: 500 9.5px var(--font); padding: 3px 9px; }
 
-.users-table th:nth-child(1) { width: 21%; }
-.users-table th:nth-child(2) { width: 44%; }
-.users-table th:nth-child(3) { width: 17%; }
-.users-table th:nth-child(4) { width: 10%; }
-.perm-table th:nth-child(1) { width: 45%; }
-.perm-table th:nth-child(2) { width: 25%; }
+.users-table th:nth-child(1) { width: 32%; }
+.users-table th:nth-child(2) { width: 28%; }
+.users-table th:nth-child(3) { width: 25%; }
+.users-table th:nth-child(4) { width: 15%; }
+.perm-table th:nth-child(1) { width: 43%; }
+.perm-table th:nth-child(2) { width: 19%; }
+.perm-table th:nth-child(3) { width: 19%; }
+.perm-table th:nth-child(4) { width: 19%; }
 .perm-table td { height: 33px; }
 .users-page .perm-panel .table-wrap { margin-top: 16px; }
 
@@ -2150,11 +2118,11 @@ body:is(.inventory-page, .sales-page, .reports-page, .users-page) .neo-panel {
 }
 
 /* ---------- Smooth transitions on interactive things ---------- */
-.neo-nav a, .neo-action, .secondary-action, .row-action, .wh-btn,
+.neo-nav a, .neo-action, .secondary-action,
 .range-btn, .mode-grid button, .type-grid button, .pager button,
 .theme-toggle, .logout, .avatar, .chatbot, .status, .brand-cube,
 .metric, .panel, .summary-card, .stock-row, .cat-row, .tp-row, .rs-row,
-.text-input, .select select, .row-links a, .adjust-link, .metric-icon, .sc-icon,
+.text-input, .select select, .row-links a, .metric-icon, .sc-icon,
 tbody tr, .workspace-art img, .donut {
   transition:
     transform var(--t-med) var(--ease),
@@ -2220,13 +2188,12 @@ tbody tr, .workspace-art img, .donut {
 .metric:hover::before, .panel:hover::before, .summary-card:hover::before { opacity: 1; }
 
 /* ---------- Buttons ---------- */
-.neo-action, .secondary-action, .row-action, .wh-btn { position: relative; overflow: hidden; }
+.neo-action, .secondary-action { position: relative; overflow: hidden; }
 
-.neo-action:hover, .secondary-action:hover, .wh-btn:hover {
+.neo-action:hover, .secondary-action:hover {
   box-shadow: var(--btn-glow-shadow);
 }
-.row-action:hover { border-color: var(--accent); box-shadow: 0 0 10px rgba(var(--glow-rgb), .4); }
-.neo-action:active, .secondary-action:active, .row-action:active, .wh-btn:active,
+.neo-action:active, .secondary-action:active,
 .range-btn:active, .mode-grid button:active, .type-grid button:active, .pager button:active {
   transform: scale(.97);
 }
@@ -2247,7 +2214,7 @@ tbody tr, .workspace-art img, .donut {
 tbody tr { cursor: default; }
 tbody tr:hover { background: var(--row-hover); box-shadow: inset 3px 0 0 var(--accent); }
 tbody tr:hover td:first-child { color: var(--text-strong); }
-.row-links a:hover, .adjust-link:hover { text-shadow: 0 0 8px rgba(var(--glow-rgb), .5); }
+.row-links a:hover { text-shadow: 0 0 8px rgba(var(--glow-rgb), .5); }
 
 .cat-row:hover, .tp-row:hover, .rs-row:hover {
   transform: translateX(4px);
@@ -2413,11 +2380,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 tr.flash-row td { animation: rowFlash 2.4s ease; }
 @keyframes rowFlash { 0%, 55% { background: rgba(var(--glow-rgb), .22); } 100% { background: transparent; } }
 
-.row-action.danger, .row-action.danger-act {
-  border-color: var(--negative);
-  color: var(--negative);
-}
-
 /* ---------- Form pages (add / edit product) ---------- */
 .form-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
 .form-card, .side-card { padding: 20px 22px; }
@@ -2542,9 +2504,11 @@ tr.flash-row td { animation: rowFlash 2.4s ease; }
 .lang-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
+  width: 66px;
   height: 30px;
-  padding: 0 10px;
+  padding: 0;
   border: 1px solid var(--switch-border);
   border-radius: 10px;
   background: var(--switch-track);
@@ -2571,3 +2535,8 @@ html[lang="hy"] .neo-action, html[lang="hy"] .secondary-action { white-space: no
 html[lang="hy"] .metric-copy div, html[lang="hy"] .metric-copy small { white-space: normal; line-height: 1.25; font-size: 11px; }
 html[lang="hy"] .stock-row span { min-width: 0; font-size: 10.5px; }
 html[lang="hy"] .stock-row { gap: 4px; }
+
+/* ---------- Manager role: no deleting sales/purchases, no adding warehouses ---------- */
+body[data-role="manager"].sales-page .row-links a.danger,
+body[data-role="manager"].purchases-page .row-links a.danger,
+body[data-role="manager"].warehouses-page .page-heading .neo-action { display: none; }

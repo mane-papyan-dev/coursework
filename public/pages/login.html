@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Noto+Sans+Armenian:wght@300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
   <script src="../js/app.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
 </head>
 
 <body class="auth-page">
@@ -36,8 +38,8 @@
         <label class="field"><span>Password</span><input class="text-input" name="password" type="password" placeholder="Enter your password" data-req="1" autocomplete="off"><em class="err">This field is required.</em></label>
         <div class="auth-row-end"><a class="auth-link" href="forgot-password.html">Forgot password?</a></div>
         <p class="auth-label">Sign in as</p>
-        <button class="role-card" type="button" data-role="owner"><span><strong>Business owner</strong><small>Business overview, team and settings</small></span><em>Sign in</em></button>
-        <button class="role-card" type="button" data-role="manager"><span><strong>Manager</strong><small>Daily operations and team management</small></span><em>Sign in</em></button>
+        <button class="role-card" type="button" data-role="admin"><span><strong>Admin</strong><small>Full access, team and settings</small></span><em>Sign in</em></button>
+        <button class="role-card" type="button" data-role="manager"><span><strong>Manager</strong><small>Daily sales, purchases and stock</small></span><em>Sign in</em></button>
         <button class="role-card" type="button" data-role="worker"><span><strong>Warehouse worker</strong><small>Inventory and stock operations</small></span><em>Sign in</em></button>
         <p class="auth-alt">New to NeoStock? <a class="auth-link" href="register.html">Create an account</a></p>
       </div>
