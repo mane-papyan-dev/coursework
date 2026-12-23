@@ -25,7 +25,7 @@
   </style>
   <script src="../js/theme.js"></script>
   <script src="../js/app.js" defer></script>
-  <script src="../js/i18n.js" defer></script>
+  <script src="../js/i18n.js"></script>
 </head>
 
 <body class="products-page inventory-page">
@@ -158,7 +158,7 @@
       var rows = Array.prototype.slice.call(document.querySelectorAll('#inv-table tbody tr'));
       var mode = 'transfer', avail = 3, name = 'USB-C Hub', sku = 'PR-00118';
       var titles = { add: 'Add stock', remove: 'Remove stock', set: 'Set quantity', transfer: 'Transfer stock' };
-      var units = function (n) { return n + (n === 1 ? ' unit' : ' units'); };
+      var units = function (n) { return t(n === 1 ? '{n} unit' : '{n} units', { n: n }); };
 
       function render() {
         var q = parseInt($('tp-qty').value, 10) || 0;
@@ -171,10 +171,10 @@
         $('lbl-from').textContent = (mode === 'transfer' ? 'From warehouse *' : 'Warehouse *');
         $('lbl-qty').textContent = { add: 'Quantity to add *', remove: 'Quantity to remove *', set: 'New quantity *', transfer: 'Quantity to transfer *' }[mode];
         $('lbl-rem').textContent = (mode === 'add' || mode === 'set') ? 'New quantity at warehouse' : 'Remaining at source';
-        if (mode === 'add') { rem = avail + q; note = 'Adds ' + units(q) + ' to ' + from + '; total stock increases.'; }
-        else if (mode === 'set') { rem = q; note = 'Sets ' + from + ' to ' + units(q) + '.'; }
-        else if (mode === 'remove') { rem = avail - q; note = 'Removes ' + units(q) + ' from ' + from + '; total stock decreases.'; }
-        else { rem = avail - q; note = 'Moves ' + units(q) + ' to ' + to + '; total stock is unchanged.'; }
+        if (mode === 'add') { rem = avail + q; note = t('Adds {qty} to {from}; total stock increases.', { qty: units(q), from: from }); }
+        else if (mode === 'set') { rem = q; note = t('Sets {from} to {qty}.', { qty: units(q), from: from }); }
+        else if (mode === 'remove') { rem = avail - q; note = t('Removes {qty} from {from}; total stock decreases.', { qty: units(q), from: from }); }
+        else { rem = avail - q; note = t('Moves {qty} to {to}; total stock is unchanged.', { qty: units(q), to: to }); }
         if (mode === 'transfer' && from === to) { bad = true; note = 'Choose two different warehouses.'; }
         if (rem < 0) { bad = true; note = 'Not enough stock available at source.'; }
         if (q <= 0 && mode !== 'set') bad = true;

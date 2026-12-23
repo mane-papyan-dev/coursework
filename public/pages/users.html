@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/theme.js"></script>
   <script src="../js/app.js" defer></script>
-  <script src="../js/i18n.js" defer></script>
+  <script src="../js/i18n.js"></script>
 </head>
 
 <body class="products-page users-page">
@@ -134,11 +134,11 @@
         Array.prototype.forEach.call(tbody.rows, function (tr) {
           var c = tr.cells;
           var ok = (!q || (c[0].textContent + ' ' + c[1].textContent).toLowerCase().indexOf(q) > -1) &&
-            (r === 'All roles' || c[2].textContent === r);
+            (r === 'All roles' || enText(c[2]) === r);
           tr.style.display = ok ? '' : 'none';
           if (ok) n++;
         });
-        $('u-count').textContent = n + (n === 1 ? ' user' : ' users');
+        $('u-count').textContent = t(n === 1 ? '{n} user' : '{n} users', { n: n });
       }
       function reset() {
         $('f-first').value = ''; $('f-last').value = ''; $('f-username').value = '';

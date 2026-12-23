@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
   <script src="js/app.js" defer></script>
-  <script src="js/i18n.js" defer></script>
+  <script src="js/i18n.js"></script>
 </head>
 
 <body class="dashboard-page">
@@ -93,8 +93,7 @@
             </section>
             <section class="analytics">
               <div class="panel chart-panel">
-                <h2><img src="images/icons/sales_over_time.svg" class="tabler-icon"/>
-                  </svg>
+                <h2><img src="images/icons/sales_over_time.svg" class="tabler-icon" alt="">
                   Sales over time · Last 30 days</h2>
                 <div class="chart">
                   <div class="bars">
@@ -109,37 +108,8 @@
                     <div style="height:55px"></div>
                     <div style="height:96px"></div>
                   </div>
-                  <svg viewBox="0 0 824 158" preserveAspectRatio="none"
-                    aria-label="Sales trend over the last 30 days">
-                    <defs>
-                      <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
-                        <stop stop-color="#13b9ff" stop-opacity=".32" />
-                        <stop offset="1" stop-color="#0871c9" stop-opacity=".02" />
-                      </linearGradient>
-                      <filter id="glow">
-                        <feGaussianBlur stdDeviation="3" />
-                      </filter>
-                    </defs>
-                    <path
-                      d="M0,125 C6,124 17,124 37,120 C57,116 92,101 120,100 C148,99 175,116 203,113 C231,110 259,83 287,80 C315,77 342,96 370,94 C398,92 425,68 453,67 C481,66 509,87 537,88 C565,89 592,72 620,74 C648,76 675,105 703,103 C731,101 767,69 787,62 C807,55 818,62 824,62 L824,158 L0,158 Z"
-                      fill="url(#area)" />
-                    <path
-                      d="M0,125 C6,124 17,124 37,120 C57,116 92,101 120,100 C148,99 175,116 203,113 C231,110 259,83 287,80 C315,77 342,96 370,94 C398,92 425,68 453,67 C481,66 509,87 537,88 C565,89 592,72 620,74 C648,76 675,105 703,103 C731,101 767,69 787,62 C807,55 818,62 824,62"
-                      fill="none" stroke="#1cd6ff" stroke-width="4" opacity=".3" filter="url(#glow)" />
-                    <path
-                      d="M0,125 C6,124 17,124 37,120 C57,116 92,101 120,100 C148,99 175,116 203,113 C231,110 259,83 287,80 C315,77 342,96 370,94 C398,92 425,68 453,67 C481,66 509,87 537,88 C565,89 592,72 620,74 C648,76 675,105 703,103 C731,101 767,69 787,62 C807,55 818,62 824,62"
-                      fill="none" stroke="#8af2ff" stroke-width="1.6" vector-effect="non-scaling-stroke" />
-                    <circle cx="37" cy="120" r="2.4" fill="#e5ffff" />
-                    <circle cx="120" cy="100" r="2.4" fill="#e5ffff" />
-                    <circle cx="203" cy="113" r="2.4" fill="#e5ffff" />
-                    <circle cx="287" cy="80" r="2.4" fill="#e5ffff" />
-                    <circle cx="370" cy="94" r="2.4" fill="#e5ffff" />
-                    <circle cx="453" cy="67" r="2.4" fill="#e5ffff" />
-                    <circle cx="537" cy="88" r="2.4" fill="#e5ffff" />
-                    <circle cx="620" cy="74" r="2.4" fill="#e5ffff" />
-                    <circle cx="703" cy="103" r="2.4" fill="#e5ffff" />
-                    <circle cx="787" cy="62" r="2.4" fill="#e5ffff" />
-                  </svg>
+                  <img class="chart-img chart-dark" src="images/sales-chart-dark.png" alt="Sales trend over the last 30 days">
+                  <img class="chart-img chart-light" src="images/sales-chart-light.png" alt="Sales trend over the last 30 days">
                 </div>
               </div>
               <div class="panel low-panel">

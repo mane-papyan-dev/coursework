@@ -129,7 +129,7 @@
   function confirmDelete(noun, label, onYes) {
     openDialog({
       title: "Delete " + noun + "?", small: true, danger: true, submit: "Delete " + noun,
-      sub: "Are you sure you want to delete this " + noun + " (" + label + ")? This cannot be undone.",
+      sub: t("Are you sure you want to delete this " + noun + " ({name})? This cannot be undone.", { name: label }),
       onSubmit: onYes
     });
   }
@@ -202,7 +202,7 @@
           title: "Add " + cfg.noun, fields: cfg.fields, submit: cfg.save,
           onSubmit: function (v) {
             var tr = newRow(cfg.row(v)); tbody().appendChild(tr);
-            done(Cap(cfg.noun) + " “" + cfg.label(v) + "” added.");
+            done(t(Cap(cfg.noun) + " “{name}” added.", { name: cfg.label(v) }));
             tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
           }
         });
@@ -217,12 +217,12 @@
           onSubmit: function (v) {
             var c = cellsOf(tr); Object.keys(cfg.cols).forEach(function (k) { c[cfg.cols[k]].textContent = v[k]; });
             tr.classList.remove("flash-row"); void tr.offsetWidth; tr.classList.add("flash-row");
-            done(Cap(cfg.noun) + " “" + cfg.label(v) + "” updated.");
+            done(t(Cap(cfg.noun) + " “{name}” updated.", { name: cfg.label(v) }));
           }
         });
       } else if (act.dataset.act === "delete") {
         var name = cfg.label(rowValues(cfg, tr));
-        confirmDelete(cfg.noun, name, function () { tr.remove(); done(Cap(cfg.noun) + " “" + name + "” deleted."); });
+        confirmDelete(cfg.noun, name, function () { tr.remove(); done(t(Cap(cfg.noun) + " “{name}” deleted.", { name: name })); });
       }
     });
   }
@@ -248,7 +248,7 @@
             var id = "PO-" + String(max + 1).padStart(5, "0");
             var tr = newRow([id, today(), v.product, v.qty, money(Number(v.price)), v.vendor, money(v.qty * v.price), LINKS(true, true)]);
             tbody().appendChild(tr);
-            done("Purchase " + id + " added.");
+            done(t("Purchase {id} added.", { id: id }));
           }
         });
         return;
@@ -268,7 +268,7 @@
           ]
         });
       } else if (act.dataset.act === "delete") {
-        confirmDelete("purchase", id, function () { tr.remove(); done("Purchase " + id + " deleted."); });
+        confirmDelete("purchase", id, function () { tr.remove(); done(t("Purchase {id} deleted.", { id: id })); });
       }
     });
   }
@@ -304,7 +304,7 @@
       var tr = a.closest("tr"); e.preventDefault();
       if (a.classList.contains("danger")) {
         var name = cellsOf(tr)[0].textContent.trim();
-        confirmDelete("product", name, function () { tr.remove(); var m = "Product “" + name + "” deleted."; setSub(m); toast(m); });
+        confirmDelete("product", name, function () { tr.remove(); var m = t("Product “{name}” deleted.", { name: name }); setSub(m); toast(m); });
       } else location.href = go("edit-product") + "?" + productParams(tr);
     });
   }
@@ -314,7 +314,7 @@
       var tr = a.closest("tr"), c = cellsOf(tr); e.preventDefault();
       if (a.classList.contains("danger")) {
         var id = c[0].textContent.trim();
-        confirmDelete("sale", id, function () { tr.remove(); var m = "Sale " + id + " deleted."; setSub(m); toast(m); });
+        confirmDelete("sale", id, function () { tr.remove(); var m = t("Sale {id} deleted.", { id: id }); setSub(m); toast(m); });
       } else {
         location.href = go("sale-details") + "?id=" + encodeURIComponent(c[0].textContent.trim()) + "&date=" + encodeURIComponent(c[1].textContent.trim()) +
           "&product=" + encodeURIComponent(c[2].textContent.trim()) + "&qty=" + encodeURIComponent(c[3].textContent.trim()) +
@@ -336,11 +336,11 @@
           { k: "first_name", label: "First name", req: 1, value: sp < 0 ? full : full.slice(0, sp) },
           { k: "last_name", label: "Last name", req: 1, value: sp < 0 ? "" : full.slice(sp + 1) },
           { k: "username", label: "Username", req: 1, value: c[1].textContent.trim() },
-          { k: "role", label: "Role", type: "select", options: ROLES, value: c[2].textContent.trim() }
+          { k: "role", label: "Role", type: "select", options: ROLES, value: enText(c[2]) }
         ],
         onSubmit: function (v) {
           c[0].textContent = v.first_name + " " + v.last_name; c[1].textContent = v.username; c[2].textContent = v.role;
-          tr.classList.add("flash-row"); done("User “" + v.first_name + " " + v.last_name + "” updated.");
+          tr.classList.add("flash-row"); done(t("User “{name}” updated.", { name: v.first_name + " " + v.last_name }));
         }
       });
     }, true);
@@ -354,8 +354,8 @@
       confirmDelete("user", name, function () {
         tr.remove();
         var n = $$("#u-table tbody tr").filter(function (r) { return r.style.display !== "none"; }).length;
-        $("#u-count").textContent = n + (n === 1 ? " user" : " users");
-        done("User “" + name + "” deleted.");
+        $("#u-count").textContent = t(n === 1 ? "{n} user" : "{n} users", { n: n });
+        done(t("User “{name}” deleted.", { name: name }));
       });
     });
   }
@@ -364,7 +364,7 @@
       var b = e.target.closest(".history [data-act=delete]"); if (!b) return;
       e.preventDefault();
       var tr = b.closest("tr"), c = cellsOf(tr), name = c[0].textContent.trim();
-      confirmDelete("report", name + " · " + c[1].textContent.trim(), function () { tr.remove(); done("Report “" + name + "” deleted."); });
+      confirmDelete("report", t(name) + " · " + t(c[1].textContent.trim()), function () { tr.remove(); done(t("Report “{name}” deleted.", { name: name })); });
     });
   }
 
@@ -390,7 +390,7 @@
         if (bad) ok = false; v[el.name] = el.value.trim();
       });
       if (!ok) { var f = $(".field.invalid input, .field.invalid select", form); if (f) f.focus(); return; }
-      flashSet({ type: "product", old: edit ? q.get("name") : null, v: v, msg: edit ? "Product “" + v.name + "” updated." : "Product “" + v.name + "” added." });
+      flashSet({ type: "product", old: edit ? q.get("name") : null, v: v, msg: t(edit ? "Product “{name}” updated." : "Product “{name}” added.", { name: v.name }) });
       location.href = go("products");
     });
   }
@@ -403,7 +403,7 @@
     var paid = Math.min(100, Math.round(total / 2)), pays = [];
     if (paid > 0) { var p1 = Math.round(paid * 0.6); pays = [{ d: "21 Sep, 09:18", r: "PAY-20841", m: "Cash", a: p1 }, { d: "21 Sep, 11:05", r: "PAY-20845", m: "Bank transfer", a: paid - p1 }]; }
     function set(id2, v) { var el = $("#" + id2); if (el) el.textContent = v; }
-    set("sd-title", "Sale " + id); set("sd-sub", customer + " · " + date + ", 09:18");
+    set("sd-title", t("Sale {id}", { id: id })); set("sd-sub", customer + " · " + t(date) + ", 09:18");
     set("sd-customer", customer); set("sd-address", "12 Abovyan St, Yerevan"); set("sd-discount", "0%"); set("sd-order-date", date);
     set("sd-product", product); set("sd-qty", qty); set("sd-unit", money(total / qty)); set("sd-line", money(total)); set("sd-total", money(total)); set("pay-total", money(total));
     function render() {
@@ -411,7 +411,7 @@
       set("pay-paid", money(paidNow)); set("pay-pending", money(pending));
       var st = $("#sd-status"); st.textContent = pending === 0 ? "Paid" : paidNow > 0 ? "Partially Paid" : "Unpaid";
       st.className = "status " + (pending === 0 ? "paid" : paidNow > 0 ? "partial" : "unpaid");
-      set("pay-count", pays.length + " recorded payment" + (pays.length === 1 ? "" : "s") + " · " + money(paidNow) + " collected to date");
+      set("pay-count", t(pays.length === 1 ? "{n} recorded payment" : "{n} recorded payments", { n: pays.length }) + " · " + t("{sum} collected to date", { sum: money(paidNow) }));
       $("#pay-body").innerHTML = pays.map(function (p) { return "<tr><td>" + esc(p.d) + "</td><td>" + esc(p.r) + "</td><td>" + esc(p.m) + "</td><td>" + money(p.a) + '</td><td><span class="status paid">Paid</span></td></tr>'; }).join("") || '<tr><td colspan="5">No payments recorded yet.</td></tr>';
       var amt = $("#pay-amount"); amt.value = pending.toFixed(2); amt.disabled = pending === 0;
       $("#pay-submit").disabled = pending === 0;
@@ -420,19 +420,19 @@
     function upd() {
       var paidNow = pays.reduce(function (s, p) { return s + p.a; }, 0), pending = Math.max(0, total - paidNow), a = parseFloat($("#pay-amount").value) || 0;
       var newPaid = paidNow + a, left = Math.max(0, total - newPaid);
-      $("#pay-after").textContent = "Amount paid: " + money(newPaid) + " · Balance: " + money(left) + ". The sale will be marked " + (left === 0 ? "Paid" : "Partially Paid") + " after you save this payment.";
+      $("#pay-after").textContent = t("Amount paid: {paid} · Balance: {left}. The sale will be marked {status} after you save this payment.", { paid: money(newPaid), left: money(left), status: left === 0 ? "Paid" : "Partially Paid" });
     }
     $("#pay-amount").addEventListener("input", upd);
     $("#pay-cancel").addEventListener("click", function () { location.href = go("sales"); });
     $$("[data-back]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); location.href = go("sales"); }); });
-    $("#pay-invoice").addEventListener("click", function () { toast("Invoice for " + id + " is ready (prototype)."); });
+    $("#pay-invoice").addEventListener("click", function () { toast(t("Invoice for {id} is ready (prototype).", { id: id })); });
     $("#pay-submit").addEventListener("click", function () {
       var paidNow = pays.reduce(function (s, p) { return s + p.a; }, 0), pending = total - paidNow;
       var a = parseFloat($("#pay-amount").value), wrap = $("#pay-amount").closest(".field");
       var bad = !(a > 0) || a > pending + 0.001; wrap.classList.toggle("invalid", bad);
       if (bad) { $("#pay-amount").focus(); return; }
-      pays.push({ d: "21 Sep, " + new Date().toTimeString().slice(0, 5), r: "PAY-" + (20846 + pays.length), m: $("#pay-method").value, a: a });
-      render(); toast("Payment of " + money(a) + " recorded.");
+      pays.push({ d: t("21 Sep, {time}", { time: new Date().toTimeString().slice(0, 5) }), r: "PAY-" + (20846 + pays.length), m: $("#pay-method").value, a: a });
+      render(); toast(t("Payment of {sum} recorded.", { sum: money(a) }));
     });
     render();
   }
@@ -539,5 +539,5 @@
     if (page === "add-product" || page === "edit-product") initProductForm();
     if (page === "sale-details") initSale();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  document.addEventListener("DOMContentLoaded", boot);   /* after i18n.js has defined t() */
 })();

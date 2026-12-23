@@ -472,7 +472,8 @@
   .chart svg [stroke]:not([filter]) { stroke: var(--chart-line); }
   .chart svg circle { fill: var(--chart-dot); stroke: var(--chart-dot-stroke); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
   
-  .chart svg {
+  .chart svg,
+  .chart .chart-img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1157,6 +1158,9 @@
     .donut .donut-light { display: none; }
     :root[data-theme="light"] .donut .donut-dark { display: none; }
     :root[data-theme="light"] .donut .donut-light { display: block; }
+    .chart .chart-light { display: none; }
+    :root[data-theme="light"] .chart .chart-dark { display: none; }
+    :root[data-theme="light"] .chart .chart-light { display: block; }
     
     .donut > div {
       position: absolute;

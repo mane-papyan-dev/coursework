@@ -1,8 +1,3 @@
-/* i18n.js — English / Armenian switch.
-   How it works: the page is written in English. When Armenian is selected, every piece of text
-   is looked up in the HY dictionary below (exact match) or in PATTERNS (text with numbers/names).
-   The choice is saved and the page reloads, so switching back to English is just a reload.
-   To add or fix a translation, edit HY or PATTERNS. */
 (function () {
   "use strict";
 
@@ -19,7 +14,7 @@
     "Category list": "Կատեգորիաների ցանկ", "Team members": "Թիմի անդամներ", "Role permissions": "Դերերի թույլտվություններ",
     "Purchase history": "Գնումների պատմություն", "Report history": "Հաշվետվությունների պատմություն",
     "Report configuration": "Հաշվետվության կարգավորումներ", "Warehouse locations": "Պահեստների վայրեր", "Product quantities": "Ապրանքների քանակներ",
-    "Recent stock movements": "Պաշարի վերջին շարժումներ", "Recent sales": "Վերջին վաճառքները", "Customer accounts": "Հաճախորդների հաշիվներ",
+    "Recent stock movements": "Պաշարի վերջին տեղաշարժեր", "Recent sales": "Վերջին վաճառքները", "Customer accounts": "Հաճախորդների հաշիվներ",
     "Most sold products": "Ամենաշատ վաճառվող ապրանքներ", "Sales by category": "Վաճառքներ ըստ կատեգորիաների", "Sales trend": "Վաճառքի միտում",
     "Sales over time": "Վաճառքները ժամանակի ընթացքում",  
     "Inventory statistics": "Պաշարների վիճակագրություն", "Payment statistics": "Վճարումների վիճակագրություն",
@@ -31,7 +26,7 @@
     "ACTION": "ԳՈՐԾՈՂՈՒԹՅՈՒՆ", "ACTIONS": "ԳՈՐԾՈՂՈՒԹՅՈՒՆՆԵՐ", "AMOUNT": "ԳՈՒՄԱՐ", "BALANCE DUE": "ՊԱՐՏՔ", "BY": "ՈՒՄ ԿՈՂՄԻՑ",
     "CATEGORY": "ԿԱՏԵԳՈՐԻԱ", "CHANGE": "ՓՈՓՈԽՈՒԹՅՈՒՆ", "CODE": "ԿՈԴ", "CONTACT": "ԿՈՆՏԱԿՏ", "CUSTOMER": "ՀԱՃԱԽՈՐԴ", "DATE": "ԱՄՍԱԹԻՎ",
     "DESCRIPTION": "ՆԿԱՐԱԳՐՈՒԹՅՈՒՆ", "DOWNLOAD": "ՆԵՐԲԵՌՆՈՒՄ", "EMAIL": "ԷԼ. ՓՈՍՏ", "GENERATED": "ՍՏԵՂԾՎԵԼ Է", "ITEMS": "ԱՊՐԱՆՔՆԵՐ",
-    "LOCATION": "ՏԵՂԱԿԱՅՈՒԹՅՈՒՆ", "MANAGER": "ՄԵՆԵՋԵՐ", "METHOD": "ԵՂԱՆԱԿ", "NAME": "ԱՆՈՒՆ", "ORDER ID": "ՊԱՏՎԵՐԻ ID", "PAYMENT": "ՎՃԱՐՈՒՄ",
+    "LOCATION": "ՀԱՍՑԵ", "MANAGER": "ՄԵՆԵՋԵՐ", "METHOD": "ԵՂԱՆԱԿ", "NAME": "ԱՆՈՒՆ", "ORDER ID": "ՊԱՏՎԵՐԻ ID", "PAYMENT": "ՎՃԱՐՈՒՄ",
     "PERIOD": "ԺԱՄԿԵՏ", "PHONE": "ՀԵՌԱԽՈՍ", "PRICE": "ԳԻՆ", "PRODUCT": "ԱՊՐԱՆՔ", "PRODUCTS": "ԱՊՐԱՆՔՆԵՐ", "PURCHASE": "ԳՆՈՒՄ", "QTY": "ՔԱՆԱԿ",
     "QUANTITY": "ՔԱՆԱԿ", "REASON": "ՊԱՏՃԱՌ", "RECORDED BY": "ԳՐԱՆՑԵԼ Է", "REFERENCE": "ՀՂՈՒՄ", "REPORT": "ՀԱՇՎԵՏՎՈՒԹՅՈՒՆ", "REVENUE": "ԵԿԱՄՈՒՏ",
     "ROLE": "ԴԵՐ", "SALE ID": "ՎԱՃԱՌՔԻ №", "SALES": "ՎԱՃԱՌՔՆԵՐ", "SECTION / CAPABILITY": "ԲԱԺԻՆ / ՀՆԱՐԱՎՈՐՈՒԹՅՈՒՆ", "SHARE": "ԲԱԺԻՆ", "SKU": "SKU",
@@ -215,98 +210,192 @@
     "Warehouse summary": "Պահեստների ամփոփում", "Toggle theme": "Փոխել թեման", "Switch language": "Փոխել լեզուն"
   };
 
-  var NOUN = { category: "կատեգորիա", customer: "հաճախորդ", vendor: "մատակարար", warehouse: "պահեստ", purchase: "գնում", product: "ապրանք", sale: "վաճառք", user: "օգտատեր", report: "հաշվետվություն" };
-  var ACC = { customer: "հաճախորդին", vendor: "մատակարարին", user: "օգտատիրոջը" };   /* people take a different object form */
-  function obj(n) { return ACC[n] || def(NOUN[n]); }
-  function def(n) { return n + (/[աեէըիոօու]$/.test(n) ? "ն" : "ը"); }
-  var VERB = { added: "ավելացվեց", updated: "թարմացվեց", deleted: "ջնջվեց" };
-  var MONTH_SHORT = { Jan: "հունվ", Feb: "փետր", Mar: "մարտ", Apr: "ապր", May: "մայիս", Jun: "հունիս", Jul: "հուլիս", Aug: "օգոս", Sep: "սեպտ", Oct: "հոկտ", Nov: "նոյեմ", Dec: "դեկտ" };
-  var MONTH_GEN = { January: "հունվարի", February: "փետրվարի", March: "մարտի", April: "ապրիլի", May: "մայիսի", June: "հունիսի", July: "հուլիսի", August: "օգոստոսի", September: "սեպտեմբերի", October: "հոկտեմբերի", November: "նոյեմբերի", December: "դեկտեմբերի" };
-  var MONTH_NOM = { January: "Հունվար", February: "Փետրվար", March: "Մարտ", April: "Ապրիլ", May: "Մայիս", June: "Հունիս", July: "Հուլիս", August: "Օգոստոս", September: "Սեպտեմբեր", October: "Հոկտեմբեր", November: "Նոյեմբեր", December: "Դեկտեմբեր" };
-  var DAYS = { Monday: "Երկուշաբթի", Tuesday: "Երեքշաբթի", Wednesday: "Չորեքշաբթի", Thursday: "Հինգշաբթի", Friday: "Ուրբաթ", Saturday: "Շաբաթ", Sunday: "Կիրակի" };
+  /* texts with numbers, dates or separators */
+  Object.assign(HY, {
+    "NeoStock — Dashboard": "NeoStock — Վահանակ",
+    "Monday, 21 September 2026": "Երկուշաբթի, 21 սեպտեմբերի 2026",
+    "+32 this month": "+32 այս ամիս",
+    "88.6% available": "88.6% հասանելի",
+    "12 need attention": "Ուշադրության կարիք՝ 12",
+    "+8.4% vs last month": "+8.4% նախորդ ամսից",
+    "18 open invoices": "18 բաց հաշիվ",
+    "Sales over time · Last 30 days": "Վաճառքները ժամանակի ընթացքում · Վերջին 30 օրում",
+    "3 left": "մնաց 3",
+    "6 left": "մնաց 6",
+    "7 left": "մնաց 7",
+    "9 left": "մնաց 9",
+    "21 Sep, 10:42": "21 սեպտ, 10:42",
+    "21 Sep, 09:18": "21 սեպտ, 09:18",
+    "20 Sep, 16:06": "20 սեպտ, 16:06",
+    "20 Sep, 14:31": "20 սեպտ, 14:31",
+    "NeoStock — Add Product": "NeoStock — Ավելացնել ապրանք",
+    "Opening stock · Whole units only.": "Սկզբնական պաշար · Միայն ամբողջ միավորներ։",
+    "21 Sep 2026": "21 սեպտ 2026",
+    "NeoStock — Categories": "NeoStock — Կատեգորիաներ",
+    "10 Jan 2026": "10 հունվ 2026",
+    "12 Jan 2026": "12 հունվ 2026",
+    "15 Jan 2026": "15 հունվ 2026",
+    "NeoStock — Customers": "NeoStock — Հաճախորդներ",
+    "02 Feb 2026": "02 փետր 2026",
+    "19 Mar 2026": "19 մարտ 2026",
+    "07 May 2026": "07 մայիս 2026",
+    "30 Jul 2026": "30 հուլիս 2026",
+    "NeoStock — Edit Product": "NeoStock — Խմբագրել ապրանքը",
+    "Current stock · Whole units only.": "Ընթացիկ պաշար · Միայն ամբողջ միավորներ։",
+    "NeoStock — Inventory": "NeoStock — Պաշարներ",
+    "1,248 products": "1,248 ապրանք",
+    "42 low-stock items": "42 վերջացող ապրանք",
+    "1,248 products · 42 low-stock items": "1,248 ապրանք · 42 վերջացող ապրանք",
+    "12 Sep 2026": "12 սեպտ 2026",
+    "02 Sep 2026": "02 սեպտ 2026",
+    "28 Aug 2026": "28 օգոս 2026",
+    "05 Sep 2026": "05 սեպտ 2026",
+    "18 Sep 2026": "18 սեպտ 2026",
+    "15 Aug 2026": "15 օգոս 2026",
+    "19 Sep 2026": "19 սեպտ 2026",
+    "3 units": "3 հատ",
+    "1 unit": "1 հատ",
+    "2 units": "2 հատ",
+    "NeoStock — Products": "NeoStock — Ապրանքներ",
+    "Showing 1–8 of 1,248 products": "Ցուցադրված է 1–8 1,248-ից (ապրանք)",
+    "NeoStock — Purchases": "NeoStock — Գնումներ",
+    "September 2026": "Սեպտեմբեր 2026",
+    "20 Sep 2026": "20 սեպտ 2026",
+    "NeoStock — Reports": "NeoStock — Հաշվետվություններ",
+    "01 Sep 2026": "01 սեպտ 2026",
+    "07 Sep 2026": "07 սեպտ 2026",
+    "14 Sep 2026": "14 սեպտ 2026",
+    "Sales report · Ready": "Վաճառքի հաշվետվություն · Պատրաստ է",
+    "01–21 Sep 2026": "01–21 սեպտ 2026",
+    "21 Sep": "21 սեպտ",
+    "Generated 21 Sep at 11:30": "Ստեղծվել է 21 սեպտ, ժ. 11:30",
+    "01–21 Sep 2026 · All categories · Generated 21 Sep at 11:30": "01–21 սեպտ 2026 · Բոլոր կատեգորիաները · Ստեղծվել է 21 սեպտ, ժ. 11:30",
+    "21 Sep, 11:30": "21 սեպտ, 11:30",
+    "As of 20 Sep 2026": "20 սեպտ 2026-ի դրությամբ",
+    "20 Sep, 17:00": "20 սեպտ, 17:00",
+    "01–20 Sep 2026": "01–20 սեպտ 2026",
+    "20 Sep, 16:40": "20 սեպտ, 16:40",
+    "01–31 Aug 2026": "01–31 օգոս 2026",
+    "01 Sep, 09:10": "01 սեպտ, 09:10",
+    "Sale SL-10481": "Վաճառք SL-10481",
+    "21 Sep 2026, 09:18": "21 սեպտ 2026, 09:18",
+    "Anna Poghosyan · 21 Sep 2026, 09:18": "Anna Poghosyan · 21 սեպտ 2026, 09:18",
+    "2 recorded payments": "2 գրանցված վճարում",
+    "$100.00 collected to date": "$100.00 հավաքագրված է մինչ օրս",
+    "2 recorded payments · $100.00 collected to date": "2 գրանցված վճարում · $100.00 հավաքագրված է մինչ օրս",
+    "21 Sep, 11:05": "21 սեպտ, 11:05",
+    "NeoStock — Sales": "NeoStock — Վաճառքներ",
+    "93.3% of total sales": "ընդհանուր վաճառքի 93.3%",
+    "20 Sep, 12:05": "20 սեպտ, 12:05",
+    "19 Sep, 15:48": "19 սեպտ, 15:48",
+    "19 Sep, 11:20": "19 սեպտ, 11:20",
+    "Showing 1–8 of 486 transactions": "Ցուցադրված է 1–8 486-ից (գործարք)",
+    "NeoStock — Statistics": "NeoStock — Վիճակագրություն",
+    "Average sale $380.49": "Միջին արժեք $380.49",
+    "93.3% collection rate": "հավաքագրման մակարդակ 93.3%",
+    "Daily revenue ($) · September 2026": "Օրական եկամուտ ($) · Սեպտեմբեր 2026",
+    "01 Sep": "01 սեպտ",
+    "07 Sep": "07 սեպտ",
+    "14 Sep": "14 սեպտ",
+    "NeoStock — Users": "NeoStock — Օգտատերեր",
+    "4 users": "4 օգտատեր",
+    "First name *": "Անուն *",
+    "Last name *": "Ազգանուն *",
+    "Username *": "Օգտանուն *",
+    "Inventory · View stock, adjust quantities": "Պաշարներ · Դիտել պաշարը, ճշգրտել քանակները",
+    "Products, categories, vendors and purchases · Add and edit": "Ապրանքներ, կատեգորիաներ, մատակարարներ և գնումներ · Ավելացնել և խմբագրել",
+    "Sales and customers · Create and edit": "Վաճառքներ և հաճախորդներ · Ստեղծել և խմբագրել",
+    "Warehouses · View": "Պահեստներ · Դիտել",
+    "Warehouses · Add new": "Պահեստներ · Ավելացնել նոր",
+    "Users & Roles · Manage users and permissions": "Օգտատերեր և դերեր · Կառավարեք օգտատերերին և թույլտվությունները",
+    "NeoStock — Vendors": "NeoStock — Մատակարարներ",
+    "11 Jan 2026": "11 հունվ 2026",
+    "25 Feb 2026": "25 փետր 2026",
+    "09 Apr 2026": "09 ապր 2026",
+    "NeoStock — Warehouses": "NeoStock — Պահեստներ",
+    "14 Jan 2026": "14 հունվ 2026",
+    "03 Mar 2026": "03 մարտ 2026",
+    "22 Jun 2026": "22 հունիս 2026"
+  });
 
-  /* patterns for text that contains numbers or names; r(i) translates the i-th capture */
-  var PATTERNS = [
-    [/^\+(\d+) this month$/, function (m) { return "+" + m[1] + " այս ամիս"; }],
-    [/^(\+?[\d.]+%) vs last month$/, function (m) { return m[1] + " նախորդ ամսից"; }],
-    [/^(\d+) purchases? in transit$/, function (m) { return m[1] + " գնում ճանապարհին"; }],
-    [/^(\d+) units?$/, function (m) { return m[1] + " հատ"; }],
-    [/^([\d,]+) products?$/, function (m) { return m[1] + " ապրանք"; }],
-    [/^(\d+) low-stock items?$/, function (m) { return m[1] + " վերջացող ապրանք"; }],
-    [/^(\d+) need attention$/, function (m) { return "Ուշադրության կարիք՝ " + m[1]; }],
-    [/^(\d+) recorded payments?$/, function (m) { return m[1] + " գրանցված վճարում"; }],
-    [/^(\$[\d,.]+) collected to date$/, function (m) { return m[1] + " հավաքագրված է մինչ օրս"; }],
-    [/^(\d+) open invoices?$/, function (m) { return m[1] + " բաց հաշիվ"; }],
-    [/^(\d+) left$/, function (m) { return "մնաց " + m[1]; }],
-    [/^(\d+) received purchases?$/, function (m) { return m[1] + " ստացված գնում"; }],
-    [/^(\d+) users?$/, function (m) { return m[1] + " օգտատեր"; }],
-    [/^([\d.]+)% available$/, function (m) { return m[1] + "% հասանելի"; }],
-    [/^([\d.]+)% collection rate$/, function (m) { return "հավաքագրման մակարդակ " + m[1] + "%"; }],
-    [/^([\d.]+)% of total sales$/, function (m) { return "ընդհանուր վաճառքի " + m[1] + "%"; }],
-    [/^Average sale (\$[\d,.]+)$/, function (m) { return "Միջին արժեք " + m[1]; }],
-    [/^As of (.+)$/, function (m, t) { return t(m[1]) + "-ի դրությամբ"; }],
-    [/^Generated (.+) at (.+)$/, function (m, t) { return "Ստեղծվել է " + t(m[1]) + ", ժ. " + m[2]; }],
-    [/^Sale (SL-\d+)$/, function (m) { return "Վաճառք " + m[1]; }],
-    [/^Recorded by (.+)$/, function (m) { return "Գրանցել է " + m[1]; }],
-    [/^Showing ([\d–-]+) of ([\d,]+) (products|transactions)$/, function (m) { return "Ցուցադրված է " + m[1] + " " + m[2] + "-ից (" + (m[3] === "products" ? "ապրանք" : "գործարք") + ")"; }],
-    [/^Amount paid: (.+) · Balance: (.+)\. The sale will be marked (Paid|Partially Paid) after you save this payment\.$/, function (m, t) {
-      return "Վճարված գումար՝ " + m[1] + " · Մնացորդ՝ " + m[2] + "։ Վճարումը պահպանելուց հետո վաճառքը կնշվի որպես «" + t(m[3]) + "»։"; }],
-    [/^Payment of (.+) recorded\.$/, function (m) { return m[1] + " վճարումը գրանցվեց։"; }],
-    [/^Invoice for (.+) is ready \(prototype\)\.$/, function (m) { return m[1] + " հաշիվ-ապրանքագիրը պատրաստ է (նախատիպ)։"; }],
-    [/^Items recorded on (.+)$/, function (m) { return "Գնման մեջ գրանցված ապրանքներ՝ " + m[1]; }],
-    [/^Purchase (PO-\d+) deleted\.$/, function (m) { return "Գնում " + m[1] + " ջնջվեց։"; }],
-    [/^Sale (SL-\d+) deleted\.$/, function (m) { return "Վաճառք " + m[1] + " ջնջվեց։"; }],
-    [/^Purchase (PO-\d+) added\.$/, function (m) { return "Գնում " + m[1] + " ավելացվեց։"; }],
-    [/^(Category|Customer|Vendor|Warehouse|Product|User|Report) “(.+)” (added|updated|deleted)\.$/, function (m, t) {
-      var n = NOUN[m[1].toLowerCase()]; return n.charAt(0).toUpperCase() + n.slice(1) + " «" + t(m[2]) + "» " + VERB[m[3]] + "։"; }],
-    [/^Are you sure you want to delete this (category|customer|vendor|warehouse|product|purchase|sale|user|report) \((.+)\)\? This cannot be undone\.$/, function (m, t) {
-      return "Վստա՞հ եք, որ ցանկանում եք ջնջել այս " + obj(m[1]) + " (" + t(m[2]) + ")։ Այս գործողությունը հնարավոր չէ չեղարկել։"; }],
-    [/^Delete (category|customer|vendor|warehouse|product|purchase|sale|user|report)\?$/, function (m) { return "Ջնջե՞լ " + obj(m[1]); }],
-    [/^Delete (category|customer|vendor|warehouse|product|purchase|sale|user|report)$/, function (m) { return "Ջնջել " + obj(m[1]); }],
-    [/^Add (category|customer|vendor|warehouse|purchase)$/, function (m) { return "Ավելացնել " + NOUN[m[1]]; }],
-    [/^Edit (category|customer|vendor|warehouse)$/, function (m) { return "Խմբագրել " + def(NOUN[m[1]]); }],
-    [/^Save (category|customer|vendor|warehouse|purchase)$/, function (m) { return "Պահպանել " + def(NOUN[m[1]]); }],
-    [/^Adds (.+) to (.+); total stock increases\.$/, function (m, t) { return "Ավելացվում է " + t(m[1]) + " (" + t(m[2]) + "). ընդհանուր պաշարը ավելանում է։"; }],
-    [/^Sets (.+) to (.+)\.$/, function (m, t) { return t(m[1]) + "-ում սահմանվում է " + t(m[2]) + "։"; }],
-    [/^Removes (.+) from (.+); total stock decreases\.$/, function (m, t) { return "Հանվում է " + t(m[1]) + " (" + t(m[2]) + "). ընդհանուր պաշարը նվազում է։"; }],
-    [/^Moves (.+) to (.+); total stock is unchanged\.$/, function (m, t) { return "Տեղափոխվում է " + t(m[1]) + " դեպի " + t(m[2]) + ". ընդհանուր պաշարը չի փոխվում։"; }]
-  ];
+  /* messages built by scripts: {name} is filled in by t() */
+  Object.assign(HY, {
+    "{n} unit": "{n} հատ", "{n} units": "{n} հատ", "{n} user": "{n} օգտատեր", "{n} users": "{n} օգտատեր",
+    "{n} recorded payment": "{n} գրանցված վճարում", "{n} recorded payments": "{n} գրանցված վճարում",
+    "{sum} collected to date": "{sum} հավաքագրված է մինչ օրս",
+    "Sale {id}": "Վաճառք {id}", "21 Sep, {time}": "21 սեպտ, {time}",
+    "Purchase {id} added.": "Գնում {id} ավելացվեց։", "Purchase {id} deleted.": "Գնում {id} ջնջվեց։", "Sale {id} deleted.": "Վաճառք {id} ջնջվեց։",
+    "Payment of {sum} recorded.": "{sum} վճարումը գրանցվեց։", "Invoice for {id} is ready (prototype).": "{id} հաշիվ-ապրանքագիրը պատրաստ է (նախատիպ)։",
+    "Amount paid: {paid} · Balance: {left}. The sale will be marked {status} after you save this payment.":
+      "Վճարված գումար՝ {paid} · Մնացորդ՝ {left}։ Վճարումը պահպանելուց հետո վաճառքը կնշվի որպես «{status}»։",
+    "Adds {qty} to {from}; total stock increases.": "Ավելացվում է {qty} ({from}). ընդհանուր պաշարը ավելանում է։",
+    "Sets {from} to {qty}.": "{from}-ում սահմանվում է {qty}։",
+    "Removes {qty} from {from}; total stock decreases.": "Հանվում է {qty} ({from}). ընդհանուր պաշարը նվազում է։",
+    "Moves {qty} to {to}; total stock is unchanged.": "Տեղափոխվում է {qty} դեպի {to}. ընդհանուր պաշարը չի փոխվում։"
+  });
 
-  function dates(s) {
-    if (!/\d|January|February|March|April|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday/.test(s)) return s;
-    s = s.replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g, function (d) { return DAYS[d]; });
-    s = s.replace(/(\d{1,2})\s+(January|February|March|April|June|July|August|September|October|November|December)\b/g, function (a, d, mo) { return d + " " + MONTH_GEN[mo]; });
-    s = s.replace(/\b(January|February|March|April|June|July|August|September|October|November|December)\b/g, function (mo) { return MONTH_NOM[mo]; });
-    s = s.replace(/(\d)\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, function (a, d, mo) { return d + " " + MONTH_SHORT[mo]; });
-    return s;
-  }
+  /* one row per record type: English, Armenian, "the …", object form (people differ) */
+  [["category", "կատեգորիա", "կատեգորիան", "կատեգորիան"], ["customer", "հաճախորդ", "հաճախորդը", "հաճախորդին"],
+   ["vendor", "մատակարար", "մատակարարը", "մատակարարին"], ["warehouse", "պահեստ", "պահեստը", "պահեստը"],
+   ["purchase", "գնում", "գնումը", "գնումը"], ["product", "ապրանք", "ապրանքը", "ապրանքը"], ["sale", "վաճառք", "վաճառքը", "վաճառքը"],
+   ["user", "օգտատեր", "օգտատերը", "օգտատիրոջը"], ["report", "հաշվետվություն", "հաշվետվությունը", "հաշվետվությունը"]
+  ].forEach(function (r) {
+    var en = r[0], En = en.charAt(0).toUpperCase() + en.slice(1), Hy = r[1].charAt(0).toUpperCase() + r[1].slice(1);
+    HY["Add " + en] = HY["Add " + en] || "Ավելացնել " + r[1];
+    HY["Edit " + en] = HY["Edit " + en] || "Խմբագրել " + r[2];
+    HY["Save " + en] = HY["Save " + en] || "Պահպանել " + r[2];
+    HY["Delete " + en] = HY["Delete " + en] || "Ջնջել " + r[3];
+    HY["Delete " + en + "?"] = "Ջնջե՞լ " + r[3];
+    HY["Are you sure you want to delete this " + en + " ({name})? This cannot be undone."] =
+      "Վստա՞հ եք, որ ցանկանում եք ջնջել այս " + r[3] + " ({name})։ Այս գործողությունը հնարավոր չէ չեղարկել։";
+    [["added", "ավելացվեց"], ["updated", "թարմացվեց"], ["deleted", "ջնջվեց"]].forEach(function (v) {
+      HY[En + " “{name}” " + v[0] + "."] = Hy + " «{name}» " + v[1] + "։";
+    });
+  });
 
-  /* English text -> Armenian text */
+  var lang = "en";
+  try { lang = localStorage.getItem("neo-lang") || "en"; } catch (e) {}
+
+  /* English text -> Armenian text; a trailing " *" marks a required field */
   function tr(key) {
     if (HY.hasOwnProperty(key)) return HY[key];
-    if (/ \*$/.test(key)) return tr(key.slice(0, -2)) + " *";
-    for (var i = 0; i < PATTERNS.length; i++) {
-      var m = key.match(PATTERNS[i][0]);
-      if (m) return PATTERNS[i][1](m, tr);
-    }
-    var seps = [" · ", " / ", " — "];
-    for (var j = 0; j < seps.length; j++) {
-      if (key.indexOf(seps[j]) > -1) return key.split(seps[j]).map(tr).join(seps[j]);
-    }
-    return dates(key);
+    if (key.slice(-2) === " *") return tr(key.slice(0, -2)) + " *";
+    return key;
   }
+
+  /* for scripts: t("Sale {id} deleted.", { id: id }) */
+  window.t = function (key, values) {
+    var out = lang === "hy" ? tr(key) : key;
+    Object.keys(values || {}).forEach(function (k) {
+      var v = String(values[k]);
+      out = out.split("{" + k + "}").join(lang === "hy" ? tr(v) : v);
+    });
+    return out;
+  };
 
   var ATTRS = ["placeholder", "aria-label", "title", "alt"];
 
+  /* The English original of an element's text. Scripts that compare or copy translated text use this. */
+  window.enText = function (el) {
+    return Array.prototype.map.call(el.childNodes, function (n) { return n.en || n.textContent; }).join("").trim();
+  };
+
   /* translate all text and attributes inside `root` */
   function translate(root) {
+    /* an <option> without a value uses its text as the value: pin the English one first */
+    var opts = root.tagName === "OPTION" ? [root] : Array.prototype.slice.call(root.querySelectorAll ? root.querySelectorAll("option") : []);
+    opts.forEach(function (o) { if (!o.hasAttribute("value")) o.setAttribute("value", o.textContent.trim()); });
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), node, nodes = [];
     while ((node = walker.nextNode())) {
       if (!node.parentElement.closest("script,style,textarea,[data-no-i18n]")) nodes.push(node);
     }
     nodes.forEach(function (n) {
       var text = n.nodeValue.trim();
-      if (text) n.nodeValue = n.nodeValue.replace(text, function () { return tr(text); });
+      if (!text) return;
+      var out = tr(text);
+      if (out === text) return;
+      n.en = n.nodeValue.replace(/^\s+|\s+$/g, "");
+      n.nodeValue = n.nodeValue.replace(text, function () { return out; });
     });
     var els = root.querySelectorAll ? Array.prototype.slice.call(root.querySelectorAll("[placeholder],[aria-label],[title],[alt]")) : [];
     els.forEach(function (el) {
@@ -315,9 +404,6 @@
   }
 
   /* language button: shows the language you will switch TO */
-  var lang = "en";
-  try { lang = localStorage.getItem("neo-lang") || "en"; } catch (e) {}
-
   function addButton() {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -345,5 +431,5 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  document.addEventListener("DOMContentLoaded", start);
 })();
