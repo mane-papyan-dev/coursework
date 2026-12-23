@@ -15,29 +15,28 @@
     "Business performance": "Բիզնեսի ցուցանիշներ", "Reports": "Հաշվետվություններ",
     "Users & roles": "Օգտատերեր և դերեր", "Users & Roles": "Օգտատերեր և դերեր", "Sales transactions": "Վաճառքի գործարքներ",
     "Warehouse inventory": "Պահեստային պաշարներ", "Edit Product": "Խմբագրել ապրանքը", "Add Product": "Ավելացնել ապրանք",
-    "Product catalog": "Ապրանքների կատալոգ", "Customers directory": "Հաճախորդների ցուցակ", "Vendors directory": "Մատակարարների ցուցակ",
+    "Customers directory": "Հաճախորդների ցուցակ", "Vendors directory": "Մատակարարների ցուցակ",
     "Category list": "Կատեգորիաների ցանկ", "Team members": "Թիմի անդամներ", "Role permissions": "Դերերի թույլտվություններ",
     "Purchase history": "Գնումների պատմություն", "Report history": "Հաշվետվությունների պատմություն",
     "Report configuration": "Հաշվետվության կարգավորումներ", "Warehouse locations": "Պահեստների վայրեր", "Product quantities": "Ապրանքների քանակներ",
-    "Recent stock movements": "Պաշարի վերջին շարժումներ", "Recent sales": "Վերջին վաճառքները", "Recent customer accounts": "Հաճախորդների վերջին հաշիվներ",
+    "Recent stock movements": "Պաշարի վերջին շարժումներ", "Recent sales": "Վերջին վաճառքները", "Customer accounts": "Հաճախորդների հաշիվներ",
     "Most sold products": "Ամենաշատ վաճառվող ապրանքներ", "Sales by category": "Վաճառքներ ըստ կատեգորիաների", "Sales trend": "Վաճառքի միտում",
-    "Sales over time": "Վաճառքները ժամանակի ընթացքում", "Share of revenue": "Եկամտի բաժին", "Selected month": "Ընտրված ամիս",
+    "Sales over time": "Վաճառքները ժամանակի ընթացքում",  
     "Inventory statistics": "Պաշարների վիճակագրություն", "Payment statistics": "Վճարումների վիճակագրություն",
-    "Inventory, stock levels, and sales at a glance.": "Պաշարներ, մնացորդներ և վաճառքներ մեկ հայացքով։",
     "Product information": "Տեղեկություն ապրանքի մասին", "Record details": "Գրառման մանրամասներ", "Before you save": "Պահպանելուց առաջ",
     "Transaction details": "Գործարքի մանրամասներ", "Payment history": "Վճարումների պատմություն", "Audit trail": "Աուդիտի հետք",
     "Record payment": "Գրանցել վճարում", "Record Payment": "Գրանցել վճարում", "After this payment": "Այս վճարումից հետո",
 
     /* table headers */
-    "ACTION": "ԳՈՐԾՈՂՈՒԹՅՈՒՆ", "ACTIONS": "ԳՈՐԾՈՂՈՒԹՅՈՒՆՆԵՐ", "AMOUNT": "ԳՈՒՄԱՐ", "BALANCE DUE": "ՊԱՐՏՔ", "BY": "ԿԱՏԱՐՈՂ",
+    "ACTION": "ԳՈՐԾՈՂՈՒԹՅՈՒՆ", "ACTIONS": "ԳՈՐԾՈՂՈՒԹՅՈՒՆՆԵՐ", "AMOUNT": "ԳՈՒՄԱՐ", "BALANCE DUE": "ՊԱՐՏՔ", "BY": "ՈՒՄ ԿՈՂՄԻՑ",
     "CATEGORY": "ԿԱՏԵԳՈՐԻԱ", "CHANGE": "ՓՈՓՈԽՈՒԹՅՈՒՆ", "CODE": "ԿՈԴ", "CONTACT": "ԿՈՆՏԱԿՏ", "CUSTOMER": "ՀԱՃԱԽՈՐԴ", "DATE": "ԱՄՍԱԹԻՎ",
     "DESCRIPTION": "ՆԿԱՐԱԳՐՈՒԹՅՈՒՆ", "DOWNLOAD": "ՆԵՐԲԵՌՆՈՒՄ", "EMAIL": "ԷԼ. ՓՈՍՏ", "GENERATED": "ՍՏԵՂԾՎԵԼ Է", "ITEMS": "ԱՊՐԱՆՔՆԵՐ",
-    "LOCATION": "ՏԵՂԱԿԱՅՈՒԹՅՈՒՆ", "MANAGER": "ՄԵՆԵՋԵՐ", "METHOD": "ԵՂԱՆԱԿ", "NAME": "ԱՆՈՒՆ", "ORDER ID": "ՊԱՏՎԵՐԻ №", "PAYMENT": "ՎՃԱՐՈՒՄ",
+    "LOCATION": "ՏԵՂԱԿԱՅՈՒԹՅՈՒՆ", "MANAGER": "ՄԵՆԵՋԵՐ", "METHOD": "ԵՂԱՆԱԿ", "NAME": "ԱՆՈՒՆ", "ORDER ID": "ՊԱՏՎԵՐԻ ID", "PAYMENT": "ՎՃԱՐՈՒՄ",
     "PERIOD": "ԺԱՄԿԵՏ", "PHONE": "ՀԵՌԱԽՈՍ", "PRICE": "ԳԻՆ", "PRODUCT": "ԱՊՐԱՆՔ", "PRODUCTS": "ԱՊՐԱՆՔՆԵՐ", "PURCHASE": "ԳՆՈՒՄ", "QTY": "ՔԱՆԱԿ",
     "QUANTITY": "ՔԱՆԱԿ", "REASON": "ՊԱՏՃԱՌ", "RECORDED BY": "ԳՐԱՆՑԵԼ Է", "REFERENCE": "ՀՂՈՒՄ", "REPORT": "ՀԱՇՎԵՏՎՈՒԹՅՈՒՆ", "REVENUE": "ԵԿԱՄՈՒՏ",
     "ROLE": "ԴԵՐ", "SALE ID": "ՎԱՃԱՌՔԻ №", "SALES": "ՎԱՃԱՌՔՆԵՐ", "SECTION / CAPABILITY": "ԲԱԺԻՆ / ՀՆԱՐԱՎՈՐՈՒԹՅՈՒՆ", "SHARE": "ԲԱԺԻՆ", "SKU": "SKU",
     "STATUS": "ԿԱՐԳԱՎԻՃԱԿ", "STOCK": "ՊԱՇԱՐ", "SUPPLIER": "ՄԱՏԱԿԱՐԱՐ", "TOTAL": "ԸՆԴԱՄԵՆԸ", "TOTAL PRICE": "ԸՆԴՀԱՆՈՒՐ ԳԻՆ", "UNIT PRICE": "ՄԻԱՎՈՐԻ ԳԻՆ",
-    "UNITS": "ՄԻԱՎՈՐՆԵՐ", "VENDOR": "ՄԱՏԱԿԱՐԱՐ", "WAREHOUSE": "ՊԱՀԵՍՏ", "WAREHOUSE WORKER": "ՊԱՀԵՍՏԱՅԻՆ ԱՇԽԱՏԱԿԻՑ",
+    "UNITS": "ՔԱՆԱԿ", "VENDOR": "ՄԱՏԱԿԱՐԱՐ", "WAREHOUSE": "ՊԱՀԵՍՏ", "WAREHOUSE WORKER": "ՊԱՀԵՍՏԱՅԻՆ ԱՇԽԱՏԱԿԻՑ",
 
     /* buttons + actions */
     "+ Add Product": "+ Ավելացնել ապրանք", "+ Add User": "+ Ավելացնել օգտատեր", "+ Add customer": "+ Ավելացնել հաճախորդ",
@@ -48,20 +47,20 @@
     "Generate Report": "Ստեղծել հաշվետվություն", "Manage categories": "Կառավարել կատեգորիաները", "Next": "Հաջորդ", "Previous": "Նախորդ",
     "Remove stock": "Հանել պաշար", "Review replenishment": "Վերանայել համալրումը", "Save Product": "Պահպանել ապրանքը", "Save User": "Պահպանել օգտատիրոջը",
     "Save changes": "Պահպանել փոփոխությունները", "Search": "Որոնում", "Set quantity": "Սահմանել քանակ",
-    "Transfer stock": "Փոխանցել պաշար", "View purchases": "Դիտել գնումները", "View sales": "Դիտել վաճառքները",
+    "Transfer stock": "Տեղափոխել պաշար", "View purchases": "Դիտել գնումները", "View sales": "Դիտել վաճառքները",
     "← Back to Products": "← Վերադառնալ ապրանքներին", "← Back to Sales": "← Վերադառնալ վաճառքներին", 
 
     /* labels + fields */
-    "Amount ($) *": "Գումար ($) *", "Amount paid": "Վճարված գումար", "Available at source": "Հասանելի է աղբյուրում", "Category": "Կատեգորիա",
+    "Amount ($) *": "Գումար ($) *", "Amount paid": "Վճարված գումար", "Available at source": "Առկա է", "Category": "Կատեգորիա",
     "Category *": "Կատեգորիա *", "Created by": "Ստեղծել է", "Customer": "Հաճախորդ", "Date": "Ամսաթիվ",
     "Date range": "Ամսաթվերի միջակայք", "Day": "Օր", "Week": "Շաբաթ", "Month": "Ամիս", "Year": "Տարի", "Description": "Նկարագրություն",
     "Due date": "Վճարման ժամկետ", "Email address": "Էլ. հասցե", "Email address *": "Էլ. հասցե *", 
-    "End date *": "Ավարտի ամսաթիվ *", "Start date *": "Սկզբի ամսաթիվ *", "Export formats": "Արտահանման ձևաչափեր", "From warehouse *": "Պահեստից *",
-    "To warehouse *": "Դեպի պահեստ *", "Warehouse *": "Պահեստ *", "Full name *": "Լրիվ անուն *", "Method *": "Եղանակ *",
+    "End date *": "Ավարտի ամսաթիվ *", "Start date *": "Սկզբի ամսաթիվ *", "Export formats": "Արտահանման ձևաչափեր", "From warehouse *": "Որ պահեստից *",
+    "To warehouse *": "Դեպի որ պահեստ *", "Warehouse *": "Պահեստ *", "Full name *": "Լրիվ անուն *", "Method *": "Եղանակ *",
     "Notes": "Նշումներ", "Payment": "Վճարում", "Payment date *": "Վճարման ամսաթիվ *", "Payment status": "Վճարման կարգավիճակ",
     "Pending balance": "Սպասվող մնացորդ", "Price ($) *": "Գին ($) *", "Product": "Ապրանք", "Product SKU": "Ապրանքի SKU", "Product name *": "Ապրանքի անվանումը *",
-    "Quantity *": "Քանակ *", "Quantity to transfer *": "Փոխանցվող քանակ *", "Quantity to add *": "Ավելացվող քանակ *", "Quantity to remove *": "Հանվող քանակ *",
-    "New quantity *": "Նոր քանակ *", "New quantity at warehouse": "Նոր քանակը պահեստում", "Remaining at source": "Մնացորդ աղբյուրում",
+    "Quantity *": "Քանակ *", "Quantity to transfer *": "Տեղափոխվող ապրանքի քանակ *", "Quantity to add *": "Ավելացվող քանակ *", "Quantity to remove *": "Հանվող քանակ *",
+    "New quantity *": "Նոր քանակ *", "New quantity at warehouse": "Նոր քանակը պահեստում", "Remaining at source": "Մնաց",
     "Reference": "Հղում", "Reference / note": "Հղում / նշում", "Registered by": "Գրանցել է",
     "Report type": "Հաշվետվության տեսակ", "Role": "Դեր", "Role *": "Դեր *", "Sale total": "Վաճառքի ընդհանուր գումար", "Select category": "Ընտրեք կատեգորիա",
     "Select supplier": "Ընտրեք մատակարար", "Status": "Կարգավիճակ", "Status *": "Կարգավիճակ *", "Stock status": "Պաշարի կարգավիճակ",
@@ -74,25 +73,25 @@
     "Email": "Էլ. փոստ", "Search customers...": "Որոնել հաճախորդներ...",
 
     /* statuses + words */
-    "Active": "Ակտիվ", "Inactive": "Ոչ ակտիվ", "Active vendors": "Ակտիվ մատակարարներ", "Allowed": "Թույլատրված", "Not permitted": "Արգելված է",
-    "In stock": "Առկա է", "Low stock": "Քիչ պաշար",
-    "Out of stock": "Պաշարը սպառված է", "In transit": "Ճանապարհին", "Received": "Ստացված", "Draft": "Սևագիր", "Paid": "Վճարված",
+    "Active": "Ակտիվ", "Inactive": "Ոչ ակտիվ", "Active vendors": "Ակտիվ մատակարարներ", "Allowed": "Թույլատրված", "Not permitted": "Արգելված",
+    "In stock": "Առկա", "Low stock": "Վերջացող",
+    "Out of stock": "Սպառված", "In transit": "Ճանապարհին", "Received": "Ստացված", "Draft": "Սևագիր", "Paid": "Վճարված",
     "Partially Paid": "Մասնակի վճարված", "Unpaid": "Չվճարված", "Pending": "Սպասվող", "Ready": "Պատրաստ է", "Delivery": "Առաքում",
-    "Bank transfer": "Բանկային փոխանցում", "Card": "Քարտ", "Cash": "Կանխիկ", "Unchanged": "Անփոփոխ", "Assigned on save": "Կտրվի պահպանելիս",
+    "Bank transfer": "Բանկային փոխանցում", "Card": "Քարտ", "Cash": "Կանխիկ", "Unchanged": "Անփոփոխ", "Assigned on save": "Տրվում է պահպանելիս",
     "Warehouse Worker": "Պահեստապահ", 
     "Business owner": "Բիզնեսի սեփականատեր",
     "All categories": "Բոլոր կատեգորիաները", "All roles": "Բոլոր դերերը", "All statuses": "Բոլոր կարգավիճակները", "All suppliers": "Բոլոր մատակարարները",
     "All locations active": "Բոլոր վայրերն ակտիվ են", "All products": "Բոլոր ապրանքները", 
 
-    "units left": "միավոր մնաց", "Last 30 days": "Վերջին 30 օրը", "Last 7 days": "Վերջին 7 օրը",
-    "This month to date": "Այս ամիս մինչ օրս", "Purchases this month": "Այս ամսվա գնումներ",
+    "units left": "ապրանքատեսակ", "Last 30 days": "Վերջին 30 օրում", "Last 7 days": "Վերջին 7 օրում",
+    "This month to date": "Այս ամիս", "Purchases this month": "Այս ամսվա գնումներ",
 
     /* summaries + cards */
-    "Across all customers": "Բոլոր հաճախորդներով", "Across your vendor network": "Ձեր մատակարարների ցանցում", "Across your warehouse network": "Ձեր պահեստների ցանցում",
+    "Across all customers": "Բոլոր հաճախորդներից", "Across your vendor network": "Ձեր մատակարարների ցանցում", "Across your warehouse network": "Ձեր պահեստների ցանցում",
     "Approved suppliers": "Հաստատված մատակարարներ", "Availability": "Հասանելիություն", "Awaiting delivery": "Սպասում է առաքման", "Catalog products": "Կատալոգի ապրանքներ",
-    "Collected": "Հավաքագրված", "Current catalog availability": "Կատալոգի ընթացիկ հասանելիություն", "Current sales payment status": "Վաճառքների վճարման ընթացիկ կարգավիճակ",
+    "Collected": "Հավաքագրված",
     "Customers shown": "Ցուցադրված հաճախորդներ", "Daily revenue ($)": "Օրական եկամուտ ($)", "Low-stock items": "Վերջացող ապրանքներ",
-    "Low-stock products": "Վերջացող ապրանքներ", "Open invoices": "Բաց հաշիվներ", "Paid sales": "Վճարված վաճառքներ", "Payments collected": "Հավաքագրված վճարումներ",
+    "Low-stock products": "Վերջացող ապրանքներ", "Open invoices": "Բաց հաշիվներ", "Paid": "Վճարված", "Payments collected": "Հավաքագրված վճարումներ",
     "Pending payments": "Սպասվող վճարումներ", "Products in stock": "Առկա ապրանքներ", "Purchase value": "Գնումների արժեք", "Received goods": "Ստացված ապրանքներ",
     "Review inventory for replenishment": "Վերանայեք պաշարները համալրման համար", "Revenue": "Եկամուտ", "Total products": "Ընդհանուր ապրանքներ",
     "Total sales": "Ընդհանուր վաճառք", "Transactions": "Գործարքներ", "Payment report": "Վճարումների հաշվետվություն", "Inventory report": "Պաշարների հաշվետվություն",
@@ -100,13 +99,11 @@
 
     /* long sentences */
     "Apply a payment to the remaining balance.": "Կիրառեք վճարում մնացորդի նկատմամբ։",
-    "Balances reflect unpaid sales. Open Sales to view invoices and record customer payments.": "Մնացորդները արտացոլում են չվճարված վաճառքները։ Բացեք «Վաճառքներ»՝ հաշիվները տեսնելու և հաճախորդների վճարումները գրանցելու համար։",
     "Business overview, team and settings": "Բիզնեսի ակնարկ, թիմ և կարգավորումներ",
     "Catalog & stock": "Կատալոգ և պաշար",
     "Changing the quantity here records a stock adjustment. A product with zero quantity is marked Out of stock.": "Քանակը փոխելը գրանցում է պաշարի ճշգրտում։ Զրոյական քանակով ապրանքը նշվում է որպես «Պաշարը սպառված է»։",
     "Choose a category.": "Ընտրեք կատեգորիա։", "Choose a supplier.": "Ընտրեք մատակարար։", "Choose a type and refine the included data.": "Ընտրեք տեսակը և ճշգրտեք ներառվող տվյալները։",
     "Create a new catalog item and set its opening stock quantity.": "Ստեղծեք նոր կատալոգային ապրանք և սահմանեք սկզբնական պաշարի քանակը։",
-    "Create a team account and assign a role.": "Ստեղծեք թիմի հաշիվ և նշանակեք դեր։", 
     "Daily operations and team management": "Օրական գործառնություններ և թիմի կառավարում",
     "Dashboard, Sales, Statistics and Reports": "Վահանակ, Վաճառքներ, Վիճակագրություն և Հաշվետվություններ",
     "Enter a product name.": "Մուտքագրեք ապրանքի անվանումը։", "Enter a quantity.": "Մուտքագրեք քանակը։", "Enter a valid price.": "Մուտքագրեք վավեր գին։",
@@ -118,39 +115,37 @@
     "Manage team members and control access to sales and inventory work.": "Կառավարեք թիմի անդամներին և վերահսկեք վաճառքի ու պաշարների հասանելիությունը։",
     "Managers have access to every section. Warehouse Workers see inventory work only.": "Ղեկավարները հասանելիություն ունեն բոլոր բաժիններին։ Պահեստային աշխատակիցները տեսնում են միայն պաշարների հետ կապված աշխատանքը։",
     
-    "Open Purchases to see vendor bills, receiving status and purchase details.": "Բացեք «Գնումներ»՝ մատակարարների հաշիվները, ստացման կարգավիճակը և գնման մանրամասները տեսնելու համար։",
+    "Open Purchases to see vendor bills, receiving status and purchase details.": "Տե՛ս «Գնումներ»՝ մատակարարների հաշիվները, ստացման կարգավիճակը և գնման մանրամասները տեսնելու համար։",
     "Organize your catalog. Managers can add, edit and delete categories.": "Կազմակերպեք ձեր կատալոգը։ Ղեկավարները կարող են ավելացնել, խմբագրել և ջնջել կատեգորիաները։",
     "PDF for a shareable summary. Excel for detailed rows and further analysis.": "PDF՝ կիսվելու համար նախատեսված ամփոփման համար։ Excel՝ մանրամասն տողերի և հետագա վերլուծության համար։",
     "Quantities reflect the latest recorded movements.": "Քանակները արտացոլում են վերջին գրանցված շարժումները։",
     "Required fields are marked with an asterisk.": "Պարտադիր դաշտերը նշված են աստղանիշով։",
-    "Saving creates the product and records an opening stock movement. A product with zero quantity is marked Out of stock.": "Պահպանելիս ստեղծվում է ապրանքը և գրանցվում է սկզբնական պաշարի շարժում։ Զրոյական քանակով ապրանքը նշվում է որպես «Պաշարը սպառված է»։",
+    "Saving creates the product and records an opening stock movement. A product with zero quantity is marked Out of stock.": "Պահպանելիս ստեղծվում է ապրանքը և գրանցվում է սկզբնական պաշարի շարժում։ Զրոյական քանակով ապրանքը նշվում է որպես «Սպառված»։",
     "See Sales for full payment history": "Տե՛ս «Վաճառքներ»՝ վճարումների ամբողջ պատմության համար",
     "Select a location to view products and adjust stock quantities.": "Ընտրեք վայր՝ ապրանքները տեսնելու և պաշարի քանակները ճշգրտելու համար։",
-    "Select a product to adjust its stock. Prices and sales are not available in this view.": "Ընտրեք ապրանք՝ դրա պաշարը ճշգրտելու համար։ Գները և վաճառքները այս դիտման մեջ հասանելի չեն։",
+    "Select a product to adjust its stock.": "Ընտրեք ապրանք՝ դրա պաշարը ճշգրտելու համար։",
     "Select a sale to view items, payment history and remaining balance.": "Ընտրեք վաճառք՝ ապրանքները, վճարումների պատմությունը և մնացորդը տեսնելու համար։",
-    "Select Edit to update a user's details, role or status.": "Ընտրեք «Խմբագրել»՝ օգտատիրոջ տվյալները, դերը կամ կարգավիճակը թարմացնելու համար։",
     "Stock decreased when this sale was registered. Payments do not change inventory quantities.": "Պաշարը նվազել է այս վաճառքը գրանցելիս։ Վճարումները չեն փոխում պաշարների քանակները։",
     "This field is required.": "Այս դաշտը պարտադիր է։", 
     "Update catalog details and the current stock quantity.": "Թարմացրեք կատալոգի տվյալները և պաշարի ընթացիկ քանակը։",
-    "Use a recognizable name and the correct category so your team can find the product quickly.": "Օգտագործեք ճանաչելի անվանում և ճիշտ կատեգորիա, որպեսզի ձեր թիմը արագ գտնի ապրանքը։",
+    "Use a recognizable name and the correct category so your team can find the product quickly.": "Օգտագործեք պարզ անվանում և ճիշտ կատեգորիա, որպեսզի ձեր թիմը արագ գտնի ապրանքը։",
     "You can edit product information later from the catalog.": "Ապրանքի տվյալները կարող եք խմբագրել հետագայում՝ կատալոգից։",
     "Add, edit details and delete": "Ավելացնել, խմբագրել մանրամասները և ջնջել", "View stock, adjust quantities": "Դիտել պաշարը, ճշգրտել քանակները",
-    "View availability and record stock changes.": "Դիտեք հասանելիությունը և գրանցեք պաշարի փոփոխությունները։", "Manage users and permissions": "Կառավարեք օգտատերերին և թույլտվությունները",
+    "Manage users and permissions": "Կառավարեք օգտատերերին և թույլտվությունները",
 
     /* dialogs + messages built by scripts */
     "Edit user": "Խմբագրել օգտատիրոջը", "Purchase details": "Գնման մանրամասներ", "Add purchase": "Ավելացնել գնում",
-    "Review and update the record. Save returns to the directory.": "Վերանայեք և թարմացրեք գրառումը։ Պահպանելուց հետո կվերադառնաք ցանկին։",
-    "Create a category for grouping products. Prefilled example for the click-through prototype.": "Ստեղծեք կատեգորիա ապրանքները խմբավորելու համար։ Նախապես լրացված օրինակ՝ նախատիպի համար։",
-    "Create a new customer record. Prefilled example for the click-through prototype.": "Ստեղծեք նոր հաճախորդի գրառում։ Նախապես լրացված օրինակ՝ նախատիպի համար։",
-    "Create a new vendor record. Prefilled example for the click-through prototype.": "Ստեղծեք նոր մատակարարի գրառում։ Նախապես լրացված օրինակ՝ նախատիպի համար։",
-    "Create a new warehouse record. Prefilled example for the click-through prototype.": "Ստեղծեք նոր պահեստի գրառում։ Նախապես լրացված օրինակ՝ նախատիպի համար։",
     "Save a vendor purchase as a draft. No inventory is changed until the goods are received.": "Պահպանեք մատակարարից գնումը որպես սևագիր։ Պաշարը չի փոխվում մինչև ապրանքների ստացումը։",
-    "Goods bought from a vendor. Purchase cost is recorded independently of the selling price.": "Մատակարարից գնված ապրանքներ։ Գնման արժեքը գրանցվում է վաճառքի գնից անկախ։",
-    "Update account details, role and status.": "Թարմացրեք հաշվի տվյալները, դերը և կարգավիճակը։",
     
     "No payments recorded yet.": "Վճարումներ դեռ չեն գրանցվել։", "Inventory access only": "Միայն պաշարների հասանելիություն",
     "View products, adjust quantities and review stock movements.": "Դիտեք ապրանքները, ճշգրտեք քանակները և վերանայեք պաշարի շարժումները։",
     "Choose two different warehouses.": "Ընտրեք երկու տարբեր պահեստ։", "Not enough stock available at source.": "Աղբյուրում բավարար պաշար չկա։",
+
+    /* dialog placeholders */
+    "Enter category name": "Մուտքագրեք կատեգորիայի անվանումը", "Enter first name": "Մուտքագրեք անունը", "Enter last name": "Մուտքագրեք ազգանունը",
+    "Enter email address": "Մուտքագրեք էլ. հասցեն", "Enter phone number": "Մուտքագրեք հեռախոսահամարը", "Enter vendor name": "Մուտքագրեք մատակարարի անվանումը",
+    "Enter country": "Մուտքագրեք երկիրը", "Enter warehouse name": "Մուտքագրեք պահեստի անվանումը", "Enter warehouse type": "Մուտքագրեք պահեստի տեսակը",
+    "Enter volume (m³)": "Մուտքագրեք ծավալը (մ³)", "Enter quantity": "Մուտքագրեք քանակը", "Enter unit price": "Մուտքագրեք միավորի գինը",
 
     /* added with the database-aligned pages */
     "FIRST NAME": "ԱՆՈՒՆ",
@@ -162,8 +157,8 @@
     "COUNTRY": "ԵՐԿԻՐ",
     "USERNAME": "ՕԳՏԱՆՈՒՆ",
     "ARTIKUL": "ԱՐՏԻԿՈՒԼ",
-    "FROM": "ԻՑ",
-    "TO": "ԴԵՊԻ",
+    "FROM": "ՈՐՏԵՂԻՑ",
+    "TO": "ԴԵՊԻ ՈՒՐ",
     "PAYMENT ID": "ՎՃԱՐՄԱՆ №",
     "ADMIN": "ԱԴՄԻՆԻՍՏՐԱՏՈՐ",
     "First name": "Անուն",
@@ -190,18 +185,13 @@
     "Enter a number above 0.": "Մուտքագրեք 0-ից մեծ թիվ։",
     "Registered storage locations": "Գրանցված պահեստային վայրեր",
     "Registered suppliers": "Գրանցված մատակարարներ",
-    "Units purchased": "Գնված միավորներ",
-    "Average purchase": "Միջին գնում",
-    "Across 4 purchases": "4 գնումների ընթացքում",
-    "Per purchase this month": "Մեկ գնման հաշվով այս ամիս",
+    "Units purchased": "Գնված ապրանքների քանակ",
+    "Average purchase": "Գնումների միջին արժեք",
+    "Across 4 purchases": "4 գնում",
     "Goods purchased from vendors and what they cost.": "Մատակարարներից գնված ապրանքներ և դրանց արժեքը։",
-    "Purchase cost is recorded independently of the selling price.": "Գնման արժեքը գրանցվում է վաճառքի գնից անկախ։",
-    "Open Purchases to see what was bought from each vendor.": "Բացեք «Գնումներ»՝ տեսնելու, թե ինչ է գնվել յուրաքանչյուր մատակարարից։",
-    "Record goods bought from a vendor. Purchase cost is recorded independently of the selling price.": "Գրանցեք մատակարարից գնված ապրանքները։ Գնման արժեքը գրանցվում է վաճառքի գնից անկախ։",
-    "Update account details and role.": "Թարմացրեք հաշվի տվյալները և դերը։",
-    "Manage team members and decide what each role can access.": "Կառավարեք թիմի անդամներին և որոշեք, թե ինչին ունի հասանելիություն յուրաքանչյուր դեր։",
+    "Purchase cost is recorded independently of the selling price.": "Գնման արժեքը գրանցվում է վաճառքի գնից առանձին։",
+    "Open Purchases to see what was bought from each vendor.": "Տե՛ս «Գնումներ»՝ տեսնելու, թե ինչ է գնվել յուրաքանչյուր մատակարարից։",
     "Select Edit to update a user's details or role.": "Ընտրեք «Խմբագրել»՝ օգտատիրոջ տվյալները կամ դերը թարմացնելու համար։",
-    "Admins can do everything. Managers run daily work but not users, statistics or deletions. Warehouse Workers see inventory only.": "Ադմինիստրատորները կարող են ամեն ինչ։ Ղեկավարները կատարում են օրական աշխատանքը, բայց ոչ օգտատերերի, վիճակագրության կամ ջնջումների հետ կապված։ Պահեստային աշխատակիցները տեսնում են միայն պաշարները։",
     "Products, categories, vendors and purchases": "Ապրանքներ, կատեգորիաներ, մատակարարներ և գնումներ",
     "Add and edit": "Ավելացնել և խմբագրել",
     "Sales and customers": "Վաճառքներ և հաճախորդներ",
@@ -210,10 +200,9 @@
     "Dashboard and Reports": "Վահանակ և Հաշվետվություններ",
     "Delete sales and purchases": "Ջնջել վաճառքներն ու գնումները",
 
-    "All storage locations and their capacity.": "Բոլոր պահեստային վայրերը և դրանց տարողությունը։",
 
     /* attributes */
-    "Add specifications, product details or handling notes...": "Ավելացրեք բնութագրեր, ապրանքի մանրամասներ կամ վարվելու նշումներ...", "Adjustment type": "Ճշգրտման տեսակ",
+    "Add specifications, product details or handling notes...": "Ավելացրեք մանրամասներ կամ գրառումներ...", "Adjustment type": "Ճշգրտման տեսակ",
     "Bank transaction reference": "Բանկային գործարքի հղում", "Business summary": "Բիզնեսի ամփոփում", "Choose a username": "Ընտրեք օգտանուն",
     "Customer summary": "Հաճախորդների ամփոփում", "Daily revenue, September 2026": "Օրական եկամուտ, Սեպտեմբեր 2026",
     "Dark theme": "Մուգ թեմա", "Enter full name": "Մուտքագրեք լրիվ անունը", "Enter product name": "Մուտքագրեք ապրանքի անվանումը",
@@ -221,12 +210,14 @@
     "Open assistant": "Բացել օգնականին", "Pagination": "Էջավորում", "Purchase summary": "Գնումների ամփոփում", 
     "Sales summary": "Վաճառքների ամփոփում", "Sales trend over the last 30 days": "Վաճառքի միտումը վերջին 30 օրվա ընթացքում",
     "Search name or email": "Որոնել անուն կամ էլ. հասցե", "Search product name or SKU": "Որոնել ապրանքի անվանում կամ SKU", "Search product or SKU": "Որոնել ապրանք կամ SKU",
-    "Search purchase ID or vendor...": "Որոնել գնման № կամ մատակարար...", "Search sale ID or customer": "Որոնել վաճառքի № կամ հաճախորդ",
+    "Search purchase ID or vendor...": "Որոնել գնման ID կամ մատակարար...", "Search sale ID or customer": "Որոնել վաճառքի № կամ հաճախորդ",
     "Search vendors...": "Որոնել մատակարարներ...", "Stock adjustment": "Պաշարի ճշգրտում", "Time range": "Ժամանակահատված", "Vendor summary": "Մատակարարների ամփոփում",
     "Warehouse summary": "Պահեստների ամփոփում", "Toggle theme": "Փոխել թեման", "Switch language": "Փոխել լեզուն"
   };
 
-  var NOUN = { category: "կատեգորիա", customer: "հաճախորդ", vendor: "մատակարար", warehouse: "պահեստ", purchase: "գնում", product: "ապրանք", sale: "վաճառք", user: "օգտատեր" };
+  var NOUN = { category: "կատեգորիա", customer: "հաճախորդ", vendor: "մատակարար", warehouse: "պահեստ", purchase: "գնում", product: "ապրանք", sale: "վաճառք", user: "օգտատեր", report: "հաշվետվություն" };
+  var ACC = { customer: "հաճախորդին", vendor: "մատակարարին", user: "օգտատիրոջը" };   /* people take a different object form */
+  function obj(n) { return ACC[n] || def(NOUN[n]); }
   function def(n) { return n + (/[աեէըիոօու]$/.test(n) ? "ն" : "ը"); }
   var VERB = { added: "ավելացվեց", updated: "թարմացվեց", deleted: "ջնջվեց" };
   var MONTH_SHORT = { Jan: "հունվ", Feb: "փետր", Mar: "մարտ", Apr: "ապր", May: "մայիս", Jun: "հունիս", Jul: "հուլիս", Aug: "օգոս", Sep: "սեպտ", Oct: "հոկտ", Nov: "նոյեմ", Dec: "դեկտ" };
@@ -239,7 +230,7 @@
     [/^\+(\d+) this month$/, function (m) { return "+" + m[1] + " այս ամիս"; }],
     [/^(\+?[\d.]+%) vs last month$/, function (m) { return m[1] + " նախորդ ամսից"; }],
     [/^(\d+) purchases? in transit$/, function (m) { return m[1] + " գնում ճանապարհին"; }],
-    [/^(\d+) units?$/, function (m) { return m[1] + " միավոր"; }],
+    [/^(\d+) units?$/, function (m) { return m[1] + " հատ"; }],
     [/^([\d,]+) products?$/, function (m) { return m[1] + " ապրանք"; }],
     [/^(\d+) low-stock items?$/, function (m) { return m[1] + " վերջացող ապրանք"; }],
     [/^(\d+) need attention$/, function (m) { return "Ուշադրության կարիք՝ " + m[1]; }],
@@ -252,7 +243,7 @@
     [/^([\d.]+)% available$/, function (m) { return m[1] + "% հասանելի"; }],
     [/^([\d.]+)% collection rate$/, function (m) { return "հավաքագրման մակարդակ " + m[1] + "%"; }],
     [/^([\d.]+)% of total sales$/, function (m) { return "ընդհանուր վաճառքի " + m[1] + "%"; }],
-    [/^Average sale (\$[\d,.]+)$/, function (m) { return "Միջին վաճառք " + m[1]; }],
+    [/^Average sale (\$[\d,.]+)$/, function (m) { return "Միջին արժեք " + m[1]; }],
     [/^As of (.+)$/, function (m, t) { return t(m[1]) + "-ի դրությամբ"; }],
     [/^Generated (.+) at (.+)$/, function (m, t) { return "Ստեղծվել է " + t(m[1]) + ", ժ. " + m[2]; }],
     [/^Sale (SL-\d+)$/, function (m) { return "Վաճառք " + m[1]; }],
@@ -266,12 +257,12 @@
     [/^Purchase (PO-\d+) deleted\.$/, function (m) { return "Գնում " + m[1] + " ջնջվեց։"; }],
     [/^Sale (SL-\d+) deleted\.$/, function (m) { return "Վաճառք " + m[1] + " ջնջվեց։"; }],
     [/^Purchase (PO-\d+) added\.$/, function (m) { return "Գնում " + m[1] + " ավելացվեց։"; }],
-    [/^(Category|Customer|Vendor|Warehouse|Product|User) “(.+)” (added|updated|deleted)\.$/, function (m, t) {
+    [/^(Category|Customer|Vendor|Warehouse|Product|User|Report) “(.+)” (added|updated|deleted)\.$/, function (m, t) {
       var n = NOUN[m[1].toLowerCase()]; return n.charAt(0).toUpperCase() + n.slice(1) + " «" + t(m[2]) + "» " + VERB[m[3]] + "։"; }],
-    [/^Are you sure you want to delete this (category|product|purchase|sale) \((.+)\)\? This cannot be undone\.$/, function (m, t) {
-      return "Վստա՞հ եք, որ ցանկանում եք ջնջել այս " + def(NOUN[m[1]]) + " (" + t(m[2]) + ")։ Այս գործողությունը հնարավոր չէ չեղարկել։"; }],
-    [/^Delete (category|product|purchase|sale)\?$/, function (m) { return "Ջնջե՞լ " + def(NOUN[m[1]]); }],
-    [/^Delete (category|product|purchase|sale)$/, function (m) { return "Ջնջել " + def(NOUN[m[1]]); }],
+    [/^Are you sure you want to delete this (category|customer|vendor|warehouse|product|purchase|sale|user|report) \((.+)\)\? This cannot be undone\.$/, function (m, t) {
+      return "Վստա՞հ եք, որ ցանկանում եք ջնջել այս " + obj(m[1]) + " (" + t(m[2]) + ")։ Այս գործողությունը հնարավոր չէ չեղարկել։"; }],
+    [/^Delete (category|customer|vendor|warehouse|product|purchase|sale|user|report)\?$/, function (m) { return "Ջնջե՞լ " + obj(m[1]); }],
+    [/^Delete (category|customer|vendor|warehouse|product|purchase|sale|user|report)$/, function (m) { return "Ջնջել " + obj(m[1]); }],
     [/^Add (category|customer|vendor|warehouse|purchase)$/, function (m) { return "Ավելացնել " + NOUN[m[1]]; }],
     [/^Edit (category|customer|vendor|warehouse)$/, function (m) { return "Խմբագրել " + def(NOUN[m[1]]); }],
     [/^Save (category|customer|vendor|warehouse|purchase)$/, function (m) { return "Պահպանել " + def(NOUN[m[1]]); }],
@@ -333,7 +324,7 @@
     btn.className = "lang-btn";
     btn.setAttribute("data-no-i18n", "");
     btn.setAttribute("aria-label", "Switch language");
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>' +
+    btn.innerHTML = icon("globe") +
       (lang === "hy" ? "ՀԱՅ" : "EN");
     btn.addEventListener("click", function () {
       try { localStorage.setItem("neo-lang", lang === "hy" ? "en" : "hy"); } catch (e) {}

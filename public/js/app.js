@@ -48,14 +48,12 @@
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} return null; }
   function flashSet(o) { store("neo-flash", JSON.stringify(o)); }
   function flashGet() { var v = store("neo-flash"); store("neo-flash", null); try { return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
-  var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
   function toast(msg) {
     var old = $(".toast"); if (old) old.remove();
     var t = document.createElement("div");
     t.className = "toast"; t.setAttribute("role", "status");
-    t.innerHTML = CHECK + "<span>" + esc(msg) + "</span>";
+    t.innerHTML = icon("check") + "<span>" + esc(msg) + "</span>";
     document.body.appendChild(t);
     setTimeout(function () { t.classList.add("out"); setTimeout(function () { t.remove(); }, 320); }, 3200);
   }
@@ -78,18 +76,18 @@
   function onEsc(e) { if (e.key === "Escape") closeModal(); }
 
   function fieldHTML(f, i) {
-    var id = "mf-" + i, req = f.req ? " *" : "", ro = f.readonly ? " readonly" : "", v = esc(f.value || "");
+    var id = "mf-" + i, req = f.req ? " *" : "", ro = f.readonly ? " readonly" : "", ph = f.ph ? ' placeholder="' + esc(f.ph) + '"' : "", v = esc(f.value || "");
     var ctl;
-    if (f.type === "textarea") ctl = '<textarea class="text-input" id="' + id + '" name="' + f.k + '"' + ro + ">" + v + "</textarea>";
+    if (f.type === "textarea") ctl = '<textarea class="text-input" id="' + id + '" name="' + f.k + '"' + ph + ro + ">" + v + "</textarea>";
     else if (f.type === "select") {
-      ctl = '<div class="select"><select id="' + id + '" name="' + f.k + '">' + f.options.map(function (o) {
+      ctl = '<div class="select"><select id="' + id + '" name="' + f.k + '">' + (f.ph ? '<option value="">' + esc(f.ph) + "</option>" : "") + f.options.map(function (o) {
         return "<option" + (o === f.value ? " selected" : "") + ">" + esc(o) + "</option>";
-      }).join("") + "</select>" + CHEV + "</div>";
-    } else ctl = '<input class="text-input" id="' + id + '" name="' + f.k + '" type="' + (f.type || "text") + '" value="' + v + '"' + ro + ">";
+      }).join("") + "</select>" + icon("chev", "chev") + "</div>";
+    } else ctl = '<input class="text-input" id="' + id + '" name="' + f.k + '" type="' + (f.type || "text") + '" value="' + v + '"' + ph + ro + ">";
     return '<label class="field" data-k="' + f.k + '"><span>' + esc(f.label) + req + "</span>" + ctl + '<em class="err">' + (f.type === "email" ? "Enter a valid email address." : f.type === "number" ? "Enter a number above 0." : "This field is required.") + "</em></label>";
   }
 
-  /* opts: title, sub, fields[], submit, cancel, danger, onSubmit(values) */
+  /* opts: title, sub (confirmations only), fields[], submit, cancel, danger, onSubmit(values) */
   function openDialog(opts) {
     closeModal();
     lastFocus = document.activeElement;
@@ -137,46 +135,38 @@
   }
 
   /* ---------- list pages ---------- */
-  var EDIT_SUB = "Review and update the record. Save returns to the directory.";
   var LINKS = function (view, del) {
     return '<a href="#" data-act="' + (view ? "view" : "edit") + '">' + (view ? "View" : "Edit") + "</a>" + (del ? '<a class="danger" href="#" data-act="delete">Delete</a>' : "");
   };
+  var DEL = '<a class="danger admin-only" href="#" data-act="delete">Delete</a>';   /* hidden for managers in style.css */
   /* one entry per page; the field names follow the database columns */
   var CFG = {
     categories: {
       noun: "category", save: "Save category",
-      fields: [{ k: "title", label: "Category name", req: 1 }],
-      sample: { title: "Computer peripherals" },
-      addSub: "Create a category for grouping products. Prefilled example for the click-through prototype.",
+      fields: [{ k: "title", label: "Category name", req: 1, ph: "Enter category name" }],
       cols: { title: 0 },
       row: function (v) { return [v.title, "0", today(), LINKS(false, true)]; },
       label: function (v) { return v.title; }
     },
     customers: {
       noun: "customer", save: "Save customer",
-      fields: [{ k: "first_name", label: "First name", req: 1 }, { k: "last_name", label: "Last name", req: 1 }, { k: "email", label: "Email address", type: "email" }, { k: "phone", label: "Phone" }],
-      sample: { first_name: "Sona", last_name: "Petrosyan", email: "sona@example.am", phone: "+374 91 555 105" },
-      addSub: "Create a new customer record. Prefilled example for the click-through prototype.",
+      fields: [{ k: "first_name", label: "First name", req: 1, ph: "Enter first name" }, { k: "last_name", label: "Last name", req: 1, ph: "Enter last name" }, { k: "email", label: "Email address", type: "email", ph: "Enter email address" }, { k: "phone", label: "Phone", ph: "Enter phone number" }],
       cols: { first_name: 0, last_name: 1, email: 2, phone: 3 },
-      row: function (v) { return [v.first_name, v.last_name, v.email, v.phone, today(), LINKS()]; },
+      row: function (v) { return [v.first_name, v.last_name, v.email, v.phone, today(), LINKS() + DEL]; },
       label: function (v) { return v.first_name + " " + v.last_name; }
     },
     vendors: {
       noun: "vendor", save: "Save vendor",
-      fields: [{ k: "title", label: "Vendor name", req: 1 }, { k: "country", label: "Country", req: 1 }],
-      sample: { title: "Nova Logistics", country: "Armenia" },
-      addSub: "Create a new vendor record. Prefilled example for the click-through prototype.",
+      fields: [{ k: "title", label: "Vendor name", req: 1, ph: "Enter vendor name" }, { k: "country", label: "Country", req: 1, ph: "Enter country" }],
       cols: { title: 0, country: 1 },
-      row: function (v) { return [v.title, v.country, today(), LINKS()]; },
+      row: function (v) { return [v.title, v.country, today(), LINKS() + DEL]; },
       label: function (v) { return v.title; }
     },
     warehouses: {
       noun: "warehouse", save: "Save warehouse",
-      fields: [{ k: "title", label: "Warehouse name", req: 1 }, { k: "type", label: "Type", req: 1 }, { k: "volume", label: "Volume", req: 1 }],
-      sample: { title: "East warehouse", type: "Distribution", volume: "600 m³" },
-      addSub: "Create a new warehouse record. Prefilled example for the click-through prototype.",
+      fields: [{ k: "title", label: "Warehouse name", req: 1, ph: "Enter warehouse name" }, { k: "type", label: "Type", req: 1, ph: "Enter warehouse type" }, { k: "volume", label: "Volume", req: 1, ph: "Enter volume (m³)" }],
       cols: { title: 0, type: 1, volume: 2 },
-      row: function (v) { return [v.title, v.type, v.volume, today()]; },
+      row: function (v) { return [v.title, v.type, v.volume, today(), DEL]; },
       label: function (v) { return v.title; }
     }
   };
@@ -186,7 +176,7 @@
   function newRow(cells) {
     var tr = document.createElement("tr");
     tr.innerHTML = cells.map(function (c) {
-      return /^<a /.test(c) ? '<td class="row-links">' + c + "</td>" : "<td>" + esc(c) + "</td>";
+      return /^<a /.test(c) ? '<td class="row-links' + (c === DEL ? " admin-only" : "") + '">' + c + "</td>" : "<td>" + esc(c) + "</td>";
     }).join("");
     tr.className = "flash-row";
     return tr;
@@ -209,7 +199,7 @@
       if (add) {
         e.preventDefault();
         openDialog({
-          title: "Add " + cfg.noun, sub: cfg.addSub, fields: withValues(cfg.fields, cfg.sample), submit: cfg.save,
+          title: "Add " + cfg.noun, fields: cfg.fields, submit: cfg.save,
           onSubmit: function (v) {
             var tr = newRow(cfg.row(v)); tbody().appendChild(tr);
             done(Cap(cfg.noun) + " “" + cfg.label(v) + "” added.");
@@ -223,7 +213,7 @@
       e.preventDefault();
       if (act.dataset.act === "edit") {
         openDialog({
-          title: "Edit " + cfg.noun, sub: EDIT_SUB, fields: withValues(cfg.fields, rowValues(cfg, tr)), submit: "Save changes",
+          title: "Edit " + cfg.noun, fields: withValues(cfg.fields, rowValues(cfg, tr)), submit: "Save changes",
           onSubmit: function (v) {
             var c = cellsOf(tr); Object.keys(cfg.cols).forEach(function (k) { c[cfg.cols[k]].textContent = v[k]; });
             tr.classList.remove("flash-row"); void tr.offsetWidth; tr.classList.add("flash-row");
@@ -231,7 +221,7 @@
           }
         });
       } else if (act.dataset.act === "delete") {
-        var name = cellsOf(tr)[0].textContent.trim();
+        var name = cfg.label(rowValues(cfg, tr));
         confirmDelete(cfg.noun, name, function () { tr.remove(); done(Cap(cfg.noun) + " “" + name + "” deleted."); });
       }
     });
@@ -246,12 +236,12 @@
         e.preventDefault();
         var vendors = $$("table tbody tr").map(function (r) { return cellsOf(r)[5].textContent.trim(); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
         openDialog({
-          title: "Add purchase", sub: "Record goods bought from a vendor. Purchase cost is recorded independently of the selling price.", submit: "Save purchase",
+          title: "Add purchase", submit: "Save purchase",
           fields: [
-            { k: "vendor", label: "Vendor", req: 1, type: "select", options: vendors, value: "Tech Supply Co." },
-            { k: "product", label: "Product", req: 1, value: "USB-C Hub" },
-            { k: "qty", label: "Quantity", req: 1, type: "number", value: "20" },
-            { k: "price", label: "Price per unit ($)", req: 1, type: "number", value: "49.00" }
+            { k: "vendor", label: "Vendor", req: 1, type: "select", options: vendors, ph: "Select vendor" },
+            { k: "product", label: "Product", req: 1, ph: "Enter product name" },
+            { k: "qty", label: "Quantity", req: 1, type: "number", ph: "Enter quantity" },
+            { k: "price", label: "Price per unit ($)", req: 1, type: "number", ph: "Enter unit price" }
           ],
           onSubmit: function (v) {
             var max = 0; $$("table tbody tr").forEach(function (r) { var n = parseInt(cellsOf(r)[0].textContent.replace(/\D/g, ""), 10); if (n > max) max = n; });
@@ -269,7 +259,7 @@
       var c = cellsOf(tr), id = c[0].textContent.trim();
       if (act.dataset.act === "view") {
         openDialog({
-          title: "Purchase details", sub: "Goods bought from a vendor. Purchase cost is recorded independently of the selling price.", cancel: "Close",
+          title: "Purchase details", cancel: "Close",
           fields: [
             { k: "a", label: "Vendor", readonly: 1, value: c[5].textContent.trim() },
             { k: "b", label: "Product", readonly: 1, value: c[2].textContent.trim() },
@@ -341,7 +331,7 @@
       e.stopPropagation(); e.preventDefault();
       var tr = b.closest("tr"), c = cellsOf(tr), full = c[0].textContent.trim(), sp = full.indexOf(" ");
       openDialog({
-        title: "Edit user", sub: "Update account details and role.", submit: "Save changes",
+        title: "Edit user", submit: "Save changes",
         fields: [
           { k: "first_name", label: "First name", req: 1, value: sp < 0 ? full : full.slice(0, sp) },
           { k: "last_name", label: "Last name", req: 1, value: sp < 0 ? "" : full.slice(sp + 1) },
@@ -354,6 +344,28 @@
         }
       });
     }, true);
+  }
+
+  function initUserDelete() {
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("#u-table [data-act=delete]"); if (!b) return;
+      e.preventDefault();
+      var tr = b.closest("tr"), name = cellsOf(tr)[0].textContent.trim();
+      confirmDelete("user", name, function () {
+        tr.remove();
+        var n = $$("#u-table tbody tr").filter(function (r) { return r.style.display !== "none"; }).length;
+        $("#u-count").textContent = n + (n === 1 ? " user" : " users");
+        done("User “" + name + "” deleted.");
+      });
+    });
+  }
+  function initReports() {
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest(".history [data-act=delete]"); if (!b) return;
+      e.preventDefault();
+      var tr = b.closest("tr"), c = cellsOf(tr), name = c[0].textContent.trim();
+      confirmDelete("report", name + " · " + c[1].textContent.trim(), function () { tr.remove(); done("Report “" + name + "” deleted."); });
+    });
   }
 
   /* ---------- product form pages ---------- */
@@ -426,16 +438,22 @@
   }
 
   /* ---------- auth ---------- */
+  /* shows the real reason under each field: empty, bad email, short password, passwords differ */
   function validateAuth(form) {
     var ok = true;
+    function check(el, msg) {
+      var field = el.closest(".field");
+      field.classList.toggle("invalid", !!msg);
+      if (msg) { $("em", field).textContent = msg; ok = false; }
+    }
     $$("[data-req]", form).forEach(function (el) {
-      var v = el.value.trim(), bad = !v;
-      if (el.type === "email" && v) bad = !/^\S+@\S+\.\S+$/.test(v);
-      if (el.dataset.req === "pass" && v) bad = v.length < 6;
-      el.closest(".field").classList.toggle("invalid", bad); if (bad) ok = false;
+      var v = el.value.trim(), msg = "";
+      if (!v) msg = "This field is required.";
+      else if (el.type === "email" && !/^\S+@\S+\.\S+$/.test(v)) msg = "Enter a valid email address.";
+      else if (el.name === "password" && v.length < 8) msg = "Password must be at least 8 characters.";
+      else if (el.name === "confirm" && v !== $("[name=password]", form).value.trim()) msg = "Passwords do not match.";
+      check(el, msg);
     });
-    var a = $("[name=password]", form), b = $("[name=confirm]", form);
-    if (a && b && a.value !== b.value) { b.closest(".field").classList.add("invalid"); $("em", b.closest(".field")).textContent = "Passwords do not match."; ok = false; }
     return ok;
   }
   function initAuth() {
@@ -516,7 +534,8 @@
     if (page === "purchases") initPurchases();
     if (page === "products") initProducts();
     if (page === "sales") initSales();
-    if (page === "users") initUsers();
+    if (page === "users") { initUsers(); initUserDelete(); }
+    if (page === "reports") initReports();
     if (page === "add-product" || page === "edit-product") initProductForm();
     if (page === "sale-details") initSale();
   }

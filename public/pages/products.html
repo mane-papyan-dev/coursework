@@ -141,10 +141,7 @@
             </svg></button>
           <div class="profile"><span class="avatar">MP</span><span>Mane Papyan<small>Admin</small></span>
           </div>
-          <a class="logout" href="login.html" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <path d="M16 17l5-5-5-5M21 12H9" />
-            </svg></a>
+          <a class="logout" href="login.html" aria-label="Log out"><img class="themed" src="../images/icons/logout.svg" width="19" height="19" alt="" aria-hidden="true"></a>
         </div>
       </header>
       <div class="neo-content">
@@ -157,16 +154,12 @@
             <div class="actions"><a class="secondary-action" href="categories.html">Manage categories</a><button class="neo-action" type="button">+ Add Product</button></div>
           </div>
           <div class="summary-grid four">
-            <div class="summary-card c1"><span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><small>Total products</small><strong>1,248</strong><span>+32 this month</span></div></div>
-            <div class="summary-card c2"><span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 7h4M10 12.5h4M10 17.5h4"/></svg></span><div><small>Products in stock</small><strong>1,106</strong><span>88.6% available</span></div></div>
-            <div class="summary-card c3"><span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><small>Low-stock items</small><strong>42</strong><span>12 need attention</span></div></div>
-            <div class="summary-card c4"><span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><small>Out of stock</small><strong>142</strong><span>Review replenishment</span></div></div>
+            <div class="summary-card c1"><span class="sc-icon"><img src="../images/icons/box.svg" alt=""></span><div><small>Total products</small><strong>1,248</strong><span>+32 this month</span></div></div>
+            <div class="summary-card c2"><span class="sc-icon"><img src="../images/icons/products_in_stock.svg" alt=""></span><div><small>Products in stock</small><strong>1,106</strong><span>88.6% available</span></div></div>
+            <div class="summary-card c3"><span class="sc-icon"><img src="../images/icons/danger.svg" alt=""></span><div><small>Low-stock items</small><strong>42</strong><span>12 need attention</span></div></div>
+            <div class="summary-card c4"><span class="sc-icon"><img src="../images/icons/danger.svg" alt=""></span><div><small>Out of stock</small><strong>142</strong><span>Review replenishment</span></div></div>
           </div>
           <section class="panel neo-panel">
-            <div class="catalog-head">
-              <h2>Product catalog</h2>
-              <p>All products · Quantities reflect the latest recorded movements.</p>
-            </div>
             <div class="filters">
               <label class="field"><span>Search</span><input class="text-input" type="search" placeholder="Search product name or artikul"></label>
               <label class="field"><span>Category</span><div class="select"><select><option>All categories</option><option>Electronics</option><option>Office</option><option>Packaging</option></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></label>
@@ -186,11 +179,12 @@
                   <tr><td>Packing Tape</td><td>PR-00208</td><td>Packaging</td><td>9</td><td>$6.50</td><td>PackLine</td><td><span class="status partial">Low stock</span></td><td class="row-links"><a href="#" data-act="edit" onclick="return false">Edit</a><a class="danger" href="#" data-act="delete" onclick="return false">Delete</a></td></tr>
                   <tr><td>Monitor Stand</td><td>PR-00303</td><td>Office</td><td>64</td><td>$39.00</td><td>Office Direct</td><td><span class="status paid">In stock</span></td><td class="row-links"><a href="#" data-act="edit" onclick="return false">Edit</a><a class="danger" href="#" data-act="delete" onclick="return false">Delete</a></td></tr>
                   <tr><td>Barcode Scanner</td><td>PR-00131</td><td>Electronics</td><td>0</td><td>$171.00</td><td>Tech Supply Co.</td><td><span class="status unpaid">Out of stock</span></td><td class="row-links"><a href="#" data-act="edit" onclick="return false">Edit</a><a class="danger" href="#" data-act="delete" onclick="return false">Delete</a></td></tr>
+                  <tr><td>Barcode Scanner</td><td>PR-00131</td><td>Electronics</td><td>0</td><td>$171.00</td><td>Tech Supply Co.</td><td><span class="status unpaid">Out of stock</span></td><td class="row-links"><a href="#" data-act="edit" onclick="return false">Edit</a><a class="danger" href="#" data-act="delete" onclick="return false">Delete</a></td></tr>
                 </tbody>
               </table>
             </div>
             <div class="table-footer">
-              <span>Showing 1–7 of 1,248 products</span>
+              <span>Showing 1–8 of 1,248 products</span>
               <nav class="pager" aria-label="Pagination"><button type="button">Previous</button><button type="button" class="on">1</button><button type="button">2</button><button type="button">3</button><button type="button">Next</button></nav>
             </div>
           </section>
