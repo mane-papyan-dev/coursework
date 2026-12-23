@@ -13,8 +13,6 @@
 :root {
   --font: "Inter", "Noto Sans Armenian", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: var(--font); /* single typeface everywhere */
-
-  --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 11px;
@@ -25,8 +23,6 @@
   --sidebar-w: 220px;
   --sidebar-w-collapsed: 60px;
   --topbar-h: 52px;
-  --art-h: 177px;
-  --art-img-h: 128px;
   --page-heading-mt: 28px;
   --page-heading-mb: 16px;
   --page-title-size: 24px;
@@ -53,8 +49,6 @@
   --sidebar-border: #23558c;
   --topbar-bg: #091a35;
   --topbar-border: #265891;
-  --art-bg: #07132c;
-  --art-border: #536bcb;
 
   /* Lines */
   --line: #138fda;
@@ -74,7 +68,6 @@
   --muted: #9db8d8;
 
   /* Accents */
-  --cyan: #43d6ff;
   --accent: #43d6ff;
   --mint: #8bf8df;
   --pink: #fd94ff;
@@ -94,12 +87,9 @@
   --glow-accent: 0 0 10px #2ab6ff88;
 
   /* Brand */
-  --brand-cube: #8fffff;
-  --brand-filter: drop-shadow(0 0 5px #08c8ff);
 
   /* Sidebar nav */
   --nav-text: #d5e7ff;
-  --nav-icon: #a7c9f4;
   --nav-hover-bg: #102a51;
   --nav-active-bg: linear-gradient(90deg, #0c4782, #102d5a);
   --nav-active-text: #ffffff;
@@ -110,13 +100,9 @@
   --avatar-bg: #174879;
   --avatar-border: #4cb8f8;
   --avatar-text: #dcd3ff;
-  --avatar-glow: 0 0 10px #2aa4ff80;
   --logout-text: #d9c0fa;
-  --icon-btn-text: #bfe3ff;
 
   /* Metric cards */
-  --metric-line: #02d6ff;
-  --metric-line-glow: 0 0 8px #05cfff;
   --metric-icon-bg: radial-gradient(circle at 35% 30%, #1885e4, #06347d 67%, #041537);
   --metric-icon-border: #63bfff;
   --metric-icon-text: #d5fbff;
@@ -133,7 +119,6 @@
   --summary-cyan-glow: 0 0 12px #2fc4ea55, inset 0 0 14px #1a9ea033;
   --sc-icon-bg: radial-gradient(circle at 35% 30%, #4aa0ff, #1b4fc4 70%);
   --sc-icon-border: #6bb8ff;
-  --sc-icon-text: #eaf6ff;
   --sc-icon-shadow: 0 0 12px #2f8cff99;
 
   /* Chart lines (dashboard + statistics SVG) */
@@ -165,9 +150,6 @@
   --chart-bg: #061735;
   --chart-border: #21497a;
   --chart-grid: #3865a066;
-  --axis-line: #2b5380;
-  --grid-line: #24466d;
-  --bar-fill: linear-gradient(#81deff, #276acc);
   --trend-bar-bg: linear-gradient(#1171b749, #102c674f);
   --cat-track: #14305a;
   --cat-fill: linear-gradient(90deg, #2f7dff, #4a8fff);
@@ -204,7 +186,6 @@
   --btn-2-bg: #0e2a55;
   --btn-2-border: #2f6aa8;
   --btn-2-text: #eaf3ff;
-  --btn-2-hover-bg: #14558a;
 
   /* Toggle buttons (mode / type / range) + pager */
   --toggle-bg: #0d2a55;
@@ -222,11 +203,9 @@
   --input-text: #e9f5ff;
   --input-placeholder: #8fa8c7;
   --input-icon: #78b8e8;
-  --input-chevron: #cfe3ff;
 
   /* Chatbot launcher */
   --chatbot-bg: #0d2a58;
-  --chatbot-icon: #7fe3ff;
 }
 
 /* ---------- Light theme (high-contrast glass / neon) ---------- */
@@ -246,8 +225,6 @@
   --sidebar-border: #4f9be0;
   --topbar-bg: linear-gradient(180deg, rgba(240, 246, 254, 0.92), rgba(214, 228, 248, 0.88));
   --topbar-border: #86aadb;
-  --art-bg: #dbe9ff;
-  --art-border: #5d8fe0;
 
   /* Page background + glass */
   --body-bg:
@@ -274,7 +251,6 @@
   --muted: #3e5a82;
 
   /* Accents */
-  --cyan: #0072b0;
   --accent: #0a7fe0;
   --mint: #027a63;
   --pink: #9a1fb0;
@@ -290,12 +266,9 @@
   --glow-accent: 0 0 10px rgba(0, 170, 255, 0.55);
 
   /* Brand */
-  --brand-cube: #0a7fe0;
-  --brand-filter: drop-shadow(0 0 5px rgba(0, 190, 255, 0.75));
 
   /* Sidebar nav */
   --nav-text: #03132a;
-  --nav-icon: #0f4a9c;
   --nav-hover-bg: rgba(255, 255, 255, 0.55);
   --nav-active-bg: linear-gradient(90deg, #0a8fe8, #5a5ff0);
   --nav-active-text: #ffffff;
@@ -306,13 +279,9 @@
   --avatar-bg: #cfe4ff;
   --avatar-border: #2a86e0;
   --avatar-text: #0c2a55;
-  --avatar-glow: 0 0 10px rgba(30, 140, 255, 0.45);
   --logout-text: #5a2fc0;
-  --icon-btn-text: #0062b0;
 
   /* Metric cards */
-  --metric-line: #00b8f0;
-  --metric-line-glow: 0 0 8px #00b8f0;
   --metric-icon-bg: radial-gradient(circle at 35% 30%, #35c6ff, #1560e0 70%, #2a2ab8);
   --metric-icon-border: #5ac0ff;
   --metric-icon-text: #ffffff;
@@ -329,7 +298,6 @@
   --summary-cyan-glow: 0 4px 18px rgba(0, 170, 220, 0.2), 0 0 12px rgba(0, 200, 240, 0.2);
   --sc-icon-bg: radial-gradient(circle at 35% 30%, #4ab8ff, #1560e0 70%);
   --sc-icon-border: #5ac0ff;
-  --sc-icon-text: #ffffff;
   --sc-icon-shadow: 0 0 12px rgba(20, 140, 255, 0.6);
 
   /* Chart lines (dashboard + statistics SVG) */
@@ -361,9 +329,6 @@
   --chart-bg: rgba(226, 240, 255, 0.9);
   --chart-border: #5a98dc;
   --chart-grid: #6f9bd873;
-  --axis-line: #6f9bd0;
-  --grid-line: #b6d0ee;
-  --bar-fill: linear-gradient(#26d0ff, #2a4fe0);
   --trend-bar-bg: linear-gradient(rgba(0, 150, 255, 0.4), rgba(110, 90, 255, 0.1));
   --cat-track: #c9dcf5;
   --cat-fill: linear-gradient(90deg, #0a9ff0, #6a5cf0);
@@ -400,7 +365,6 @@
   --btn-2-bg: rgba(255, 255, 255, 0.85);
   --btn-2-border: #4f8fd8;
   --btn-2-text: #0c2a4f;
-  --btn-2-hover-bg: #d3e8ff;
 
   /* Toggle buttons + pager */
   --toggle-bg: rgba(255, 255, 255, 0.85);
@@ -418,9 +382,7 @@
   --input-text: #06172e;
   --input-placeholder: #5a7298;
   --input-icon: #1f6cc0;
-  --input-chevron: #1f4f8f;
 
   /* Chatbot launcher */
   --chatbot-bg: rgba(255, 255, 255, 0.9);
-  --chatbot-icon: #0a7fe0;
 }
